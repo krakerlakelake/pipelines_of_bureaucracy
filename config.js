@@ -88,6 +88,21 @@ window.CONFIG = {
   areaColor: "#1f5fa8", // same blue as the court-case dots
   areaOpacity: [0.06, 0.85],
 
+  /* ---------- Frontline ----------
+   * A hand-maintained list of dated GeoJSON snapshots (see "Frontline" in the README).
+   * The map draws the newest snapshot dated on or before the END of the time window, so the
+   * line moves as the window moves.
+   *   index         the list of snapshots; the snapshot files sit in the same folder
+   *   on            start with the layer switched on (a view can override with frontline: true/false)
+   *   color         line colour
+   */
+  frontline: {
+    index: "frontline/index.json",
+    label: "Frontline",
+    on: true,
+    color: "#ff3b30",
+  },
+
   /* ---------- Size and shading scale ----------
    * Dot sizes and area shading share one rule. "fixed" (default): the top of the scale is
    * the most events any dot (or area) has in any period as long as the time window, so

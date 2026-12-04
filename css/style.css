@@ -124,7 +124,7 @@ kbd { border: 1px solid var(--midwhite); border-radius: 3px; padding: 0 4px; fon
 .maplibregl-ctrl-attrib a { color: var(--midwhite); }
 .maplibregl-ctrl-attrib-button { filter: invert(1); }
 
-#maptip, #histtip {
+#maptip, #histtip, #frontline-tip {
   position: fixed; display: none; pointer-events: none; z-index: 40;
   background: var(--panel-bg); border: 1px solid var(--midgrey); padding: 7px 10px;
   font-size: var(--small); line-height: 1.45; max-width: 300px; color: var(--offwhite);
@@ -169,6 +169,16 @@ kbd { border: 1px solid var(--midwhite); border-radius: 3px; padding: 0 4px; fon
 #key-legend .kl-sw { flex: 0 0 auto; width: 9px; height: 9px; border-radius: 50%; }
 #key-legend .kl-sw.edged { box-shadow: 0 0 0 1.2px rgba(255, 255, 255, 0.92); }
 #key-legend .kl-sep { border-top: 1px solid var(--midgrey); margin: 4px 0; }
+
+/* ---------- frontline badge (bottom left, above the map attribution) ---------- */
+#frontline-badge {
+  position: fixed; left: calc(var(--toolbar-w) + 14px); bottom: calc(var(--timeline-h) + 34px); z-index: 10;
+  background: var(--panel-bg); border: 1px solid var(--midgrey); border-left: 3px solid #ff3b30; padding: 6px 10px;
+  font-size: var(--xsmall); color: var(--lightwhite); letter-spacing: 0.04em; pointer-events: none;
+}
+#frontline-badge b { color: var(--offwhite); font-weight: normal; }
+#frontline-hint { margin: 2px 0 16px; }
+#frontline-hint .warn { color: var(--accent); }
 
 /* ---------- basemap toggle ---------- */
 #basemap-toggle {

@@ -255,6 +255,7 @@
   /* ---------- deck.gl overlay ---------- */
   const overlay = new deck.MapboxOverlay({ interleaved: false, layers: [] });
   map.addControl(overlay);
+  TM.overlay = overlay; // used by frontline.js to let dots and court areas win over the frontline tooltip
   let version = 0;
 
   function selectLoc(l) { TM.update({ selectedLoc: S.selectedLoc === l ? -1 : l, selectedArea: -1 }); }

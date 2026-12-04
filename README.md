@@ -51,6 +51,55 @@ reports how many events matched an area, courts in the file with no events, and 
 containing "court" that has no area (those stay as dots). Settings: `areas` on the dataset,
 plus `areaView`, `areaColor` and `areaOpacity` in `config.js`; a view can set `areaView: true`.
 
+## Frontline
+
+The Layers panel has a **Frontline** switch. The line follows the timeline: the map draws the
+newest snapshot dated **on or before the end of the time window**, and a badge at the bottom left
+says which date that is ("Frontline as of 28 Aug 2026"). If the window ends before the first
+snapshot, nothing is drawn. If it ends after the last one, the last snapshot stays.
+
+It is updated by hand, there is no automatic download. Each snapshot is one GeoJSON file in
+`frontline/`, listed in `frontline/index.json`:
+
+```json
+{
+  "source": "DeepState",
+  "url": "https://deepstatemap.live",
+  "attribution": "Frontline data: DeepState (deepstatemap.live)",
+  "snapshots": [
+    { "date": "2026-03-01", "file": "2026-03-01.geojson" },
+    { "date": "2026-06-01", "file": "2026-06-01.geojson" }
+  ]
+}
+```
+
+To add a snapshot:
+
+1. Get the DeepState GeoJSON for that day and simplify it (see below).
+2. Save it as `frontline/YYYY-MM-DD.geojson`.
+3. Add `{ "date": "YYYY-MM-DD", "file": "YYYY-MM-DD.geojson" }` to `snapshots`. The order doesn't matter.
+4. Reload the page. No build step is needed, and `node build-data.js` is not involved.
+
+**What is in the folder now.** 56 snapshots, the last one of each month from April 2022 to November 2026,
+taken from DeepState's public history. Each file holds a single shape, the occupied area:
+DeepState's "Occupied", Crimea and CADR/CALR polygons merged into one (so there are no seams
+inside occupied territory), with islands and holes under about 5 km² removed, simplified to about
+200–280 m. That is 30–40 KB per file. The "liberated" and "unknown status" patches, strike arrows,
+unit markers and DeepState's non-Ukrainian territories are left out.
+
+**Making new files yourself.** Raw DeepState files are large and mix many feature types, so before
+saving one: keep only the occupied polygons, merge them into one shape, and simplify (a tolerance
+of a few hundred metres is invisible at this map's zoom). QGIS (Dissolve, then Simplify) or
+mapshaper.org (Dissolve, then Simplify) both do this. Only outlines are drawn (no fill), points are ignored, and
+hovering the line shows "Frontline as of …". Note the outline also follows the coast and the
+Russian border, because it is the outline of the occupied area.
+
+Fetching `frontline/index.json` needs the page to be served over http (`node serve.js` or any static
+host); opening `index.html` straight from disk can't read it, and the Layers panel then says so.
+
+Settings: the `frontline` block in `config.js` (`index`, `label`, `on`, `color`). A view
+can set `frontline: true/false` to switch the layer on or off when selected.
+
 ## Where things are
 
 | To change… | Edit |
@@ -59,6 +108,7 @@ plus `areaView`, `areaColor` and `areaOpacity` in `config.js`; a view can set `a
 | Fonts, colours of the interface, sizes | `css/style.css` (variables at the top) |
 | How data is loaded and filtered | `js/store.js` |
 | The map, dots and court areas | `js/map.js` |
+| The frontline layer | `js/frontline.js`, `frontline/index.json` |
 | The histogram / time window | `js/histogram.js` |
 | Panels, popups, buttons, keyboard shortcuts | `js/panels.js` |
 | CSV → data conversion | `build-data.js` |
