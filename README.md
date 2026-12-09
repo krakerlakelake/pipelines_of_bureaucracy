@@ -51,6 +51,101 @@ reports how many events matched an area, courts in the file with no events, and 
 containing "court" that has no area (those stay as dots). Settings: `areas` on the dataset,
 plus `areaView`, `areaColor` and `areaOpacity` in `config.js`; a view can set `areaView: true`.
 
+## Frontline
+
+The Layers panel has a **Frontline** switch. The line follows the timeline: the map draws the
+newest snapshot dated **on or before the end of the time window**, and a badge at the bottom left
+says which date that is ("Frontline as of 28 Aug 2026"). If the window ends before the first
+snapshot, nothing is drawn. If it ends after the last one, the last snapshot stays.
+
+It is updated by hand, there is no automatic download. Each snapshot is one GeoJSON file in
+`frontline/`, listed in `frontline/index.json`:
+
+```json
+{
+  "source": "DeepState",
+  "url": "https://deepstatemap.live",
+  "attribution": "Frontline data: DeepState (deepstatemap.live)",
+  "snapshots": [
+    { "date": "2026-03-01", "file": "2026-03-01.geojson" },
+    { "date": "2026-06-01", "file": "2026-06-01.geojson" }
+  ]
+}
+```
+
+To add a snapshot:
+
+1. Get the DeepState GeoJSON for that day and simplify it (see below).
+2. Save it as `frontline/YYYY-MM-DD.geojson`.
+3. Add `{ "date": "YYYY-MM-DD", "file": "YYYY-MM-DD.geojson" }` to `snapshots`. The order doesn't matter.
+4. Reload the page. No build step is needed, and `node build-data.js` is not involved.
+
+**What is in the folder now.** 56 snapshots, the last one of each month from April 2022 to November 2026,
+taken from DeepState's public history. Each file holds a single shape, the occupied area:
+DeepState's "Occupied", Crimea and CADR/CALR polygons merged into one (so there are no seams
+inside occupied territory), with islands and holes under about 5 km² removed, simplified to about
+200–280 m. That is 30–40 KB per file. The "liberated" and "unknown status" patches, strike arrows,
+unit markers and DeepState's non-Ukrainian territories are left out.
+
+**Correction (Dec 2026).** The five snapshots from April–August 2022 were missing Crimea, Kherson
+oblast, the Zaporizhzhia land corridor (Melitopol, Berdyansk) and Mariupol entirely — about
+78,000 km², occupied since 2014 or the opening weeks of the war, silently absent until the
+September 2022 file. May and June 2022 also had a separate bug: both were fragmented and dropped
+the whole western Donbas core, including Donetsk city, Horlivka and Luhansk city itself. Both are
+fixed by rebuilding each month as the union of the previous corrected month with that month's own
+original shape, so the front only grows the way it demonstrably did in this stretch of the war
+(confirmed against Popasna/Sievierodonetsk/Lysychansk falling in the month each actually fell) and
+nothing is invented beyond what the original files already recorded.
+
+**Making new files yourself.** Raw DeepState files are large and mix many feature types, so before
+saving one: keep only the occupied polygons, merge them into one shape, and simplify (a tolerance
+of a few hundred metres is invisible at this map's zoom). QGIS (Dissolve, then Simplify) or
+mapshaper.org (Dissolve, then Simplify) both do this. Only outlines are drawn (no fill), points are ignored, and
+hovering the line shows "Frontline as of …". Note the outline also follows the coast and the
+Russian border, because it is the outline of the occupied area.
+
+Fetching `frontline/index.json` needs the page to be served over http (`node serve.js` or any static
+host); opening `index.html` straight from disk can't read it, and the Layers panel then says so.
+
+Settings: the `frontline` block in `config.js` (`index`, `label`, `on`, `color`). A view
+can set `frontline: true/false` to switch the layer on or off when selected.
+
+## Data coverage ("no records here")
+
+Court records were retrieved for the 22 jurisdictions in `court_areas.geojson` — occupied Donetsk
+and three Kherson courts. For the rest of occupied Ukraine — **Luhansk, Zaporizhzhia, Crimea and
+most of Kherson** — there are none. Drawn plainly, that reads as "nothing was taken there", which
+is not what the data says.
+
+The **Data coverage** switch in the Layers panel washes that territory back and hatches it, and a
+badge at the bottom left says what the hatching means. Hovering it says so again. The hatch follows
+the timeline the way the frontline does: it is the newest snapshot dated on or before the end of
+the time window.
+
+Inside a documented court area, an empty area means something quite different, and the map now says
+which: hovering or clicking one gives **"No cases in this period"** with the dates actually held
+("Records held: 452 cases, 8 Oct 2024 – 29 Jun 2026"), **"All hidden by filters"** when the filters
+are doing it, or **"No records collected"** if the court really has nothing. Clicking an empty area
+used to do nothing at all.
+
+**Rebuilding it.** The shapes in `coverage/` are `frontline snapshot − documented court areas`,
+one file per frontline snapshot, written by `tools/build-coverage.js`. Re-run it after adding a
+frontline snapshot or changing the court areas:
+
+```
+npm install polygon-clipping    # one-off, on the build machine only
+node tools/build-coverage.js
+```
+
+That is the only thing in the project that wants an npm package, and only here: the browser just
+reads the output. The folder is about 4.8 MB in total, but a page load fetches one file (~90 KB),
+on demand and cached, exactly as the frontline does. Like `frontline/`, it is read with `fetch`,
+so the page has to be served over http; opening `index.html` from disk makes the Layers panel say so.
+
+Settings: the `coverage` block in `config.js` (`index`, `label`, `on`, `color`, `datasets`, `note`,
+`tooltip`). `datasets` limits the layer to the datasets whose records it describes, so it does not
+appear over the Mariupol damage view. A view can set `coverage: true/false`.
+
 ## Where things are
 
 | To change… | Edit |
@@ -59,6 +154,8 @@ plus `areaView`, `areaColor` and `areaOpacity` in `config.js`; a view can set `a
 | Fonts, colours of the interface, sizes | `css/style.css` (variables at the top) |
 | How data is loaded and filtered | `js/store.js` |
 | The map, dots and court areas | `js/map.js` |
+| The frontline layer | `js/frontline.js`, `frontline/index.json` |
+| The "no records" hatching | `js/coverage.js`, `tools/build-coverage.js`, `coverage/` |
 | The histogram / time window | `js/histogram.js` |
 | Panels, popups, buttons, keyboard shortcuts | `js/panels.js` |
 | CSV → data conversion | `build-data.js` |
@@ -73,10 +170,13 @@ to touch it.
 * **Other associations** (mode `FILTER`) are grouped by `filter_path0`. An event is hidden only when
   all of its associations in a group are unticked.
 * Events with no category are listed as **Uncategorised**, so nothing silently disappears.
+* An empty map is never left to speak for itself: see **Data coverage** above for how the map
+  separates "no records were collected" from "nothing in this time window" and "hidden by filters".
 
 ## Hosting later
 
 Copy the whole folder to any static host (GitHub Pages, Netlify, a plain web server). Only
-`data-source/` and the `*.js` build/serve scripts are unnecessary online. Before publishing,
+`data-source/`, `tools/` and the `*.js` build/serve scripts are unnecessary online; `frontline/`
+and `coverage/` are read by the page and must go up with it. Before publishing,
 check the OpenStreetMap tile usage policy; for heavy traffic, switch `basemaps` in
 `config.js` to a tile provider with a key.

@@ -40,6 +40,16 @@
         <p class="hint">Show court cases as dots at the court house, or shade each court's area blue, darker the more cases it has in the time window. Courts that share an area are added together.</p>
         <div id="areamode-list"></div>
       </div>
+      <div id="coverage-block">
+        <h2>Data coverage</h2>
+        <div id="coverage-list"></div>
+        <p class="hint" id="coverage-hint"></p>
+      </div>
+      <div id="frontline-block">
+        <h2>Frontline</h2>
+        <div id="frontline-list"></div>
+        <p class="hint" id="frontline-hint"></p>
+      </div>
       <h2>Base map</h2>
       <div id="basemap-list"></div>
     </div>
@@ -57,6 +67,14 @@
         <li>Dots grow with the number of events at the same location: a dot's area is proportional to its events, all categories on the same scale.</li>
         <li>Each court's area is shaded in proportion to its cases in the time window. Click an area to list its cases.</li>
       </ul>
+      <h2>What the map does not show</h2>
+      <p class="hint">The map can only show records that were collected. Court records were retrieved for the
+        jurisdictions drawn as areas; for the rest of occupied Ukraine &mdash; Luhansk, Zaporizhzhia, Crimea and
+        most of Kherson &mdash; none were. That territory is <span class="hatch-inline"></span>&nbsp;hatched, and an
+        empty space there is a gap in the archive, not a finding. Turn the hatching off under
+        <b>Layers &rarr; Data coverage</b>.</p>
+      <p class="hint">Inside a documented area, &ldquo;no cases in this period&rdquo; does mean what it says:
+        records are held, and none fall in the time window you have open.</p>
       <h2>Sources</h2>
       <a class="qr" href="https://git-we1rdna.github.io/bureaucratic-dispossession-website/" target="_blank" rel="noopener">
         <img src="img/qr-sources.svg" alt="QR code linking to git-we1rdna.github.io/bureaucratic-dispossession-website" />
@@ -65,9 +83,18 @@
   </aside>
 
   <div id="map"></div>
-  <div id="views"></div>
+  <div id="topbar">
+    <div id="views"></div>
+    <div id="layouts" title="Layout (1 / 2 / 3)">
+      <button data-layout="map">Map</button><button data-layout="timeline">Map + timeline</button><button data-layout="full">Full</button>
+    </div>
+  </div>
   <div id="area-legend" hidden></div>
   <div id="key-legend" hidden></div>
+  <div id="badges">
+    <div id="coverage-badge" hidden></div>
+    <div id="frontline-badge" hidden></div>
+  </div>
   <div id="cards" hidden></div>
   <button id="basemap-toggle"><span></span></button>
   <div id="maptip"></div>
@@ -116,6 +143,8 @@
   <script src="data/data.js"></script>
   <script src="js/store.js"></script>
   <script src="js/map.js"></script>
+  <script src="js/coverage.js"></script>
+  <script src="js/frontline.js"></script>
   <script src="js/histogram.js"></script>
   <script src="js/panels.js"></script>
   <script>

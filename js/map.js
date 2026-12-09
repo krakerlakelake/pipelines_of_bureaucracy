@@ -44,6 +44,7 @@
   function setPadding() { map.setPadding({ top: 0, left: 0, right: 0, bottom: TIMELINE_H() }); }
   setPadding();
   window.addEventListener("resize", setPadding);
+  TM.on("layout", () => { setPadding(); map.resize(); });
 
   TM.setBasemap = function (name) {
     S.basemap = name;
@@ -92,6 +93,27 @@
   const aHl = new Int32Array(NA);
   const aFill = [], aLine = [], aLineW = new Float32Array(NA);
   for (let a = 0; a < NA; a++) { aFill.push([0, 0, 0, 0]); aLine.push([0, 0, 0, 0]); }
+  // What the archive holds for each area, before any filter or time window touches it.
+  // An area with records but none in view must not read like an area with no records at all.
+  const aHeld = new Int32Array(NA), aFirst = new Int32Array(NA), aLast = new Int32Array(NA);
+  for (let a = 0; a < NA; a++) {
+    let n = 0, lo = Infinity, hi = -Infinity;
+    for (let k = D.areaEvStart[a]; k < D.areaEvStart[a + 1]; k++) {
+      const d = D.evDay[D.areaEvents[k]];
+      n++;
+      if (d < lo) lo = d;
+      if (d > hi) hi = d;
+    }
+    aHeld[a] = n; aFirst[a] = n ? lo : 0; aLast[a] = n ? hi : 0;
+  }
+  // events of an area inside the current window, ignoring the category/filter checkboxes
+  function areaInWindow(a) {
+    const [w0, w1] = S.window;
+    let n = 0;
+    for (let k = D.areaEvStart[a]; k < D.areaEvStart[a + 1]; k++) { const d = D.evDay[D.areaEvents[k]]; if (d >= w0 && d <= w1) n++; }
+    return n;
+  }
+
   const AREA_RGB = TM.hexToRgb(CONFIG.areaColor || "#1f6fd1");
   const [opMin, opMax] = CONFIG.areaOpacity || [0.06, 0.85];
   const areaFeatures = D.areas.map((a, i) => ({ type: "Feature", geometry: a.geometry, properties: { i } }));
@@ -255,6 +277,7 @@
   /* ---------- deck.gl overlay ---------- */
   const overlay = new deck.MapboxOverlay({ interleaved: false, layers: [] });
   map.addControl(overlay);
+  TM.overlay = overlay; // used by frontline.js to let dots and court areas win over the frontline tooltip
   let version = 0;
 
   function selectLoc(l) { TM.update({ selectedLoc: S.selectedLoc === l ? -1 : l, selectedArea: -1 }); }
@@ -352,7 +375,10 @@
       `<div class="lg-t">${TM.escapeHTML(title)}</div>` +
       `<div class="lg-bar" style="background-image:linear-gradient(to right, rgba(${r},${g},${b},${opMin}), rgba(${r},${g},${b},${opMax}))"></div>` +
       `<div class="lg-s"><span>1</span><span>${areaMax ? areaMax.toLocaleString() : "–"} ${areaUnit(areaMax)}</span></div>` +
-      (fixedScale ? `<div class="lg-n">Darkest = the most any court area has in any ${periodName()}</div>` : "");
+      (fixedScale ? `<div class="lg-n">Darkest = the most any court area has in any ${periodName()}</div>` : "") +
+      (TM.coverageOn && TM.coverageOn()
+        ? `<div class="lg-gap"><span class="hatch-sw"></span><span>No records collected. Unshaded land outside the court areas is not documented either way.</span></div>`
+        : "");
     legend.hidden = false;
   }
 
@@ -425,9 +451,26 @@
     if (!S.datasetOn[D.areas[a].ds]) { hideHover(); return; }
     const n = aCnt[a];
     const courts = D.areas[a].courts.map((c) => escapeHTML(c)).join("<br>");
-    tip.innerHTML = `<b>${n.toLocaleString()} ${areaUnit(n)}</b>${S.highlight && aHl[a] ? ` · ${aHl[a]} in highlighted period` : ""}<br>${courts}`;
+    tip.innerHTML = `<b>${emptyAware(n, a)}</b>${S.highlight && aHl[a] ? ` · ${aHl[a]} in highlighted period` : ""}<br>${courts}${heldNote(a, n)}`;
     placeTip(info);
   }
+
+  /*
+   * Zero is three different statements and the map must not blur them:
+   *   nothing in this time window · everything here is filtered out · no records at all.
+   * Territory with no records at all is hatched by coverage.js instead.
+   */
+  function emptyAware(n, a) {
+    if (n > 0) return `${n.toLocaleString()} ${areaUnit(n)}`;
+    if (!aHeld[a]) return "No records collected";
+    return areaInWindow(a) ? "None shown · all hidden by filters" : "No " + areaUnit(2) + " in this period";
+  }
+  function heldNote(a, n) {
+    if (!aHeld[a]) return `<div class="tip-n">No ${areaUnit(2)} have been collected for this court.</div>`;
+    if (n > 0) return "";
+    return `<div class="tip-n">Records held: ${aHeld[a].toLocaleString()} ${areaUnit(aHeld[a])}, ${TM.fmtDay(aFirst[a])} – ${TM.fmtDay(aLast[a])}.</div>`;
+  }
+  TM.areaEmptyState = { held: aHeld, first: aFirst, last: aLast, inWindow: areaInWindow, unit: areaUnit };
 
   // click on empty map closes the cards
   map.on("click", (e) => {

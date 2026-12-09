@@ -29,6 +29,26 @@
   }
   $("panel-close").addEventListener("click", () => setPanel(null));
 
+  /* ---------- layout: map only / map + timeline / full ---------- */
+  const LAYOUTS = ["map", "timeline", "full"];
+  TM.setLayout = function (name) {
+    if (!LAYOUTS.includes(name)) return;
+    S.layout = name;
+    LAYOUTS.forEach((l) => document.body.classList.toggle("layout-" + l, l === name));
+    document.querySelectorAll("#layouts button").forEach((b) => b.classList.toggle("active", b.dataset.layout === name));
+    if (name !== "full") setPanel(null);
+    TM.emit("layout", name);
+    const url = new URL(location.href);
+    url.searchParams.set("layout", name);
+    history.replaceState(null, "", url);
+  };
+  $("layouts").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-layout]");
+    if (b) TM.setLayout(b.dataset.layout);
+  });
+  const wantedLayout = new URLSearchParams(location.search).get("layout") || CONFIG.defaultLayout;
+  TM.setLayout(LAYOUTS.includes(wantedLayout) ? wantedLayout : "full");
+
   /* ---------- views ---------- */
   const viewsEl = $("views");
   viewsEl.innerHTML = CONFIG.views.map((v) => `<button data-view="${esc(v.id)}">${esc(v.label)}</button>`).join("");
@@ -181,6 +201,13 @@
     if (key === lastKey) return;
     const sameLoc = lastKey.split(":")[0] === target;
     lastKey = key;
+    // Clicking a court area with nothing in it used to do nothing at all, which looks like a
+    // broken click and says nothing about why it is empty. Answer the question instead.
+    if (S.selectedArea >= 0 && !sel.length) {
+      cardsEl.innerHTML = emptyAreaHTML(S.selectedArea);
+      cardsEl.hidden = false;
+      return;
+    }
     if (!anySelected() || !sel.length) {
       cardsEl.hidden = true;
       cardsEl.innerHTML = "";
@@ -208,6 +235,30 @@
     cardsEl.innerHTML = html;
     cardsEl.hidden = false;
     cardsEl.querySelector(".card-list").scrollTop = scroll;
+  }
+
+  function emptyAreaHTML(a) {
+    const E = TM.areaEmptyState || {};
+    const courts = D.areas[a].courts;
+    const place = courts.length === 1 ? courts[0] : `${courts.length} courts sharing this area`;
+    const held = E.held ? E.held[a] : 0;
+    const unit = E.unit ? E.unit : (n) => (n === 1 ? "case" : "cases");
+    const windowText = `${TM.fmtDay(S.window[0])} – ${TM.fmtDay(S.window[1])}`;
+    let head, body;
+    if (!held) {
+      head = "No records collected";
+      body = `<p>Nothing has been collected for this court. That is a gap in the archive: it is not evidence that no ${unit(2)} were brought here.</p>`;
+    } else if (E.inWindow && E.inWindow(a) > 0) {
+      head = "All hidden by filters";
+      body = `<p>This area has ${E.inWindow(a).toLocaleString()} ${unit(E.inWindow(a))} inside the time window, all of them hidden by the current filters.</p>
+        <p class="muted">Open <b>Filters</b> and tick the categories you want back.</p>`;
+    } else {
+      head = `No ${unit(2)} in this period`;
+      body = `<p>Records <em>are</em> held for this court &mdash; ${held.toLocaleString()} ${unit(held)}, ${TM.fmtDay(E.first[a])} &ndash; ${TM.fmtDay(E.last[a])} &mdash; but none of them fall in the open time window.</p>
+        <p class="muted">Widen the window or press <b>full range</b> under the timeline.</p>`;
+    }
+    return `<div class="card-head"><div><div class="ch-count">${esc(head)}</div><div class="ch-place">${esc(place)}</div><div class="ch-span">${esc(windowText)}</div></div><button class="close" title="Close (Esc)">×</button></div>
+      <div class="card-empty">${body}</div>`;
   }
 
   function cardHTML(i, hl, showPlace) {
@@ -249,7 +300,8 @@
     if (e.key === "Escape") {
       if (S.highlight || anySelected()) TM.update({ highlight: null, selectedLoc: -1, selectedArea: -1 });
       else setPanel(null);
-    } else if (e.key === "ArrowLeft") TM.histogram.stepWindow(-1);
+    } else if (!e.metaKey && !e.ctrlKey && !e.altKey && ["1", "2", "3"].includes(e.key)) TM.setLayout(LAYOUTS[+e.key - 1]);
+    else if (e.key === "ArrowLeft") TM.histogram.stepWindow(-1);
     else if (e.key === "ArrowRight") TM.histogram.stepWindow(1);
   });
 
