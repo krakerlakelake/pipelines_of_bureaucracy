@@ -100,6 +100,42 @@ host); opening `index.html` straight from disk can't read it, and the Layers pan
 Settings: the `frontline` block in `config.js` (`index`, `label`, `on`, `color`). A view
 can set `frontline: true/false` to switch the layer on or off when selected.
 
+## Data coverage ("no records here")
+
+Court records were retrieved for the 22 jurisdictions in `court_areas.geojson` — occupied Donetsk
+and three Kherson courts. For the rest of occupied Ukraine — **Luhansk, Zaporizhzhia, Crimea and
+most of Kherson** — there are none. Drawn plainly, that reads as "nothing was taken there", which
+is not what the data says.
+
+The **Data coverage** switch in the Layers panel washes that territory back and hatches it, and a
+badge at the bottom left says what the hatching means. Hovering it says so again. The hatch follows
+the timeline the way the frontline does: it is the newest snapshot dated on or before the end of
+the time window.
+
+Inside a documented court area, an empty area means something quite different, and the map now says
+which: hovering or clicking one gives **"No cases in this period"** with the dates actually held
+("Records held: 452 cases, 8 Oct 2024 – 29 Jun 2026"), **"All hidden by filters"** when the filters
+are doing it, or **"No records collected"** if the court really has nothing. Clicking an empty area
+used to do nothing at all.
+
+**Rebuilding it.** The shapes in `coverage/` are `frontline snapshot − documented court areas`,
+one file per frontline snapshot, written by `tools/build-coverage.js`. Re-run it after adding a
+frontline snapshot or changing the court areas:
+
+```
+npm install polygon-clipping    # one-off, on the build machine only
+node tools/build-coverage.js
+```
+
+That is the only thing in the project that wants an npm package, and only here: the browser just
+reads the output. The folder is about 4.8 MB in total, but a page load fetches one file (~90 KB),
+on demand and cached, exactly as the frontline does. Like `frontline/`, it is read with `fetch`,
+so the page has to be served over http; opening `index.html` from disk makes the Layers panel say so.
+
+Settings: the `coverage` block in `config.js` (`index`, `label`, `on`, `color`, `datasets`, `note`,
+`tooltip`). `datasets` limits the layer to the datasets whose records it describes, so it does not
+appear over the Mariupol damage view. A view can set `coverage: true/false`.
+
 ## Where things are
 
 | To change… | Edit |
@@ -109,6 +145,7 @@ can set `frontline: true/false` to switch the layer on or off when selected.
 | How data is loaded and filtered | `js/store.js` |
 | The map, dots and court areas | `js/map.js` |
 | The frontline layer | `js/frontline.js`, `frontline/index.json` |
+| The "no records" hatching | `js/coverage.js`, `tools/build-coverage.js`, `coverage/` |
 | The histogram / time window | `js/histogram.js` |
 | Panels, popups, buttons, keyboard shortcuts | `js/panels.js` |
 | CSV → data conversion | `build-data.js` |
@@ -123,10 +160,13 @@ to touch it.
 * **Other associations** (mode `FILTER`) are grouped by `filter_path0`. An event is hidden only when
   all of its associations in a group are unticked.
 * Events with no category are listed as **Uncategorised**, so nothing silently disappears.
+* An empty map is never left to speak for itself: see **Data coverage** above for how the map
+  separates "no records were collected" from "nothing in this time window" and "hidden by filters".
 
 ## Hosting later
 
 Copy the whole folder to any static host (GitHub Pages, Netlify, a plain web server). Only
-`data-source/` and the `*.js` build/serve scripts are unnecessary online. Before publishing,
+`data-source/`, `tools/` and the `*.js` build/serve scripts are unnecessary online; `frontline/`
+and `coverage/` are read by the page and must go up with it. Before publishing,
 check the OpenStreetMap tile usage policy; for heavy traffic, switch `basemaps` in
 `config.js` to a tile provider with a key.

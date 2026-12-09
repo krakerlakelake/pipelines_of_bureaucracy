@@ -103,6 +103,30 @@ window.CONFIG = {
     color: "#ff3b30",
   },
 
+  /* ---------- Data coverage ("no records here") ----------
+   * The map can only show what was collected, and a blank map does not say which it is:
+   * nothing happened, or nothing was found. This layer removes the ambiguity by hatching
+   * occupied territory we hold NO court records for. The shapes are built by
+   * `node tools/build-coverage.js` into `coverage/` (frontline snapshot minus the court
+   * areas), so the hatch follows the timeline exactly as the frontline does. Re-run that
+   * script after adding a frontline snapshot or changing the court areas.
+   *   index     the list of coverage files; the files sit in the same folder
+   *   datasets  only draw the hatch while one of these datasets is on (it describes their
+   *             records). Leave it out to use every dataset that has court areas.
+   *   on        start with the layer switched on (a view can override with coverage: true/false)
+   *   note      the sentence under the switch in the Layers panel
+   *   tooltip   what hovering the hatched area says
+   */
+  coverage: {
+    index: "coverage/index.json",
+    label: "No records",
+    on: true,
+    color: "#d8d2c6",
+    datasets: ["dispossession"],
+    note: "Occupied territory with no court records collected: Luhansk, Zaporizhzhia, Crimea and most of Kherson. Blank space there is a gap in the archive, not a finding.",
+    tooltip: "No court records have been collected for this territory. The absence of markers here is a gap in the archive, not a finding.",
+  },
+
   /* ---------- Size and shading scale ----------
    * Dot sizes and area shading share one rule. "fixed" (default): the top of the scale is
    * the most events any dot (or area) has in any period as long as the time window, so
@@ -131,6 +155,7 @@ window.CONFIG = {
       pitch: 0,
       basemap: "map",
       window: ["2026-02-01", "2026-08-31"],
+      coverage: true,
     },
     {
       id: "damage",
@@ -143,6 +168,7 @@ window.CONFIG = {
       basemap: "map",
       window: ["2022-03-01", "2026-08-31"],
       legend: true,
+      coverage: false,
     },
   ],
 
