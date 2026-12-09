@@ -82,6 +82,12 @@ a:hover { color: var(--accent); }
 #panel-close:hover { color: var(--offwhite); }
 #panel h2 { font-size: var(--large); text-transform: uppercase; letter-spacing: 0.1em; margin: 0 0 8px; font-weight: 700; }
 #panel h2:not(:first-child) { margin-top: 26px; }
+/* Each of these sits in its own wrapper div, so its <h2> is that div's first child and the
+   rule above never matches it (the div's own first child, not the panel's). Put the gap on
+   the wrapper instead. Note it only shows where the preceding element has no bottom margin:
+   after a <p class="hint"> the hint's own 16px wins, since adjacent margins collapse to the
+   larger of the two. "Base map" is a direct child, so it still takes the 26px rule above. */
+#areamode-block, #coverage-block, #frontline-block { margin-top: 13px; }
 #panel .hint { color: var(--midwhite); font-size: var(--small); line-height: 1.5; margin: 0 0 16px; }
 #panel section.ds { margin-bottom: 22px; }
 #panel section.ds.off { opacity: 0.45; }
@@ -176,8 +182,11 @@ kbd { border: 1px solid var(--midwhite); border-radius: 3px; padding: 0 4px; fon
 
 /* ---------- badges (bottom left, above the map attribution) ---------- */
 #badges {
-  position: fixed; left: calc(var(--toolbar-w) + 14px); bottom: calc(var(--timeline-h) + 34px); z-index: 10;
-  display: flex; flex-direction: column; gap: 5px; align-items: flex-start; pointer-events: none;
+  /* The attribution pill sits at bottom: var(--timeline-h) plus MapLibre's own 10px margin and
+     its ~24px height, i.e. its top edge is at timeline-h + 34px. Clear that by the same 8px
+     the badges use between themselves, so the stack doesn't sit flush on the attribution. */
+  position: fixed; left: calc(var(--toolbar-w) + 14px); bottom: calc(var(--timeline-h) + 42px); z-index: 10;
+  display: flex; flex-direction: column; gap: 8px; align-items: flex-start; pointer-events: none;
 }
 #badges > div {
   background: var(--panel-bg); border: 1px solid var(--midgrey); padding: 6px 10px;
