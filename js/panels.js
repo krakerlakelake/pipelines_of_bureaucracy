@@ -29,8 +29,10 @@
   }
   $("panel-close").addEventListener("click", () => setPanel(null));
 
-  /* ---------- layout: map only / map + timeline / full ---------- */
-  const LAYOUTS = ["map", "timeline", "full"];
+  /* ---------- layout: map only / map + timeline / full / story (narration beside the map) ---------- */
+  const hasStory = !!(window.NARRATION && Array.isArray(NARRATION.chapters) && NARRATION.chapters.length);
+  const LAYOUTS = ["map", "timeline", "full"].concat(hasStory ? ["story"] : []);
+  $("layouts").querySelector('[data-layout="story"]').hidden = !hasStory;
   TM.setLayout = function (name) {
     if (!LAYOUTS.includes(name)) return;
     S.layout = name;
@@ -300,7 +302,7 @@
     if (e.key === "Escape") {
       if (S.highlight || anySelected()) TM.update({ highlight: null, selectedLoc: -1, selectedArea: -1 });
       else setPanel(null);
-    } else if (!e.metaKey && !e.ctrlKey && !e.altKey && ["1", "2", "3"].includes(e.key)) TM.setLayout(LAYOUTS[+e.key - 1]);
+    } else if (!e.metaKey && !e.ctrlKey && !e.altKey && /^[1-9]$/.test(e.key) && LAYOUTS[+e.key - 1]) TM.setLayout(LAYOUTS[+e.key - 1]);
     else if (e.key === "ArrowLeft") TM.histogram.stepWindow(-1);
     else if (e.key === "ArrowRight") TM.histogram.stepWindow(1);
   });

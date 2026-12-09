@@ -282,22 +282,44 @@
     };
   };
 
-  TM.applyView = function (viewId) {
-    const v = CONFIG.views.find((x) => x.id === viewId);
+  /*
+   * Category ids may end in "*" to match by prefix, e.g. "damage:*".
+   * TM.matchAssocs(["court_case", "damage:*"]) gives the global indices of the matching associations.
+   */
+  TM.matchAssocs = function (ids) {
+    const out = [];
+    assocs.forEach((a, i) => {
+      if (a.pseudo) return;
+      if (ids.some((id) => (id.endsWith("*") ? a.id.startsWith(id.slice(0, -1)) : a.id === id))) out.push(i);
+    });
+    return out;
+  };
+
+  /*
+   * TM.applyView(idOrView): switch to one of CONFIG.views by id, or to a view object of
+   * the same shape (the narration passes its chapters this way). Besides the view keys,
+   * an object may give categories: a list of category ids to show alone (null = all on);
+   * leave it out to keep the current filters.
+   */
+  TM.applyView = function (view) {
+    const v = typeof view === "string" ? CONFIG.views.find((x) => x.id === view) : view;
     if (!v) return;
-    TM.update(
-      {
-        view: v.id,
-        datasetOn: datasets.map((d) => v.datasets.includes(d.id)),
-        window: v.window ? [TM.dayFromISO(v.window[0]), TM.dayFromISO(v.window[1])] : state.window,
-        basemap: v.basemap || state.basemap,
-        areaView: v.areaView !== undefined ? nAreas > 0 && !!v.areaView : state.areaView,
-        highlight: null,
-        selectedLoc: -1,
-        selectedArea: -1,
-      },
-      "filters"
-    );
+    const patch = {
+      view: v.id,
+      viewDef: v,
+      datasetOn: v.datasets ? datasets.map((d) => v.datasets.includes(d.id)) : state.datasetOn,
+      window: v.window ? [TM.dayFromISO(v.window[0]), TM.dayFromISO(v.window[1])] : state.window,
+      basemap: v.basemap || state.basemap,
+      areaView: v.areaView !== undefined ? nAreas > 0 && !!v.areaView : state.areaView,
+      highlight: null,
+      selectedLoc: -1,
+      selectedArea: -1,
+    };
+    if (v.categories !== undefined) {
+      const on = v.categories ? new Set(TM.matchAssocs(v.categories)) : null;
+      patch.assocOn = Uint8Array.from(assocs, (a, i) => (!on || a.mode !== "CATEGORY" || on.has(i) ? 1 : 0));
+    }
+    TM.update(patch, "filters");
     TM.emit("view", v);
   };
 })();

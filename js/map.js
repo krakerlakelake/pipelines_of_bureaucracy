@@ -56,7 +56,9 @@
 
   TM.on("view", (v) => {
     TM.setBasemap(v.basemap || S.basemap);
-    map.flyTo({ center: v.center, zoom: v.zoom, bearing: v.bearing || 0, pitch: v.pitch || 0, duration: 1600, essential: true });
+    if (v.center === undefined && v.zoom === undefined) return; // narration chapters may keep the camera where it is
+    const duration = v.flyDuration !== undefined ? v.flyDuration : 1600;
+    map.flyTo({ center: v.center, zoom: v.zoom, bearing: v.bearing || 0, pitch: v.pitch || 0, duration, essential: duration > 0 });
   });
 
   /* ---------- per-location aggregation ---------- */
@@ -391,7 +393,7 @@
   const keyLegend = document.getElementById("key-legend");
   const colorOrder = Object.keys(CONFIG.colors || {});
   function legendSetting() {
-    const v = CONFIG.views.find((x) => x.id === S.view) || {};
+    const v = S.viewDef || CONFIG.views.find((x) => x.id === S.view) || {};
     return v.legend !== undefined ? v.legend : CONFIG.legend || false;
   }
   function renderKeyLegend() {

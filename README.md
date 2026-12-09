@@ -146,6 +146,37 @@ Settings: the `coverage` block in `config.js` (`index`, `label`, `on`, `color`, 
 `tooltip`). `datasets` limits the layer to the datasets whose records it describes, so it does not
 appear over the Mariupol damage view. A view can set `coverage: true/false`.
 
+## Story (narration beside the map)
+
+The page opens in the **Story** layout: a narration on the left half, the map and timeline on the
+right. As each chapter reaches the reading line, the map switches to that chapter's datasets,
+categories, camera and time window. Some chapters also animate the window, so the timeline,
+the frontline and the dots move while the chapter is read.
+
+* **Reading at your own pace.** Scroll the text, click a dimmed chapter or one of the segments at
+  the top, or use <kbd>↓</kbd> <kbd>↑</kbd> (also <kbd>Space</kbd>, <kbd>Page Down</kbd>/<kbd>Page Up</kbd>).
+* **Letting it play.** The story moves on by itself, giving each chapter time to be read (from
+  its word count), and starts again after the last one. As soon as the reader scrolls, clicks
+  or touches the map or timeline, it stops. After `resumeAfter` seconds of no input it plays
+  on, so a screen left alone in an exhibition keeps going. The **Pause** button stops it until
+  **Play** is pressed. Visitors whose system asks for reduced motion get no autoplay, camera
+  flights or animations.
+* The layout buttons at the top of the map switch between **Map**, **Map + timeline**, **Full**
+  and **Story** (keys <kbd>1</kbd>–<kbd>4</kbd>). The URL says which, and links to a chapter
+  work: `?layout=story&chapter=court`. `defaultLayout` in `config.js` sets the layout the page
+  opens in; set it to `"full"` to open on the full map instead. Leaving the story keeps the place
+  and time on screen, but shows every category again and puts the frontline and coverage layers
+  back to their `config.js` settings, since chapters narrow them down.
+
+The chapters are in `narration.js`, next to `config.js`, and the comment at the top of that file
+explains every setting. A chapter's `map` takes the same keys as a view (`datasets`, `center`,
+`zoom`, `window`, `areaView`, `coverage`, `frontline`, `legend`, …), plus `categories` to show
+some categories alone, `animate` (`"grow"` or `"slide"`) for the window, and `select` to open the
+event cards of one place. Settings a chapter leaves out carry over from the chapters before it.
+In the text, `{n:court_case}` is replaced by the number of events in that category and
+`{{court_case}}` by a dot in its map colour, so headline figures follow the data when it is
+rebuilt. Figures typed out by hand (percentages, single days) need checking after a rebuild.
+
 ## Where things are
 
 | To change… | Edit |
@@ -157,7 +188,9 @@ appear over the Mariupol damage view. A view can set `coverage: true/false`.
 | The frontline layer | `js/frontline.js`, `frontline/index.json` |
 | The "no records" hatching | `js/coverage.js`, `tools/build-coverage.js`, `coverage/` |
 | The histogram / time window | `js/histogram.js` |
-| Panels, popups, buttons, keyboard shortcuts | `js/panels.js` |
+| Panels, popups, buttons, keyboard shortcuts, layouts | `js/panels.js` |
+| The story: chapter text and what the map shows | `narration.js` |
+| How the story scrolls, plays and drives the map | `js/narration.js` |
 | CSV → data conversion | `build-data.js` |
 
 `lib/` holds MapLibre GL and deck.gl (open source, MIT/BSD licences included); you don't need

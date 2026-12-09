@@ -82,11 +82,14 @@
     </div>
   </aside>
 
+  <!-- narration: the "Story" layout, filled from narration.js -->
+  <aside id="narration" aria-label="Story"></aside>
+
   <div id="map"></div>
   <div id="topbar">
     <div id="views"></div>
-    <div id="layouts" title="Layout (1 / 2 / 3)">
-      <button data-layout="map">Map</button><button data-layout="timeline">Map + timeline</button><button data-layout="full">Full</button>
+    <div id="layouts" title="Layout (keys 1 to 4)">
+      <button data-layout="map">Map</button><button data-layout="timeline">Map + timeline</button><button data-layout="full">Full</button><button data-layout="story">Story</button>
     </div>
   </div>
   <div id="area-legend" hidden></div>
@@ -140,6 +143,7 @@
   <script src="lib/maplibre-gl.js"></script>
   <script src="lib/deck.gl.min.js"></script>
   <script src="config.js"></script>
+  <script src="narration.js"></script>
   <script src="data/data.js"></script>
   <script src="js/store.js"></script>
   <script src="js/map.js"></script>
@@ -147,6 +151,7 @@
   <script src="js/frontline.js"></script>
   <script src="js/histogram.js"></script>
   <script src="js/panels.js"></script>
+  <script src="js/narration.js"></script>
   <script>
     TM.updateNow();
     TM.histogram.setBin(CONFIG.defaultBin || "auto");

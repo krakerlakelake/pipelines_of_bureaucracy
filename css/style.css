@@ -307,3 +307,86 @@ body.layout-map #toolbar, body.layout-map #panel, body.layout-map #timeline, bod
   #badges { max-width: calc(100vw - var(--toolbar-w) - 28px); }
   #key-legend { max-width: 160px; }
 }
+
+/* ---------- story layout: narration on the left, map and timeline on the right ----------
+   The narration takes the toolbar's place: everything positioned from --toolbar-w
+   (map, timeline, view buttons, badges, legends) moves over with it. */
+:root { --narr-w: clamp(360px, 40vw, 640px); }
+#narration { display: none; }
+body.layout-story { --toolbar-w: var(--narr-w); --card-w: min(380px, calc((100vw - var(--narr-w)) * 0.5)); }
+body.layout-story #toolbar, body.layout-story #panel, body.layout-story #views { display: none !important; }
+body.layout-story #narration {
+  display: flex; flex-direction: column; position: fixed; top: 0; bottom: 0; left: 0; width: var(--narr-w); z-index: 21;
+  background: var(--darkgrey); border-right: 1px solid var(--black); box-shadow: 10px 0 38px rgba(0, 0, 0, 0.3);
+}
+
+.nr-head { flex: 0 0 auto; padding: 22px 30px 10px; border-bottom: 1px solid var(--midgrey); }
+.nr-brand { text-transform: uppercase; letter-spacing: 0.12em; }
+.nr-title { margin: 0; font-size: var(--large); font-weight: 700; color: var(--offwhite); }
+.nr-sub { margin: 5px 0 0; font-size: var(--xsmall); color: var(--midwhite); }
+.nr-controls { display: flex; align-items: center; gap: 6px; margin-top: 16px; }
+.nr-controls button {
+  background: none; color: var(--midwhite); border: 1px solid var(--darkwhite); cursor: pointer; transition: 0.2s ease;
+  font-size: var(--xsmall); text-transform: uppercase; letter-spacing: 0.1em; padding: 5px 10px; line-height: 1.2;
+}
+.nr-controls button:hover { color: var(--offwhite); border-color: var(--offwhite); }
+.nr-play { display: inline-flex; align-items: center; gap: 7px; min-width: 82px; }
+.nr-play svg { width: 10px; height: 10px; fill: currentColor; }
+.nr-play .i-pause, .nr-play.on .i-play { display: none; }
+.nr-play.on .i-pause { display: inline; }
+.nr-play.on { color: var(--accent); border-color: var(--accent); }
+.nr-step { font-size: 12px !important; padding: 3px 9px !important; }
+.nr-count { min-width: 58px; text-align: center; font-size: var(--small); color: var(--lightwhite); letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }
+.nr-status { margin-left: auto; font-size: var(--xsmall); color: var(--darkwhite); letter-spacing: 0.04em; text-align: right; }
+/* chapter progress: one segment per chapter, the current one fills up while the story plays */
+.nr-segs { display: flex; gap: 3px; margin-top: 12px; }
+.nr-segs button { flex: 1; padding: 6px 0; background: none; border: 0; cursor: pointer; }
+.nr-segs i { display: block; position: relative; height: 3px; background: var(--midgrey); overflow: hidden; transition: background 0.2s ease; }
+.nr-segs b { position: absolute; top: 0; bottom: 0; left: 0; width: 0; background: var(--darkwhite); }
+.nr-segs .on b { background: var(--offwhite); }
+.nr-segs button:hover i { background: var(--darkwhite); }
+
+.nr-scroll { flex: 1; min-height: 0; overflow-y: auto; position: relative; padding: 5vh 30px 62vh; outline: none; }
+.nr-ch { min-height: 58vh; padding: 8px 0 48px; opacity: 0.28; transition: opacity 0.5s ease; cursor: pointer; }
+.nr-ch.active { opacity: 1; cursor: auto; }
+.nr-ch:not(.active):hover { opacity: 0.5; }
+.nr-kicker { margin: 0 0 12px; color: var(--accent); font-size: var(--xsmall); text-transform: uppercase; letter-spacing: 0.14em; }
+.nr-ch h2 { margin: 0; font-size: 26px; line-height: 1.2; font-weight: 700; color: var(--offwhite); }
+.nr-when { margin: 10px 0 0; font-size: var(--xsmall); color: var(--midwhite); text-transform: uppercase; letter-spacing: 0.1em; }
+.nr-stat { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin: 24px 0 6px; }
+.nr-stat b { font-size: 46px; line-height: 1; font-weight: 700; color: var(--offwhite); font-variant-numeric: tabular-nums; }
+.nr-stat span { font-size: var(--small); color: var(--lightwhite); text-transform: uppercase; letter-spacing: 0.1em; }
+.nr-ch p, .nr-ch li { font-size: 15px; line-height: 1.7; color: var(--lightwhite); }
+.nr-ch p { margin: 16px 0 0; max-width: 62ch; }
+.nr-ch ul { list-style: none; margin: 18px 0 0; padding: 0 0 0 18px; border-left: 1px solid var(--darkwhite); max-width: 62ch; }
+.nr-ch li { position: relative; padding-bottom: 14px; }
+.nr-ch li::before { content: ""; position: absolute; left: -22px; top: 5px; width: 7px; height: 7px; border-radius: 50%; background: var(--offwhite); }
+.nr-ch li b { display: block; font-weight: normal; font-size: var(--xsmall); color: var(--offwhite); text-transform: uppercase; letter-spacing: 0.1em; }
+.nr-sw { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin: 0 2px 1px; vertical-align: middle; box-shadow: 0 0 0 1.2px rgba(255, 255, 255, 0.85); }
+.nr-end { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.nr-end button {
+  background: none; color: var(--offwhite); border: 1px solid var(--offwhite); cursor: pointer; transition: 0.2s ease;
+  font-size: var(--small); text-transform: uppercase; letter-spacing: 0.1em; padding: 9px 16px;
+}
+.nr-end button:first-child, .nr-end button:hover { color: var(--accent); border-color: var(--accent); }
+
+/* small screens: the narration becomes the lower part of the screen, map and timeline above it */
+@media (max-width: 760px) {
+  body.layout-story {
+    --toolbar-w: 0px; --narr-h: 46vh; --tl-h: 130px; --card-w: calc(100vw - 20px);
+    --timeline-h: calc(var(--tl-h) + var(--narr-h)); /* fixed elements keep clear of both */
+  }
+  body.layout-story #narration { top: auto; right: 0; width: auto; height: var(--narr-h); border-right: 0; border-top: 1px solid var(--black); }
+  body.layout-story #map { bottom: var(--narr-h); }
+  body.layout-story #timeline { bottom: var(--narr-h); height: var(--tl-h); }
+  body.layout-story .maplibregl-ctrl-bottom-right, body.layout-story .maplibregl-ctrl-bottom-left { bottom: var(--tl-h); }
+  .nr-head { padding: 8px 16px 2px; }
+  .nr-brand { display: none; }
+  .nr-controls { margin-top: 0; }
+  .nr-scroll { padding: 14px 16px calc(var(--narr-h) * 0.62); }
+  .nr-ch { min-height: calc(var(--narr-h) * 0.6); padding-bottom: 28px; }
+  .nr-ch h2 { font-size: 20px; }
+  .nr-stat { margin-top: 16px; }
+  .nr-stat b { font-size: 32px; }
+  .nr-ch p, .nr-ch li { font-size: 14px; }
+}

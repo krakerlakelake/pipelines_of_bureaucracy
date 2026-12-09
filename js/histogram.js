@@ -419,14 +419,18 @@
 
   canvas.addEventListener("dblclick", () => { TM.histogram.fitAll(); });
 
+  function windowDomain(w = S.window) {
+    const pad = Math.max(2, (w[1] - w[0]) * 0.08);
+    return [w[0] - pad, w[1] + 1 + pad];
+  }
+
   /* ---------- public API for the header buttons ---------- */
   TM.histogram = {
     setBin(mode) { binMode = mode; refreshBinning(true); draw(); TM.emit("bin", { mode: binMode, effective: bin }); },
     getBin: () => ({ mode: binMode, effective: bin }),
     fitAll() { computeExtent(); domain = extent.slice(); refreshBinning(); draw(); TM.emit("bin", { mode: binMode, effective: bin }); },
     fitWindow() {
-      const pad = Math.max(2, (S.window[1] - S.window[0]) * 0.08);
-      domain = [S.window[0] - pad, S.window[1] + 1 + pad];
+      domain = windowDomain();
       refreshBinning(); draw(); TM.emit("bin", { mode: binMode, effective: bin });
     },
     stepWindow(dir) {
@@ -440,7 +444,8 @@
     if (key !== datasetKey) {
       datasetKey = key;
       computeExtent();
-      domain = extent.slice();
+      domain = fitTo ? windowDomain(fitTo) : extent.slice();
+      fitTo = null;
       refreshBinning(true);
       TM.emit("bin", { mode: binMode, effective: bin });
     } else if (info.filters) computeCounts();
@@ -448,7 +453,10 @@
     draw();
   });
   TM.on("hoverday", draw);
-  TM.on("view", () => { datasetKey = ""; });
+  // A view (or narration chapter) refits the timeline: to the full range, or with timeline: "window"
+  // to its window. The window is taken now, as an animation may already have moved it by the refit.
+  let fitTo = null;
+  TM.on("view", (v) => { datasetKey = ""; fitTo = v.timeline === "window" ? S.window.slice() : null; });
 
   // first layout
   computeExtent();
