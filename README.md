@@ -87,6 +87,16 @@ inside occupied territory), with islands and holes under about 5 km² removed, s
 200–280 m. That is 30–40 KB per file. The "liberated" and "unknown status" patches, strike arrows,
 unit markers and DeepState's non-Ukrainian territories are left out.
 
+**Correction (Dec 2026).** The five snapshots from April–August 2022 were missing Crimea, Kherson
+oblast, the Zaporizhzhia land corridor (Melitopol, Berdyansk) and Mariupol entirely — about
+78,000 km², occupied since 2014 or the opening weeks of the war, silently absent until the
+September 2022 file. May and June 2022 also had a separate bug: both were fragmented and dropped
+the whole western Donbas core, including Donetsk city, Horlivka and Luhansk city itself. Both are
+fixed by rebuilding each month as the union of the previous corrected month with that month's own
+original shape, so the front only grows the way it demonstrably did in this stretch of the war
+(confirmed against Popasna/Sievierodonetsk/Lysychansk falling in the month each actually fell) and
+nothing is invented beyond what the original files already recorded.
+
 **Making new files yourself.** Raw DeepState files are large and mix many feature types, so before
 saving one: keep only the occupied polygons, merge them into one shape, and simplify (a tolerance
 of a few hundred metres is invisible at this map's zoom). QGIS (Dissolve, then Simplify) or
