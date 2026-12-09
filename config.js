@@ -189,6 +189,7 @@ window.CONFIG = {
   /* ---------- Look ---------- */
   eventRadius: 4, // radius of a dot with one event, px
   maxEventRadius: 28, // radius of the biggest dot; a dot's area is proportional to its events, the same scale for every category
+  defaultLayout: "full", // "map" (map only) | "timeline" (map + timeline) | "full" (toolbar, panels and timeline); ?layout=… in the URL overrides it
   defaultBin: "auto", // histogram bin size: "auto" | "day" | "week" | "month"
 };
 

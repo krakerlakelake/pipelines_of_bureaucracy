@@ -138,13 +138,16 @@ kbd { border: 1px solid var(--midwhite); border-radius: 3px; padding: 0 4px; fon
 #histtip .hint { color: var(--darkwhite); font-size: var(--xsmall); margin-top: 4px; }
 
 /* ---------- view buttons ---------- */
-#views { position: fixed; top: 14px; left: calc(var(--toolbar-w) + 14px); z-index: 10; display: flex; gap: 6px; }
-#views button {
+#topbar { position: fixed; top: 14px; left: calc(var(--toolbar-w) + 14px); z-index: 10; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+#views, #layouts { display: flex; gap: 6px; }
+#views button, #layouts button {
   background: var(--panel-bg); color: var(--midwhite); border: 1px solid var(--darkwhite);
   padding: 8px 14px; font-size: var(--small); text-transform: uppercase; letter-spacing: 0.1em; cursor: pointer; transition: 0.2s ease;
 }
-#views button:hover { color: var(--offwhite); border-color: var(--offwhite); }
-#views button.active { color: var(--accent); border-color: var(--accent); }
+#views button:hover, #layouts button:hover { color: var(--offwhite); border-color: var(--offwhite); }
+#layouts { gap: 0; }
+#layouts button { margin-left: -1px; }
+#views button.active, #layouts button.active { color: var(--accent); border-color: var(--accent); }
 
 /* ---------- court area legend ---------- */
 #area-legend {
@@ -274,6 +277,12 @@ kbd { border: 1px solid var(--midwhite); border-radius: 3px; padding: 0 4px; fon
 
 #loading { position: fixed; inset: 0; display: grid; place-items: center; background: var(--black); z-index: 100; text-transform: uppercase; letter-spacing: 0.15em; color: var(--midwhite); }
 
+/* ---------- layout modes (body class set from panels.js) ---------- */
+body.layout-timeline, body.layout-map { --toolbar-w: 0px; }
+body.layout-map { --timeline-h: 0px; }
+body.layout-timeline #toolbar, body.layout-timeline #panel,
+body.layout-map #toolbar, body.layout-map #panel, body.layout-map #timeline, body.layout-map #cards { display: none !important; }
+
 /* small screens */
 @media (max-width: 760px) {
   :root { --toolbar-w: 64px; --card-w: calc(100vw - 70px); --panel-w: calc(100vw - 64px); --timeline-h: 190px; }
@@ -284,7 +293,7 @@ kbd { border: 1px solid var(--midwhite); border-radius: 3px; padding: 0 4px; fon
   #tl-fit, #tl-all, #tl-prev, #tl-next, .tl-controls .sep { display: none; }
   #tl-bins { white-space: nowrap; }
   #basemap-toggle { right: 50px; width: 52px; height: 52px; }
-  #views { flex-wrap: wrap; right: 10px; }
+  #topbar { right: 10px; }
   #area-legend { top: auto; bottom: calc(var(--timeline-h) + 80px); width: 180px; }
   #badges { max-width: calc(100vw - var(--toolbar-w) - 28px); }
   #key-legend { max-width: 160px; }

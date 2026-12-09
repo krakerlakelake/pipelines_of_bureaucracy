@@ -29,6 +29,26 @@
   }
   $("panel-close").addEventListener("click", () => setPanel(null));
 
+  /* ---------- layout: map only / map + timeline / full ---------- */
+  const LAYOUTS = ["map", "timeline", "full"];
+  TM.setLayout = function (name) {
+    if (!LAYOUTS.includes(name)) return;
+    S.layout = name;
+    LAYOUTS.forEach((l) => document.body.classList.toggle("layout-" + l, l === name));
+    document.querySelectorAll("#layouts button").forEach((b) => b.classList.toggle("active", b.dataset.layout === name));
+    if (name !== "full") setPanel(null);
+    TM.emit("layout", name);
+    const url = new URL(location.href);
+    url.searchParams.set("layout", name);
+    history.replaceState(null, "", url);
+  };
+  $("layouts").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-layout]");
+    if (b) TM.setLayout(b.dataset.layout);
+  });
+  const wantedLayout = new URLSearchParams(location.search).get("layout") || CONFIG.defaultLayout;
+  TM.setLayout(LAYOUTS.includes(wantedLayout) ? wantedLayout : "full");
+
   /* ---------- views ---------- */
   const viewsEl = $("views");
   viewsEl.innerHTML = CONFIG.views.map((v) => `<button data-view="${esc(v.id)}">${esc(v.label)}</button>`).join("");
@@ -280,7 +300,8 @@
     if (e.key === "Escape") {
       if (S.highlight || anySelected()) TM.update({ highlight: null, selectedLoc: -1, selectedArea: -1 });
       else setPanel(null);
-    } else if (e.key === "ArrowLeft") TM.histogram.stepWindow(-1);
+    } else if (!e.metaKey && !e.ctrlKey && !e.altKey && ["1", "2", "3"].includes(e.key)) TM.setLayout(LAYOUTS[+e.key - 1]);
+    else if (e.key === "ArrowLeft") TM.histogram.stepWindow(-1);
     else if (e.key === "ArrowRight") TM.histogram.stepWindow(1);
   });
 

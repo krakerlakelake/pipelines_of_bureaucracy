@@ -44,6 +44,7 @@
   function setPadding() { map.setPadding({ top: 0, left: 0, right: 0, bottom: TIMELINE_H() }); }
   setPadding();
   window.addEventListener("resize", setPadding);
+  TM.on("layout", () => { setPadding(); map.resize(); });
 
   TM.setBasemap = function (name) {
     S.basemap = name;
