@@ -100,7 +100,7 @@ a:hover { color: var(--accent); }
 .row input:checked + .box { background: var(--offwhite); border-color: var(--offwhite); }
 .row input:checked + .box::after { content: ""; position: absolute; left: 3.5px; top: 0.5px; width: 3px; height: 7px; border: solid var(--black); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .row input:checked + .box.round::after { border: 0; left: 3px; top: 3px; width: 5px; height: 5px; background: var(--black); border-radius: 50%; transform: none; }
-.row input:not(:checked) ~ .lbl, .row input:not(:checked) ~ .sw { opacity: 0.45; }
+.row input:not(:checked) ~ .lbl, .row input:not(:checked) ~ .sw, .row input:not(:checked) ~ .hatch-sw { opacity: 0.45; }
 .row:hover .lbl { color: var(--accent); }
 .row .sw { flex: 0 0 auto; width: 10px; height: 10px; border-radius: 50%; }
 .row .lbl { flex: 1; }
@@ -124,7 +124,7 @@ kbd { border: 1px solid var(--midwhite); border-radius: 3px; padding: 0 4px; fon
 .maplibregl-ctrl-attrib a { color: var(--midwhite); }
 .maplibregl-ctrl-attrib-button { filter: invert(1); }
 
-#maptip, #histtip, #frontline-tip {
+#maptip, #histtip, #frontline-tip, #coverage-tip {
   position: fixed; display: none; pointer-events: none; z-index: 40;
   background: var(--panel-bg); border: 1px solid var(--midgrey); padding: 7px 10px;
   font-size: var(--small); line-height: 1.45; max-width: 300px; color: var(--offwhite);
@@ -160,6 +160,7 @@ kbd { border: 1px solid var(--midwhite); border-radius: 3px; padding: 0 4px; fon
 #area-legend .lg-bar { height: 10px; background-color: #f2efe9; border: 1px solid var(--darkwhite); }
 #area-legend .lg-n { color: var(--darkwhite); margin-top: 5px; line-height: 1.4; }
 #area-legend .lg-s { display: flex; justify-content: space-between; color: var(--lightwhite); margin-top: 4px; font-variant-numeric: tabular-nums; }
+#area-legend .lg-gap { display: flex; align-items: flex-start; gap: 7px; color: var(--lightwhite); line-height: 1.4; margin-top: 7px; border-top: 1px solid var(--midgrey); padding-top: 6px; }
 
 /* ---------- category legend (bottom right, above the zoom buttons and scale) ---------- */
 #key-legend {
@@ -175,14 +176,35 @@ kbd { border: 1px solid var(--midwhite); border-radius: 3px; padding: 0 4px; fon
 #key-legend .kl-sw.edged { box-shadow: 0 0 0 1.2px rgba(255, 255, 255, 0.92); }
 #key-legend .kl-sep { border-top: 1px solid var(--midgrey); margin: 4px 0; }
 
+/* ---------- coverage badge (bottom left, above the map attribution) ---------- */
+#badges {
+  position: fixed; left: calc(var(--toolbar-w) + 14px); bottom: calc(var(--timeline-h) + 34px); z-index: 10;
+  display: flex; flex-direction: column; gap: 5px; align-items: flex-start; pointer-events: none;
+}
+#badges > div {
+  background: var(--panel-bg); border: 1px solid var(--midgrey); padding: 6px 10px;
+  font-size: var(--xsmall); color: var(--lightwhite); letter-spacing: 0.04em;
+}
+#badges > div b { color: var(--offwhite); font-weight: normal; }
+#coverage-badge { border-left: 3px solid var(--darkwhite); display: flex; align-items: center; gap: 7px; }
+
 /* ---------- frontline badge (button under the court area legend) ---------- */
 #frontline-badge button {
   display: block; background: var(--panel-bg); color: var(--midwhite); border: 1px solid var(--darkwhite); border-left: 3px solid #ff3b30;
   padding: 8px 14px; font-size: var(--small); text-transform: uppercase; letter-spacing: 0.1em; cursor: default;
 }
 #frontline-badge button b { color: var(--offwhite); font-weight: normal; }
-#frontline-hint { margin: 2px 0 16px; }
-#frontline-hint .warn { color: var(--accent); }
+#frontline-hint, #coverage-hint { margin: 2px 0 16px; }
+#frontline-hint .warn, #coverage-hint .warn { color: var(--accent); }
+
+/* a small square of the same hatching the map uses, for the legend, the switch and the help text */
+.hatch-sw, .hatch-inline {
+  display: inline-block; flex: 0 0 auto; width: 11px; height: 11px; vertical-align: -1px;
+  background-color: rgba(120, 120, 120, 0.3);
+  background-image: repeating-linear-gradient(45deg, var(--lightwhite) 0 1px, transparent 1px 4px);
+  border: 1px solid var(--darkwhite);
+}
+#coverage-list.off { opacity: 0.45; }
 
 /* ---------- basemap toggle ---------- */
 #basemap-toggle {
@@ -207,6 +229,14 @@ kbd { border: 1px solid var(--midwhite); border-radius: 3px; padding: 0 4px; fon
 .card-head .close { background: none; border: 0; color: var(--midwhite); font-size: 22px; line-height: 1; cursor: pointer; padding: 0 0 0 10px; }
 .card-head .close:hover { color: var(--offwhite); }
 .card-list { list-style: none; margin: 0; padding: 0; overflow-y: auto; }
+/* shown when a court area is clicked and has nothing in it: says which kind of "nothing" */
+.card-empty { padding: 14px; font-size: var(--small); line-height: 1.6; color: var(--lightwhite); }
+.card-empty p { margin: 0 0 10px; }
+.card-empty p:last-child { margin-bottom: 0; }
+.card-empty .muted { color: var(--midwhite); }
+.card-empty b { color: var(--offwhite); font-weight: normal; }
+/* the smaller, quieter second line of a map tooltip */
+#maptip .tip-n { color: var(--midwhite); font-size: var(--xsmall); line-height: 1.4; margin-top: 5px; border-top: 1px solid var(--midgrey); padding-top: 4px; }
 .card { background: var(--panel-bg); padding: 12px 14px 14px; border-bottom: 1px solid var(--midgrey); border-left: 3px solid transparent; transition: background 0.15s ease; }
 .card:hover { background: rgba(30, 30, 30, 0.95); }
 .card.in-hl { border-left-color: var(--offwhite); }
@@ -268,5 +298,6 @@ kbd { border: 1px solid var(--midwhite); border-radius: 3px; padding: 0 4px; fon
   #views { flex-wrap: wrap; right: 10px; }
   #map-info { top: auto; bottom: calc(var(--timeline-h) + 80px); }
   #area-legend { width: 180px; }
+  #badges { max-width: calc(100vw - var(--toolbar-w) - 28px); }
   #key-legend { max-width: 160px; }
 }
