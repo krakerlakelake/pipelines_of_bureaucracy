@@ -80,12 +80,24 @@ To add a snapshot:
 3. Add `{ "date": "YYYY-MM-DD", "file": "YYYY-MM-DD.geojson" }` to `snapshots`. The order doesn't matter.
 4. Reload the page. No build step is needed, and `node build-data.js` is not involved.
 
-**What is in the folder now.** 56 snapshots, the last one of each month from April 2022 to November 2026,
-taken from DeepState's public history. Each file holds a single shape, the occupied area:
+**What is in the folder now.** 58 snapshots, the last one of each month from February 2022 to November 2026.
+April 2022 onwards come from DeepState's public history, which only starts on 3 April 2022. The February
+and March 2022 snapshots (28 Feb, 31 Mar) come from ISW/CTP's "Russian Assessed Control of Terrain" daily
+layer (understandingwar.org), a different assessment than DeepState's, merged and simplified the same way. Each file holds a single shape, the occupied area:
 DeepState's "Occupied", Crimea and CADR/CALR polygons merged into one (so there are no seams
 inside occupied territory), with islands and holes under about 5 km² removed, simplified to about
 200–280 m. That is 30–40 KB per file. The "liberated" and "unknown status" patches, strike arrows,
 unit markers and DeepState's non-Ukrainian territories are left out.
+
+**Correction (Dec 2026).** The five snapshots from April–August 2022 were missing Crimea, Kherson
+oblast, the Zaporizhzhia land corridor (Melitopol, Berdyansk) and Mariupol entirely — about
+78,000 km², occupied since 2014 or the opening weeks of the war, silently absent until the
+September 2022 file. May and June 2022 also had a separate bug: both were fragmented and dropped
+the whole western Donbas core, including Donetsk city, Horlivka and Luhansk city itself. Both are
+fixed by rebuilding each month as the union of the previous corrected month with that month's own
+original shape, so the front only grows the way it demonstrably did in this stretch of the war
+(confirmed against Popasna/Sievierodonetsk/Lysychansk falling in the month each actually fell) and
+nothing is invented beyond what the original files already recorded.
 
 **Making new files yourself.** Raw DeepState files are large and mix many feature types, so before
 saving one: keep only the occupied polygons, merge them into one shape, and simplify (a tolerance

@@ -147,8 +147,13 @@ kbd { border: 1px solid var(--midwhite); border-radius: 3px; padding: 0 4px; fon
 #views button.active { color: var(--accent); border-color: var(--accent); }
 
 /* ---------- court area legend ---------- */
+#map-info {
+  position: fixed; top: 56px; left: calc(var(--toolbar-w) + 14px); z-index: 10;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 10px; pointer-events: none;
+}
+#map-info > * { pointer-events: auto; }
 #area-legend {
-  position: fixed; top: 56px; left: calc(var(--toolbar-w) + 14px); z-index: 10; width: 220px;
+  width: 220px;
   background: var(--panel-bg); border: 1px solid var(--midgrey); padding: 8px 10px 7px; font-size: var(--xsmall);
 }
 #area-legend .lg-t { text-transform: uppercase; letter-spacing: 0.08em; color: var(--midwhite); margin-bottom: 6px; }
@@ -171,7 +176,7 @@ kbd { border: 1px solid var(--midwhite); border-radius: 3px; padding: 0 4px; fon
 #key-legend .kl-sw.edged { box-shadow: 0 0 0 1.2px rgba(255, 255, 255, 0.92); }
 #key-legend .kl-sep { border-top: 1px solid var(--midgrey); margin: 4px 0; }
 
-/* ---------- badges (bottom left, above the map attribution) ---------- */
+/* ---------- coverage badge (bottom left, above the map attribution) ---------- */
 #badges {
   position: fixed; left: calc(var(--toolbar-w) + 14px); bottom: calc(var(--timeline-h) + 34px); z-index: 10;
   display: flex; flex-direction: column; gap: 5px; align-items: flex-start; pointer-events: none;
@@ -181,8 +186,14 @@ kbd { border: 1px solid var(--midwhite); border-radius: 3px; padding: 0 4px; fon
   font-size: var(--xsmall); color: var(--lightwhite); letter-spacing: 0.04em;
 }
 #badges > div b { color: var(--offwhite); font-weight: normal; }
-#frontline-badge { border-left: 3px solid #ff3b30; }
 #coverage-badge { border-left: 3px solid var(--darkwhite); display: flex; align-items: center; gap: 7px; }
+
+/* ---------- frontline badge (button under the court area legend) ---------- */
+#frontline-badge button {
+  display: block; background: var(--panel-bg); color: var(--midwhite); border: 1px solid var(--darkwhite); border-left: 3px solid #ff3b30;
+  padding: 8px 14px; font-size: var(--small); text-transform: uppercase; letter-spacing: 0.1em; cursor: default;
+}
+#frontline-badge button b { color: var(--offwhite); font-weight: normal; }
 #frontline-hint, #coverage-hint { margin: 2px 0 16px; }
 #frontline-hint .warn, #coverage-hint .warn { color: var(--accent); }
 
@@ -285,7 +296,8 @@ kbd { border: 1px solid var(--midwhite); border-radius: 3px; padding: 0 4px; fon
   #tl-bins { white-space: nowrap; }
   #basemap-toggle { right: 50px; width: 52px; height: 52px; }
   #views { flex-wrap: wrap; right: 10px; }
-  #area-legend { top: auto; bottom: calc(var(--timeline-h) + 80px); width: 180px; }
+  #map-info { top: auto; bottom: calc(var(--timeline-h) + 80px); }
+  #area-legend { width: 180px; }
   #badges { max-width: calc(100vw - var(--toolbar-w) - 28px); }
   #key-legend { max-width: 160px; }
 }
