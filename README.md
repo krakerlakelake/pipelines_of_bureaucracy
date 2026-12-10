@@ -80,8 +80,10 @@ To add a snapshot:
 3. Add `{ "date": "YYYY-MM-DD", "file": "YYYY-MM-DD.geojson" }` to `snapshots`. The order doesn't matter.
 4. Reload the page. No build step is needed, and `node build-data.js` is not involved.
 
-**What is in the folder now.** 56 snapshots, the last one of each month from April 2022 to November 2026,
-taken from DeepState's public history. Each file holds a single shape, the occupied area:
+**What is in the folder now.** 58 snapshots, the last one of each month from February 2022 to November 2026.
+April 2022 onwards come from DeepState's public history, which only starts on 3 April 2022. The February
+and March 2022 snapshots (28 Feb, 31 Mar) come from ISW/CTP's "Russian Assessed Control of Terrain" daily
+layer (understandingwar.org), a different assessment than DeepState's, merged and simplified the same way. Each file holds a single shape, the occupied area:
 DeepState's "Occupied", Crimea and CADR/CALR polygons merged into one (so there are no seams
 inside occupied territory), with islands and holes under about 5 km² removed, simplified to about
 200–280 m. That is 30–40 KB per file. The "liberated" and "unknown status" patches, strike arrows,

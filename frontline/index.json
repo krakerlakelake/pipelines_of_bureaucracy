@@ -1,8 +1,10 @@
 {
   "source": "DeepState",
   "url": "https://deepstatemap.live",
-  "attribution": "Frontline data: DeepState (deepstatemap.live), last snapshot of each month, simplified",
+  "attribution": "Frontline data: DeepState (deepstatemap.live) from April 2022; February and March 2022 from ISW/CTP assessed control of terrain (understandingwar.org). Last snapshot of each month, simplified",
   "snapshots": [
+    { "date": "2022-02-28", "file": "2022-02-28.geojson" },
+    { "date": "2022-03-31", "file": "2022-03-31.geojson" },
     { "date": "2022-04-30", "file": "2022-04-30.geojson" },
     { "date": "2022-05-31", "file": "2022-05-31.geojson" },
     { "date": "2022-06-30", "file": "2022-06-30.geojson" },
