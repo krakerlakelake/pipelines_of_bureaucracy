@@ -1,9 +1,5 @@
 # Mac system files
 .DS_Store
 
-# a whole folder
-data-source/
-
-build-data.js
 
 settings.json
