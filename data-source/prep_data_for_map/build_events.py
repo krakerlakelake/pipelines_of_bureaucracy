@@ -155,7 +155,10 @@ def court_description(r):
         parts.append(f"Decision date: {us_date(r['decision_date'])}")
     if us_date(r["entry_into_force_date"]):
         parts.append(f"Entry into force: {us_date(r['entry_into_force_date'])}")
-    return " — ".join(parts)
+    text = " — ".join(parts)
+    if not clean(r["solution"]):
+        text += " - decision pending"
+    return text
 
 
 def court_events(paths, table):
