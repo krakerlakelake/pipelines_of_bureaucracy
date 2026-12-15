@@ -75,10 +75,9 @@ window.NARRATION = {
     {
       id: "frontline",
       kicker: "Context",
-      title: "Behind the line",
+      title: "Within the line",
       text: [
         "The red line is the edge of Russian-occupied territory on the last day of each month, from February 2022 to November 2026, as mapped by DeepState. As the window on the timeline moves, the line moves with it.",
-        "Everything that follows happens behind this line, in places run by administrations installed under occupation.",
       ],
       map: {
         datasets: ["dispossession"],
@@ -98,8 +97,8 @@ window.NARRATION = {
       title: "“Showing signs of being abandoned”",
       stat: { value: "{n:suspected_ownerless_property}", label: "addresses published as ownerless" },
       text: [
-        "The first step is a notice. {{suspected_ownerless_property}} Municipal administrations publish the addresses of flats, houses and shops they claim are showing signs of being abandoned.",
-        "Each posting gave the owners 30 days to renounce their Ukrainian citizenship and appear in person in a Russian court.",
+        "{{suspected_ownerless_property}} Municipal administrations publish the addresses of flats, houses and shops they claim are showing signs of being abandoned.",
+        "Each posting gives the owner 30 days to renounce their Ukrainian citizenship and appear in person in a Russian court.",
         "The archive holds postings from about 20 administrations, from December 2023 to November 2026. They cover 274 settlements, most of them in occupied Donetsk oblast, and since the latest update a large share in occupied Kherson oblast as well.",
       ],
       map: {
@@ -140,9 +139,9 @@ window.NARRATION = {
       title: "The court almost always agrees",
       stat: { value: "{n:court_case}", label: "court cases" },
       text: [
-        "Next, the claims go to court. {{court_case}} The archive holds {n:court_case} cases from 22 courts, all of them courts of the so-called Donetsk People's Republic. Each court's area is shaded by its cases in the time window, darker for more.",
+        "{{court_case}} Next, the claims go to court. The archive holds {n:court_case} cases from 22 courts, all of them courts of the so-called Donetsk People's Republic. The shade of each area represents the number of cases.",
         // VERIFY: the 53 days assume a court case's date in the data is the day it was registered.
-        "7,027 claims, 82%, were satisfied. 169, about one in fifty, were refused. Most of the rest were returned or left without consideration. Half of all rulings came within 53 days of the case being registered.",
+        // "7,027 claims, 82%, were satisfied. 169, about one in fifty, were refused. Most of the rest were returned or left without consideration. Half of all rulings came within 53 days of the case being registered.",
       ],
       map: {
         datasets: ["dispossession"],
@@ -162,8 +161,7 @@ window.NARRATION = {
       kicker: "A note on the archive",
       title: "What the map does not show",
       text: [
-        "The map can only show records that were collected. Court records were retrieved for occupied Donetsk oblast, and for nowhere else: three Kherson courts were sought, but hold no cases. So occupied Kherson is hatched along with Luhansk, Zaporizhzhia and Crimea.",
-        "The hatching is about court records alone. Notices were collected far more widely, so red dots do appear on hatched ground: there the notices are held and the court records are not. An empty space under the hatching is a gap in the archive, not a finding. Inside a documented court area, “no cases in this period” does mean what it says.",
+        "Areas that have no court data are greyed out.",
       ],
       map: {
         datasets: ["dispossession"],
@@ -177,11 +175,11 @@ window.NARRATION = {
     },
     {
       id: "damage",
-      kicker: "Condemnation pipeline · Damage",
+      kicker: "Condemnation pipeline · 1 · Damage",
       title: "It starts with destruction",
       stat: { value: "{n:damage:*}", label: "damaged structures" },
       text: [
-        "The second paper trail runs through Mariupol. Satellite damage assessments by UNOSAT from March and May 2022 record {n:damage:*} damaged structures in two districts, Livoberezhnyi and Zhovtnevyi.",
+        "The condemnation pipeline is shown in two districts of Mariupol. Satellite damage assessments by UNOSAT from March and May 2022 record {n:damage:*} damaged structures in two districts, Livoberezhnyi and Zhovtnevyi.",
         "{{damage:destroyed}} {n:damage:destroyed} destroyed, {{damage:severe_damage}} {n:damage:severe_damage} with severe and {{damage:moderate_damage}} {n:damage:moderate_damage} with moderate damage. The darker the red, the worse the damage.",
       ],
       map: {
@@ -198,11 +196,11 @@ window.NARRATION = {
     },
     {
       id: "planned",
-      kicker: "Condemnation pipeline · 1 · Planned demolition",
-      title: "One list, one day",
+      kicker: "Condemnation pipeline · 2 · Planned demolition",
+      title: "Damage assessment of occupation administration",
       stat: { value: "{n:planned_demolition}", label: "buildings declared for demolition" },
       text: [
-        "On 14 June 2022 the occupation administration published a reconstruction list declaring {n:planned_demolition} buildings in these two districts for demolition. {{planned_demolition}}",
+        "{{planned_demolition}} On June 14 the occupation administration published a damage assessment list declaring {n:planned_demolition} buildings in these two districts for demolition.",
         "The list gives a degree of destruction for each building. 188 are recorded as 100% destroyed. The other 276 are recorded at between 65% and 95%.",
       ],
       map: {
@@ -214,12 +212,12 @@ window.NARRATION = {
     },
     {
       id: "ordered",
-      kicker: "Condemnation pipeline · 2 · Ordered demolition",
+      kicker: "Condemnation pipeline · 3 · Ordered demolition",
       title: "Orders, building by building",
       stat: { value: "{n:ordered_demolition}", label: "demolition orders" },
       text: [
-        "Then come the orders. {{ordered_demolition}} The official DNR demolition registry lists {n:ordered_demolition} of them for these buildings. 278 were issued between August and December 2022. The rest followed until October 2024.",
-        "200 of the orders were issued by the DNR State Defense Committee (GKO DNR). For the others the registry does not name the issuing body.",
+        "{{ordered_demolition}} Then come the orders. The official DNR demolition registry lists {n:ordered_demolition} of them for these buildings. 278 were issued between August and December 2022. The rest followed until October 2024.",
+        "200 of the orders were issued by the DNR State Defense Committee. For the others the registry does not name the issuing body.",
       ],
       map: {
         datasets: ["damage"],
@@ -232,11 +230,11 @@ window.NARRATION = {
     },
     {
       id: "land",
-      kicker: "Condemnation pipeline · 3 · Land grant",
+      kicker: "Condemnation pipeline · 4 · Land grant",
       title: "The land goes to developers",
       stat: { value: "{n:land_grant}", label: "plots granted without auction" },
       text: [
-        "The last step. {{land_grant}} By orders signed by Denis Pushilin, head of the so-called DNR, plots of land are handed to developers without an auction.",
+        "{{land_grant}} The last step. By orders, plots of land are handed to developers without an auction.",
         "The archive holds {n:land_grant} such grants: three in September 2023 and sixteen between April and August 2026. Several sit at the same locations as buildings on the demolition list.",
       ],
       map: {
