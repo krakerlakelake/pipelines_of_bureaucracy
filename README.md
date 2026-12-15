@@ -124,6 +124,15 @@ build the three Kherson courts hold no cases, so their jurisdictions are hatched
 Kherson: being named in the area file is not the same as having been collected. `build-coverage.js`
 prints the ones it drops for this reason.
 
+**It is about court records only.** The shapes are court jurisdictions, so the layer can only speak
+for the court pipeline. Notices were collected over much wider ground — all of occupied Kherson,
+where no court records exist at all — so about 15,000 notice dots fall inside the hatching. That is
+not a contradiction: notices were collected there, court records were not. To keep it from reading
+as one, the layer is labelled **No court records**, and `coverage.categories` in `config.js` keeps
+it off the map unless a category it describes (`court_case`) is switched on. A notices-only view —
+the announcement chapters of the story, or the full map with court cases filtered out — draws no
+hatching, because the court-coverage shapes say nothing about where notices were collected.
+
 The **Data coverage** switch in the Layers panel washes that territory back and hatches it, and a
 badge at the bottom left says what the hatching means. Hovering it says so again. The hatch follows
 the timeline the way the frontline does: it is the newest snapshot dated on or before the end of

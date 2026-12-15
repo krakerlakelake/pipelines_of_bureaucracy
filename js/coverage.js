@@ -6,6 +6,10 @@
  * the second. This layer says so: occupied territory we hold no court records for is washed
  * back and hatched, so the blank space reads as a gap in the archive and not as a finding.
  *
+ * It speaks about COURT records, nothing else: the shapes are court jurisdictions. Notices
+ * were collected over much wider ground, so the layer is drawn only while a category it
+ * describes is on (config `coverage.categories`), and is labelled for court records.
+ *
  * The shapes come from coverage/index.json and the dated files next to it, written by
  * tools/build-coverage.js as "frontline snapshot minus the documented court areas". Like the
  * frontline, the file drawn is the newest one dated on or before the END of the time window,
@@ -27,13 +31,21 @@
   const folder = C.index.replace(/[^/]*$/, "");
   const EMPTY = { type: "FeatureCollection", features: [] };
   const color = C.color || "#c9c4bb";
-  const label = C.label || "No records";
+  const label = C.label || "No court records";
 
   // the layer only means something while a dataset it describes is switched on
   const watched = (C.datasets && C.datasets.length ? C.datasets : D.datasets.filter((d) => d.areaConf).map((d) => d.id))
     .map((id) => D.datasets.findIndex((d) => d.id === id))
     .filter((i) => i >= 0);
-  const relevant = () => !watched.length || watched.some((i) => S.datasetOn[i]);
+  // ...and while a category it describes is switched on. The hatch is built from court
+  // jurisdictions, so it speaks about court records only. Notices were collected far more
+  // widely — across Kherson, where no court records exist — so drawing the hatch over a
+  // notices-only map would grey out ground that is covered in notice dots and say the
+  // opposite of what the map shows. With no categories configured, any category counts.
+  const watchedCats = C.categories && C.categories.length ? TM.matchAssocs(C.categories) : [];
+  const relevant = () =>
+    (!watched.length || watched.some((i) => S.datasetOn[i])) &&
+    (!watchedCats.length || watchedCats.some((i) => S.assocOn[i]));
 
   let meta = {};
   let snaps = [];

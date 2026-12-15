@@ -112,21 +112,26 @@ window.CONFIG = {
    * frontline does. A jurisdiction in the area file with no cases counts as undocumented
    * and is hatched. Re-run that script after adding a frontline snapshot, changing the
    * court areas, or rebuilding the data.
-   *   index     the list of coverage files; the files sit in the same folder
-   *   datasets  only draw the hatch while one of these datasets is on (it describes their
-   *             records). Leave it out to use every dataset that has court areas.
-   *   on        start with the layer switched on (a view can override with coverage: true/false)
-   *   note      the sentence under the switch in the Layers panel
-   *   tooltip   what hovering the hatched area says
+   *   index      the list of coverage files; the files sit in the same folder
+   *   datasets   only draw the hatch while one of these datasets is on (it describes their
+   *              records). Leave it out to use every dataset that has court areas.
+   *   categories only draw it while one of these is on. The shapes are court jurisdictions,
+   *              so the layer speaks about court records: notices were collected over much
+   *              wider ground (all of Kherson, where no court records exist), and hatching a
+   *              notices-only map would grey out territory that is thick with notice dots.
+   *   on         start with the layer switched on (a view can override with coverage: true/false)
+   *   note       the sentence under the switch in the Layers panel
+   *   tooltip    what hovering the hatched area says
    */
   coverage: {
     index: "coverage/index.json",
-    label: "No records",
+    label: "No court records",
     on: true,
     color: "#d8d2c6",
     datasets: ["dispossession"],
-    note: "Occupied territory with no court records collected: Luhansk, Zaporizhzhia, Crimea and Kherson. Blank space there is a gap in the archive, not a finding.",
-    tooltip: "No court records have been collected for this territory. The absence of markers here is a gap in the archive, not a finding.",
+    categories: ["court_case"],
+    note: "Occupied territory with no court records collected: Luhansk, Zaporizhzhia, Crimea and Kherson. Notices were collected more widely, so dots can appear here; court records were not. Blank space is a gap in the archive, not a finding.",
+    tooltip: "No court records have been collected for this territory. Notices may still appear here — they come from a different archive. The absence of court markers is a gap, not a finding.",
   },
 
   /* ---------- Size and shading scale ----------

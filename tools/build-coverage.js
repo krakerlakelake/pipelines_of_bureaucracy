@@ -2,10 +2,14 @@
  * build-coverage.js: work out which occupied territory we hold NO records for
  * ---------------------------------------------------------------------------
  * The map can only show what was collected. Court records were retrieved for the
- * jurisdictions in the dataset's area file (occupied Donetsk and three Kherson
- * courts); for the rest of occupied Ukraine — Luhansk, Zaporizhzhia, Crimea and
- * most of Kherson — there are none. Without saying so, the empty map reads as
- * "nothing happened there", which is not what the data says.
+ * jurisdictions in the dataset's area file (occupied Donetsk; three Kherson courts
+ * are listed but hold nothing); for the rest of occupied Ukraine — Luhansk,
+ * Zaporizhzhia, Crimea and Kherson — there are none. Without saying so, the empty
+ * map reads as "nothing happened there", which is not what the data says.
+ *
+ * These shapes speak about COURT records only. Notices were collected far more
+ * widely, so notice dots fall on hatched ground; js/coverage.js therefore draws
+ * the layer only while a court category is on.
  *
  * This script writes that gap out as GeoJSON, one file per frontline snapshot:
  *
