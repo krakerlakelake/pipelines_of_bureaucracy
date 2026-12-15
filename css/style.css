@@ -169,7 +169,6 @@ kbd { border: 1px solid var(--midwhite); border-radius: 3px; padding: 0 4px; fon
 #area-legend .lg-bar { height: 10px; background-color: #f2efe9; border: 1px solid var(--darkwhite); }
 #area-legend .lg-n { color: var(--darkwhite); margin-top: 5px; line-height: 1.4; }
 #area-legend .lg-s { display: flex; justify-content: space-between; color: var(--lightwhite); margin-top: 4px; font-variant-numeric: tabular-nums; }
-#area-legend .lg-gap { display: flex; align-items: flex-start; gap: 7px; color: var(--lightwhite); line-height: 1.4; margin-top: 7px; border-top: 1px solid var(--midgrey); padding-top: 6px; }
 
 /* ---------- category legend (bottom right, above the zoom buttons and scale) ---------- */
 #key-legend {
@@ -185,21 +184,29 @@ kbd { border: 1px solid var(--midwhite); border-radius: 3px; padding: 0 4px; fon
 #key-legend .kl-sw.edged { box-shadow: 0 0 0 1.2px rgba(255, 255, 255, 0.92); }
 #key-legend .kl-sep { border-top: 1px solid var(--midgrey); margin: 4px 0; }
 
-/* ---------- badges (bottom left, above the map attribution) ---------- */
-#badges {
-  /* The attribution pill sits at bottom: var(--timeline-h) plus MapLibre's own 10px margin and
-     its ~24px height, i.e. its top edge is at timeline-h + 34px. Clear that by the same 8px
-     the badges use between themselves, so the stack doesn't sit flush on the attribution. */
-  position: fixed; left: calc(var(--toolbar-w) + 14px); bottom: calc(var(--timeline-h) + 42px); z-index: 10;
-  display: flex; flex-direction: column; gap: 8px; align-items: flex-start; pointer-events: none;
-}
-#badges > div {
+/* ---------- layer labels (under the court area legend, as on main) ----------
+   A short label each; what it means sits behind the small "i" icon. */
+#coverage-badge, #frontline-badge {
+  display: flex; align-items: center; gap: 7px;
   background: var(--panel-bg); border: 1px solid var(--midgrey); padding: 6px 10px;
-  font-size: var(--xsmall); color: var(--lightwhite); letter-spacing: 0.04em;
+  font-size: var(--xsmall); color: var(--lightwhite); letter-spacing: 0.04em; text-transform: uppercase;
 }
-#badges > div b { color: var(--offwhite); font-weight: normal; }
+#coverage-badge b, #frontline-badge b { color: var(--offwhite); font-weight: normal; }
 #frontline-badge { border-left: 3px solid #ff3b30; }
-#coverage-badge { border-left: 3px solid var(--darkwhite); display: flex; align-items: center; gap: 7px; }
+#coverage-badge { border-left: 3px solid var(--darkwhite); }
+.info-i {
+  position: relative; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  width: 14px; height: 14px; border: 1px solid var(--darkwhite); border-radius: 50%; cursor: help;
+  font: italic 700 9px/1 Georgia, serif; text-transform: none; letter-spacing: 0; color: var(--midwhite);
+}
+.info-i:hover, .info-i:focus { color: var(--offwhite); border-color: var(--offwhite); outline: none; }
+.info-i::after {
+  content: attr(data-tip); display: none; position: absolute; left: 0; top: calc(100% + 7px); z-index: 30; width: 230px;
+  padding: 8px 10px; background: var(--panel-bg); border: 1px solid var(--darkwhite); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  font-family: var(--font); font-style: normal; font-weight: 400; font-size: 11px; line-height: 1.45;
+  text-transform: none; letter-spacing: 0.02em; color: var(--lightwhite); text-align: left;
+}
+.info-i:hover::after, .info-i:focus::after { display: block; }
 #frontline-hint, #coverage-hint { margin: 2px 0 16px; }
 #frontline-hint .warn, #coverage-hint .warn { color: var(--accent); }
 
@@ -308,8 +315,8 @@ body.layout-map #toolbar, body.layout-map #panel, body.layout-map #timeline, bod
   #tl-bins { white-space: nowrap; }
   #basemap-toggle { right: 50px; width: 52px; height: 52px; }
   #topbar { right: 10px; }
-  #area-legend { top: auto; bottom: calc(var(--timeline-h) + 80px); width: 180px; }
-  #badges { max-width: calc(100vw - var(--toolbar-w) - 28px); }
+  #map-info { top: auto; bottom: calc(var(--timeline-h) + 80px); max-width: calc(100vw - var(--toolbar-w) - 28px); }
+  #area-legend { width: 180px; }
   #key-legend { max-width: 160px; }
 }
 

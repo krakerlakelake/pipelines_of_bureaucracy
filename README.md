@@ -54,8 +54,8 @@ plus `areaView`, `areaColor` and `areaOpacity` in `config.js`; a view can set `a
 ## Frontline
 
 The Layers panel has a **Frontline** switch. The line follows the timeline: the map draws the
-newest snapshot dated **on or before the end of the time window**, and a badge at the bottom left
-says which date that is ("Frontline as of 28 Aug 2026"). If the window ends before the first
+newest snapshot dated **on or before the end of the time window**, and a label at the top left, under
+the court area legend, says which date that is ("Frontline as of 28 Aug 2026"). If the window ends before the first
 snapshot, nothing is drawn. If it ends after the last one, the last snapshot stays.
 
 It is updated by hand, there is no automatic download. Each snapshot is one GeoJSON file in
@@ -134,7 +134,8 @@ the announcement chapters of the story, or the full map with court cases filtere
 hatching, because the court-coverage shapes say nothing about where notices were collected.
 
 The **Data coverage** switch in the Layers panel washes that territory back and hatches it, and a
-badge at the bottom left says what the hatching means. Hovering it says so again. The hatch follows
+label under the court area legend names it, and its small "i" icon says what the hatching means.
+Hovering the hatched area says so again. The hatch follows
 the timeline the way the frontline does: it is the newest snapshot dated on or before the end of
 the time window.
 

@@ -37,7 +37,26 @@
     attributionControl: false,
     maxPitch: 60,
   }));
-  map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-left");
+  // Attribution: MapLibre opens the compact control by default (and again on every resize), which
+  // leaves the credit text sitting open over the map. Keep it to the "i" icon until someone clicks it.
+  const attrib = new maplibregl.AttributionControl({ compact: true });
+  map.addControl(attrib, "bottom-left");
+  {
+    const box = attrib._container;
+    let openByUser = false;
+    const collapse = () => {
+      if (openByUser || !box) return;
+      box.removeAttribute("open");
+      box.classList.remove("maplibregl-compact-show");
+    };
+    if (box) {
+      const btn = box.querySelector("summary");
+      if (btn) btn.addEventListener("click", () => setTimeout(() => { openByUser = box.hasAttribute("open"); }, 0));
+    }
+    collapse();
+    map.on("resize", collapse);
+    map.once("idle", collapse);
+  }
   map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "bottom-right");
   map.addControl(new maplibregl.ScaleControl({ maxWidth: 100 }), "bottom-right");
 
@@ -377,10 +396,7 @@
       `<div class="lg-t">${TM.escapeHTML(title)}</div>` +
       `<div class="lg-bar" style="background-image:linear-gradient(to right, rgba(${r},${g},${b},${opMin}), rgba(${r},${g},${b},${opMax}))"></div>` +
       `<div class="lg-s"><span>1</span><span>${areaMax ? areaMax.toLocaleString() : "–"} ${areaUnit(areaMax)}</span></div>` +
-      (fixedScale ? `<div class="lg-n">Darkest = the most any court area has in any ${periodName()}</div>` : "") +
-      (TM.coverageOn && TM.coverageOn()
-        ? `<div class="lg-gap"><span class="hatch-sw"></span><span>No records collected. Unshaded land outside the court areas is not documented either way.</span></div>`
-        : "");
+      (fixedScale ? `<div class="lg-n">Darkest = the most any court area has in any ${periodName()}</div>` : "");
     legend.hidden = false;
   }
 

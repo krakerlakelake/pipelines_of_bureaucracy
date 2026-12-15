@@ -190,7 +190,9 @@
         (meta.documented ? ` <span class="muted">Records held for ${meta.documented.length} court${meta.documented.length === 1 ? "" : "s"}.</span>` : "");
     if (badge) {
       if (drawn()) {
-        badge.innerHTML = `<span class="hatch-sw"></span>${esc(label)} · <b>no court records collected</b> for the hatched area`;
+        badge.innerHTML =
+          `<span class="hatch-sw"></span><span>${esc(label)}</span>` +
+          `<span class="info-i" tabindex="0" role="note" aria-label="${esc(C.tooltip || C.note || "")}" data-tip="${esc(C.tooltip || C.note || "")}">i</span>`;
         badge.hidden = false;
       } else badge.hidden = true;
     }
@@ -229,7 +231,7 @@
   map.on("mouseout", hideTip);
   map.on("movestart", hideTip);
 
-  TM.coverageOn = drawn; // map.js asks, so the court-area legend can explain the hatch
+  TM.coverageOn = drawn; // whether the hatch is currently on the map
 
   TM.on("change", sync);
   TM.on("view", (v) => {

@@ -138,7 +138,10 @@
         (snaps.length ? ` · ${snaps.length} snapshot${snaps.length === 1 ? "" : "s"}, ${TM.fmtDay(snaps[0].day)} – ${TM.fmtDay(snaps[snaps.length - 1].day)}` : "");
     if (badge) {
       if (on && current) {
-        badge.innerHTML = `${esc(C.label || "Frontline")} as of <b>${TM.fmtDay(current.day)}</b>${meta.source ? " · " + esc(meta.source) : ""}`;
+        const src = meta.attribution || (meta.source ? "Source: " + meta.source : "");
+        badge.innerHTML =
+          `<span>${esc(C.label || "Frontline")} as of <b>${TM.fmtDay(current.day)}</b></span>` +
+          (src ? `<span class="info-i" tabindex="0" role="note" aria-label="${esc(src)}" data-tip="${esc(src)}">i</span>` : "");
         badge.hidden = false;
       } else badge.hidden = true;
     }
