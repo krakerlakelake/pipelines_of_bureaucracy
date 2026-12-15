@@ -1,6 +1,6 @@
 {
   "note": "Occupied territory for which no court records have been collected. Built by tools/build-coverage.js: the frontline snapshot minus the documented court areas. Do not edit by hand.",
-  "built": "2026-12-09T15:26:42.754Z",
+  "built": "2026-12-15T14:46:01.377Z",
   "documented": [
     "Amvrosiivsky District Court of the Donetsk People's Republic",
     "Budyonnovsky Interdistrict Court of Donetsk",
@@ -29,6 +29,14 @@
     "Zhovtnevy District Court of Mariupol, Donetsk People's Republic"
   ],
   "snapshots": [
+    {
+      "date": "2022-02-28",
+      "file": "2022-02-28.geojson"
+    },
+    {
+      "date": "2022-03-31",
+      "file": "2022-03-31.geojson"
+    },
     {
       "date": "2022-04-30",
       "file": "2022-04-30.geojson"

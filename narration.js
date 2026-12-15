@@ -43,7 +43,7 @@
  *                    categories, a dataset id counts the dataset, "all" counts everything
  *   {{court_case}}   a coloured dot in the category's map colour
  * Figures typed out by hand (percentages, single days) were counted from the data built on
- * 19 Nov 2026. Recheck them after rebuilding the data.
+ * 14 Dec 2026. Recheck them after rebuilding the data.
  */
 window.NARRATION = {
   autoplay: true,
@@ -66,7 +66,7 @@ window.NARRATION = {
         center: [37.85, 47.7],
         zoom: 7.7,
         basemap: "map",
-        window: ["2023-12-01", "2026-10-31"],
+        window: ["2023-12-01", "2026-11-30"],
         areaView: true,
         coverage: true,
         frontline: true,
@@ -77,14 +77,14 @@ window.NARRATION = {
       kicker: "Context",
       title: "Behind the line",
       text: [
-        "The red line is the edge of Russian-occupied territory on the last day of each month, from April 2022 to November 2026, as mapped by DeepState. As the window on the timeline moves, the line moves with it.",
+        "The red line is the edge of Russian-occupied territory on the last day of each month, from February 2022 to November 2026, as mapped by DeepState. As the window on the timeline moves, the line moves with it.",
         "Everything that follows happens behind this line, in places run by administrations installed under occupation.",
       ],
       map: {
         datasets: ["dispossession"],
         center: [36.4, 47.9],
         zoom: 6.1,
-        window: ["2022-04-01", "2026-11-30"],
+        window: ["2022-02-01", "2026-11-30"],
         animate: "slide",
         length: 31,
         duration: 16,
@@ -100,14 +100,14 @@ window.NARRATION = {
       text: [
         "The first step is a notice. {{suspected_ownerless_property}} Municipal administrations publish the addresses of flats, houses and shops they claim are showing signs of being abandoned.",
         "Each posting gave the owners 30 days to renounce their Ukrainian citizenship and appear in person in a Russian court.",
-        "The archive holds postings from about 20 administrations, from December 2023 to October 2026.",
+        "The archive holds postings from about 20 administrations, from December 2023 to November 2026. They cover 274 settlements, most of them in occupied Donetsk oblast, and since the latest update a large share in occupied Kherson oblast as well.",
       ],
       map: {
         datasets: ["dispossession"],
         categories: ["suspected_ownerless_property"],
         center: [37.85, 47.7],
         zoom: 7.7,
-        window: ["2023-12-01", "2026-10-31"],
+        window: ["2023-12-01", "2026-11-30"],
         animate: "grow",
         duration: 14,
         areaView: false,
@@ -118,10 +118,10 @@ window.NARRATION = {
     {
       id: "mariupol",
       kicker: "Court pipeline · 1 · Announcement",
-      title: "5,031 addresses in one day",
+      title: "5,050 addresses in one day",
       text: [
-        "Four in five postings, 27,248 in all, come from one city: Mariupol, besieged and heavily damaged in spring 2022.",
-        "They do not arrive one by one but in batches. On 8 December 2025 the Mariupol administration published 5,031 addresses in a single day. On 27 March 2026 it published another 3,989. On the timeline each batch is a spike.",
+        "Nearly three in five postings, 27,191 in all, come from one city: Mariupol, besieged and heavily damaged in spring 2022.",
+        "They do not arrive one by one but in batches. On 8 December 2025 the Mariupol administration published 5,050 addresses in a single day. On 27 March 2026 it published another 3,989. On the timeline each batch is a spike.",
       ],
       map: {
         datasets: ["dispossession"],
@@ -140,16 +140,16 @@ window.NARRATION = {
       title: "The court almost always agrees",
       stat: { value: "{n:court_case}", label: "court cases" },
       text: [
-        "Next, the claims go to court. {{court_case}} The archive holds {n:court_case} cases from 25 courts: 22 courts of the so-called Donetsk People's Republic and three in occupied Kherson oblast. Each court's area is shaded by its cases in the time window, darker for more.",
+        "Next, the claims go to court. {{court_case}} The archive holds {n:court_case} cases from 22 courts, all of them courts of the so-called Donetsk People's Republic. Each court's area is shaded by its cases in the time window, darker for more.",
         // VERIFY: the 53 days assume a court case's date in the data is the day it was registered.
-        "6,936 claims, 82%, were satisfied. 110, about one in a hundred, were refused. Most of the rest were returned or left without consideration. Half of all rulings came within 53 days of the case being registered.",
+        "7,027 claims, 82%, were satisfied. 169, about one in fifty, were refused. Most of the rest were returned or left without consideration. Half of all rulings came within 53 days of the case being registered.",
       ],
       map: {
         datasets: ["dispossession"],
         categories: ["court_case"],
         center: [37.85, 47.7],
         zoom: 7.7,
-        window: ["2024-01-01", "2026-06-30"],
+        window: ["2024-01-01", "2026-08-31"],
         animate: "grow",
         duration: 12,
         areaView: true,
@@ -162,7 +162,7 @@ window.NARRATION = {
       kicker: "A note on the archive",
       title: "What the map does not show",
       text: [
-        "The map can only show records that were collected. Court records were retrieved for occupied Donetsk oblast and three courts in Kherson oblast. For Luhansk, Zaporizhzhia, Crimea and most of Kherson, none were.",
+        "The map can only show records that were collected. Court records were retrieved for occupied Donetsk oblast and three courts in Kherson oblast, though those three hold no cases in the current data. For Luhansk, Zaporizhzhia, Crimea and most of Kherson, none were retrieved at all.",
         "That territory is hatched. An empty space there is a gap in the archive, not a finding. Inside a documented court area, “no cases in this period” does mean what it says.",
       ],
       map: {
