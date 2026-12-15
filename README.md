@@ -116,8 +116,13 @@ can set `frontline: true/false` to switch the layer on or off when selected.
 
 Court records were retrieved for the 22 jurisdictions in `court_areas.geojson` — occupied Donetsk
 and three Kherson courts. For the rest of occupied Ukraine — **Luhansk, Zaporizhzhia, Crimea and
-most of Kherson** — there are none. Drawn plainly, that reads as "nothing was taken there", which
+Kherson** — there are none. Drawn plainly, that reads as "nothing was taken there", which
 is not what the data says.
+
+An area counts as documented only if the data actually holds records for it. As of the 14 Dec 2026
+build the three Kherson courts hold no cases, so their jurisdictions are hatched like the rest of
+Kherson: being named in the area file is not the same as having been collected. `build-coverage.js`
+prints the ones it drops for this reason.
 
 The **Data coverage** switch in the Layers panel washes that territory back and hatches it, and a
 badge at the bottom left says what the hatching means. Hovering it says so again. The hatch follows

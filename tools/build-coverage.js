@@ -42,21 +42,33 @@ try {
   process.exit(1);
 }
 
-/* ---------- the documented court areas, read from the built data ---------- */
+/* ---------- the documented court areas, read from the built data ----------
+ * An area counts as documented only if the data actually holds records for it.
+ * A jurisdiction that sits in the area file but has no cases is NOT documented:
+ * leaving it unhatched would say the archive covers that ground and simply found
+ * nothing on it, which is the very ambiguity this layer exists to remove. The
+ * three Kherson courts are the live example — they are in court_areas.geojson,
+ * but no cases were collected for them, so their jurisdictions are hatched.
+ */
 function courtAreas() {
   global.window = {};
   require(path.join(ROOT, "data", "data.js"));
   const data = global.window.TIMEMAP_DATA;
   const out = [];
   const courts = [];
+  const empty = [];
   for (const ds of data.datasets) {
     if (!ds.areas) continue;
-    for (const a of ds.areas) {
+    // events per area, via the location-name -> area map the build wrote
+    const n = new Array(ds.areas.length).fill(0);
+    if (ds.nameArea) for (const e of ds.events) { const i = ds.nameArea[e[5]]; if (i >= 0) n[i]++; }
+    ds.areas.forEach((a, i) => {
+      if (!n[i]) { empty.push(...a.courts); return; }
       out.push(toMulti(a.geometry));
       courts.push(...a.courts);
-    }
+    });
   }
-  return { polys: out, courts };
+  return { polys: out, courts, empty };
 }
 
 /* ---------- geometry helpers ---------- */
@@ -127,9 +139,13 @@ function clean(multi, precision) {
 
 /* ---------- run ---------- */
 const index = JSON.parse(fs.readFileSync(path.join(FRONTLINE, "index.json"), "utf8"));
-const { polys, courts } = courtAreas();
+const { polys, courts, empty } = courtAreas();
 const documented = union(polys);
 console.log(`Documented court areas: ${courts.length} courts, ${documented.length} polygon(s).`);
+if (empty.length) {
+  console.log(`  ! in the area file but holding no records, so hatched as "no records":`);
+  for (const c of empty.slice().sort()) console.log(`      ${c}`);
+}
 
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -161,9 +177,10 @@ fs.writeFileSync(
   path.join(OUT, "index.json"),
   JSON.stringify(
     {
-      note: "Occupied territory for which no court records have been collected. Built by tools/build-coverage.js: the frontline snapshot minus the documented court areas. Do not edit by hand.",
+      note: "Occupied territory for which no court records have been collected. Built by tools/build-coverage.js: the frontline snapshot minus the court areas that hold records. Do not edit by hand.",
       built: new Date().toISOString(),
       documented: courts.sort(),
+      undocumented: empty.slice().sort(),
       snapshots,
     },
     null,

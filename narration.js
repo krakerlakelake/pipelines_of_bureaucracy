@@ -162,8 +162,8 @@ window.NARRATION = {
       kicker: "A note on the archive",
       title: "What the map does not show",
       text: [
-        "The map can only show records that were collected. Court records were retrieved for occupied Donetsk oblast and three courts in Kherson oblast, though those three hold no cases in the current data. For Luhansk, Zaporizhzhia, Crimea and most of Kherson, none were retrieved at all.",
-        "That territory is hatched. An empty space there is a gap in the archive, not a finding. Inside a documented court area, “no cases in this period” does mean what it says.",
+        "The map can only show records that were collected. Court records were retrieved for occupied Donetsk oblast. Three Kherson courts were sought too, but hold no cases in the current data, so occupied Kherson is hatched along with Luhansk, Zaporizhzhia and Crimea.",
+        "An empty space under the hatching is a gap in the archive, not a finding. Inside a documented court area, “no cases in this period” does mean what it says.",
       ],
       map: {
         datasets: ["dispossession"],

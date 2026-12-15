@@ -1,6 +1,6 @@
 {
-  "note": "Occupied territory for which no court records have been collected. Built by tools/build-coverage.js: the frontline snapshot minus the documented court areas. Do not edit by hand.",
-  "built": "2026-12-15T14:46:01.377Z",
+  "note": "Occupied territory for which no court records have been collected. Built by tools/build-coverage.js: the frontline snapshot minus the court areas that hold records. Do not edit by hand.",
+  "built": "2026-12-15T14:58:36.649Z",
   "documented": [
     "Amvrosiivsky District Court of the Donetsk People's Republic",
     "Budyonnovsky Interdistrict Court of Donetsk",
@@ -8,14 +8,11 @@
     "Debaltsevsky City Court of the Donetsk People's Republic",
     "Gorlovsky City Court of the Donetsk People's Republic",
     "Gornyatsky District Court of the city of Makeyevka, Donetsk People's Republic",
-    "Henichesk District Court of Kherson Oblast",
     "Illichivsk District Court of Mariupol, Donetsk People's Republic",
     "Khartsyzsk Interdistrict Court of the Donetsk People's Republic",
     "Kirovsky Interdistrict Court of Donetsk",
     "Maryinsky District Court of the Donetsk People's Republic",
     "Novoazovsky District Court of the Donetsk People's Republic",
-    "Novotroitsk Inter-district Court of Kherson Oblast",
-    "Oleshkinsky District Court of Kherson Oblast",
     "Ordzhonikidzevsky District Court of the city of Mariupol, Donetsk People's Republic",
     "Pershotravnevy District Court of the Donetsk People's Republic",
     "Primorsky District Court of Mariupol, Donetsk People's Republic",
@@ -27,6 +24,11 @@
     "Yasinovatsky City Court of the Donetsk People's Republic",
     "Yenakiieve Inter-disctrict Court of the Donetsk People's Republic",
     "Zhovtnevy District Court of Mariupol, Donetsk People's Republic"
+  ],
+  "undocumented": [
+    "Henichesk District Court of Kherson Oblast",
+    "Novotroitsk Inter-district Court of Kherson Oblast",
+    "Oleshkinsky District Court of Kherson Oblast"
   ],
   "snapshots": [
     {
