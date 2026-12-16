@@ -17,7 +17,9 @@
   const D = TM.data;
   const S = TM.state;
 
-  const TIMELINE_H = () => document.getElementById("timeline").offsetHeight;
+  // The story page sets window.TM_EMBED: a map that only moves when the story tells it to
+  const EMBED = !!window.TM_EMBED;
+  const TIMELINE_H = () => { const el = document.getElementById("timeline"); return el ? el.offsetHeight : 0; };
 
   /* ---------- base map ---------- */
   const sources = {}, layers = [{ id: "bg", type: "background", paint: { "background-color": "#111" } }];
@@ -36,14 +38,19 @@
     pitch: v0.pitch || 0,
     attributionControl: false,
     maxPitch: 60,
+    interactive: !EMBED,
   }));
   map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-left");
-  map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "bottom-right");
-  map.addControl(new maplibregl.ScaleControl({ maxWidth: 100 }), "bottom-right");
+  if (!EMBED) {
+    map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "bottom-right");
+    map.addControl(new maplibregl.ScaleControl({ maxWidth: 100 }), "bottom-right");
+  }
 
   function setPadding() { map.setPadding({ top: 0, left: 0, right: 0, bottom: TIMELINE_H() }); }
-  setPadding();
-  window.addEventListener("resize", setPadding);
+  if (!EMBED) {
+    setPadding();
+    window.addEventListener("resize", setPadding);
+  }
 
   TM.setBasemap = function (name) {
     S.basemap = name;
@@ -55,7 +62,9 @@
 
   TM.on("view", (v) => {
     TM.setBasemap(v.basemap || S.basemap);
-    map.flyTo({ center: v.center, zoom: v.zoom, bearing: v.bearing || 0, pitch: v.pitch || 0, duration: 1600, essential: true });
+    const cam = { center: v.center, zoom: v.zoom, bearing: v.bearing || 0, pitch: v.pitch || 0, duration: v.flyDuration !== undefined ? v.flyDuration : 1600, essential: true };
+    if (v.padding) cam.padding = v.padding;
+    map.flyTo(cam);
   });
 
   /* ---------- per-location aggregation ---------- */

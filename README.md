@@ -124,6 +124,9 @@ can set `frontline: true/false` to switch the layer on or off when selected.
 | The histogram / time window | `js/histogram.js` |
 | Panels, popups, buttons, keyboard shortcuts | `js/panels.js` |
 | CSV → data conversion | `build-data.js` |
+| The scroll story (`story.html`): text, chapters, map per chapter, intro, restart time | `story-content.js` (all keys are explained at the top) |
+| The scroll story: behaviour / look | `js/story.js`, `css/story.css` |
+| Oblast borders used by the story | `data/oblasts.geojson` (geoBoundaries, ODbL) |
 
 `lib/` holds MapLibre GL and deck.gl (open source, MIT/BSD licences included); you don't need
 to touch it.

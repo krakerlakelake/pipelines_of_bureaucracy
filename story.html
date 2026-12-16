@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>Story · Time Map</title>
+  <link rel="stylesheet" href="lib/maplibre-gl.css" />
+  <link rel="stylesheet" href="css/story.css" />
+</head>
+<body>
+  <!-- the map: background only, it moves when the story tells it to -->
+  <div id="map"></div>
+
+  <!-- chapter bar: one segment per chapter, tap to jump -->
+  <nav id="segs" aria-label="Chapters"></nav>
+
+  <header id="hud">
+    <div class="hud-col">
+      <div class="hud-l">
+        <p id="hud-n"></p>
+        <p id="hud-level"></p>
+        <p id="hud-date"></p>
+        <p id="hud-count"></p>
+      </div>
+      <div id="map-info">
+        <div id="area-legend" hidden></div>
+        <div id="key-legend" hidden></div>
+        <div id="frontline-badge" hidden></div>
+      </div>
+    </div>
+    <div class="hud-r">
+      <button id="help-btn" type="button" aria-label="How to use" aria-expanded="false">?</button>
+      <a id="full-map" href="index.html">Full map</a>
+    </div>
+  </header>
+
+  <aside id="help" hidden>
+    <h2>How to use</h2>
+    <ul>
+      <li><b>Swipe up</b> (or scroll) for the next chapter, swipe down to go back. Each chapter plays out on its own.</li>
+      <li><b>Arrow buttons</b> above the text skip to the previous or next chapter.</li>
+      <li><b>Bars at the top</b>: tap one to jump to that chapter.</li>
+      <li><b>Full map</b> opens the interactive map.</li>
+    </ul>
+    <button id="help-close" type="button">Close</button>
+  </aside>
+
+  <!-- time bar: read-only, runs top to bottom, the marker is the period the map shows -->
+  <aside id="rail" aria-hidden="true">
+    <div id="track">
+      <canvas id="dens"></canvas>
+      <div id="win"></div>
+    </div>
+  </aside>
+
+  <main id="story"></main>
+
+  <div class="nav">
+    <button id="prev" type="button" aria-label="Previous chapter" title="Previous chapter (←)"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button>
+    <button id="next" type="button" aria-label="Next chapter" title="Next chapter (→)"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+  </div>
+
+  <div id="toast" hidden>The story restarts in <b id="toast-s"></b> s. Touch the screen to carry on.</div>
+
+  <div id="intro" hidden role="dialog" aria-modal="true" aria-labelledby="intro-title">
+    <div class="intro-in">
+      <p class="kicker" id="intro-kicker"></p>
+      <h1 id="intro-title"></h1>
+      <p id="intro-text"></p>
+      <ol class="how">
+        <li><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span><b>Swipe up</b> for the next chapter. Time then plays out on its own.</span></li>
+        <li><svg viewBox="0 0 24 24"><path d="M4 5v14M4 5h4M4 12h7M4 19h4"/></svg><span>The <b>bar on the left</b> shows the period on the map.</span></li>
+        <li><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6M6 21l6-6 6 6" transform="translate(0 -4)"/></svg><span><b>Arrow buttons</b> skip between chapters.</span></li>
+      </ol>
+      <button id="intro-go" type="button">Start</button>
+    </div>
+  </div>
+
+  <!-- elements the shared map scripts expect -->
+  <div id="maptip"></div>
+  <div id="frontline-block" hidden><div id="frontline-list"></div><p id="frontline-hint"></p></div>
+
+  <div id="loading">Loading…</div>
+  <script>
+    window.TM_EMBED = true;
+    window.addEventListener("error", function (e) {
+      var el = document.getElementById("loading");
+      if (!el) return;
+      var missing = e.target && e.target.tagName === "SCRIPT" ? "Could not load " + e.target.getAttribute("src") : "";
+      el.style.textTransform = "none";
+      el.innerHTML = '<div style="max-width:640px;line-height:1.6">The story could not start.<br><span style="color:#eb443e">' +
+        (missing || e.message) + "</span><br>Open it through a web server (node serve.js) and reload.</div>";
+    }, true);
+  </script>
+
+  <script src="lib/maplibre-gl.js"></script>
+  <script src="lib/deck.gl.min.js"></script>
+  <script src="config.js"></script>
+  <script src="data/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/frontline.js"></script>
+  <script src="story-content.js"></script>
+  <script src="js/story.js"></script>
+  <script>
+    TM.updateNow();
+    document.getElementById("loading").remove();
+  </script>
+</body>
+</html>
