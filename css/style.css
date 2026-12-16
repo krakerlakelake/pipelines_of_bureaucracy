@@ -69,6 +69,7 @@ a:hover { color: var(--accent); }
 }
 #toolbar .tab svg { display: block; width: 26px; height: 26px; margin: 0 auto 6px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
 #toolbar .tab:hover { color: var(--offwhite); }
+#toolbar a.tab { text-decoration: none; }
 #toolbar .tab.active { color: var(--offwhite); border-left-color: var(--accent); background: rgba(255, 255, 255, 0.04); }
 
 /* ---------- slide-out panel ---------- */
