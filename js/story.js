@@ -31,33 +31,52 @@
   const reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const FLY_MS = 2200;
-  const PLAY_DELAY = 0.7; // a scrub chapter starts playing after this share of the camera flight
-  const DEFAULT_DURATION = 10; // seconds a scrub chapter plays
+  const PLAY_DELAY = 0.5; // a scrub step starts playing after this share of the camera flight
+  const DEFAULT_DURATION = 6; // seconds a scrub step plays
+  const DATA_MS = 90; // the map data follows the playing window at this interval; the time bar moves every frame
 
-  /* ---------- chapters ----------
-   * Map settings carry over from chapter to chapter, so a chapter looks the same whether it is
-   * reached by scrolling on or by jumping straight to it.
+  /* ---------- steps ----------
+   * Every card of a chapter is one step (one screen). Map settings carry over from step to step,
+   * so a step looks the same whether it is reached by scrolling on or by jumping straight to it.
+   * A card may carry its own `map` (merged over the chapter's map); a card without one leaves
+   * the map alone while the chapter is on screen.
    */
   const INHERIT = ["datasets", "center", "zoom", "bounds", "bearing", "pitch", "basemap", "window", "areaView", "frontline", "legend", "outlines"];
   const v0 = CONFIG.views[0];
   const carried = { datasets: v0.datasets, center: v0.center, zoom: v0.zoom, basemap: v0.basemap, window: v0.window };
-  const chapters = ST.chapters.map((c, i) => {
-    const m = c.map || {};
-    for (const k of INHERIT) if (m[k] !== undefined) carried[k] = m[k];
-    if (m.bounds) { delete carried.center; delete carried.zoom; }
-    else if (m.center || m.zoom) delete carried.bounds;
-    return {
-      ...c,
-      id: c.id || "chapter-" + (i + 1),
-      view: { ...carried },
-      categories: m.categories || "all",
-      scrub: m.scrub || null,
-      length: m.length,
-      duration: (c.duration > 0 ? c.duration : DEFAULT_DURATION) * 1000,
-      oblasts: m.oblasts || [],
-      pins: m.pins || [],
-      select: m.select || null,
-    };
+  const nCh = ST.chapters.length;
+  const chFirst = [];
+  const chapters = [];
+  ST.chapters.forEach((c, ci) => {
+    const cards = c.cards && c.cards.length ? c.cards : [{}];
+    const cid = c.id || "chapter-" + (ci + 1);
+    chFirst.push(chapters.length);
+    cards.forEach((card, k) => {
+      const m = { ...(c.map || {}), ...(card.map || {}) };
+      if (card.map && (card.map.center || card.map.zoom) && !card.map.bounds) delete m.bounds;
+      if (card.map && card.map.bounds) { delete m.center; delete m.zoom; }
+      for (const key of INHERIT) if (m[key] !== undefined) carried[key] = m[key];
+      if (m.bounds) { delete carried.center; delete carried.zoom; }
+      else if (m.center || m.zoom) delete carried.bounds;
+      chapters.push({
+        ...c,
+        id: k ? `${cid}-${k + 1}` : cid,
+        ch: ci,
+        k,
+        n: cards.length,
+        card,
+        same: k > 0 && !card.map,
+        view: { ...carried },
+        categories: m.categories || "all",
+        scrub: m.scrub || null,
+        ghost: !!m.ghost,
+        length: m.length,
+        duration: (card.duration > 0 ? card.duration : c.duration > 0 ? c.duration : DEFAULT_DURATION) * 1000,
+        oblasts: m.oblasts || [],
+        pins: m.pins || [],
+        select: m.select || null,
+      });
+    });
   });
 
   /* ---------- {n:…} counts and {{…}} swatches ---------- */
@@ -131,15 +150,17 @@
       const color = c.stat.color || (a && a.color);
       stat = `<div class="stat"><b${color ? ` style="color:${esc(color)}"` : ""}>${fill(c.stat.value)}</b><span>${fill(c.stat.label || "")}</span></div>`;
     }
-    let media = "";
-    if (c.media) {
-      const img = c.media.src ? `<img src="${esc(c.media.src)}" alt="${esc(c.media.alt || "")}" loading="lazy">` : `<div class="ph" role="img" aria-label="Picture to follow"></div>`;
-      media = `<figure>${img}${c.media.caption ? `<figcaption>${esc(c.media.caption)}</figcaption>` : ""}</figure>`;
-    }
+    const media = [].concat(c.media || []).map((md) => {
+      const img = md.src ? `<img src="${esc(md.src)}" alt="${esc(md.alt || "")}" loading="lazy">` : `<div class="ph" role="img" aria-label="Picture to follow"></div>`;
+      return `<figure>${img}${md.caption ? `<figcaption>${esc(md.caption)}</figcaption>` : ""}</figure>`;
+    }).join("");
+    const facts = c.facts && c.facts.length
+      ? `<dl class="facts">${c.facts.map(([k, v]) => `<div><dt>${fill(k)}</dt><dd>${fill(v)}</dd></div>`).join("")}</dl>`
+      : "";
     return `<article class="card">
       ${c.kicker ? `<p class="kicker">${esc(c.kicker)}</p>` : ""}
       ${c.title ? `<h2>${esc(c.title)}</h2>` : ""}
-      ${stat}${text}${media}${c.listing ? listingHTML(c.listing) : ""}
+      ${stat}${text}${facts}${media}${c.listing ? listingHTML(c.listing) : ""}
     </article>`;
   }
 
@@ -151,13 +172,13 @@
            <div class="btns"><a class="btn" href="${esc(ST.fullMap || "index.html")}">Explore the full map</a><button class="btn" type="button" data-act="top">Back to the start</button></div></article>`
       : "";
     return `<section class="ch" id="ch-${esc(c.id)}" data-i="${i}">
-      <div class="sheet">${(c.cards || []).map(cardHTML).join("")}${end}</div>
+      <div class="sheet">${cardHTML(c.card)}${end}</div>
     </section>`;
   }).join("");
 
   const els = [...root.querySelectorAll(".ch")];
   const segsEl = $("segs");
-  segsEl.innerHTML = chapters.map((c, i) => `<button type="button" data-i="${i}" title="${esc(c.level || c.id)}" aria-label="Chapter ${i + 1}: ${esc(c.level || c.id)}"><i><b></b></i></button>`).join("");
+  segsEl.innerHTML = ST.chapters.map((c, i) => `<button type="button" data-i="${i}" title="${esc(c.level || c.id)}" aria-label="Chapter ${i + 1}: ${esc(c.level || c.id)}"><i><b></b></i></button>`).join("");
   const segs = [...segsEl.querySelectorAll("button")];
   const bars = segs.map((s) => s.querySelector("b"));
 
@@ -165,13 +186,15 @@
   const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
   const railW = () => $("rail").offsetWidth;
   const sheetH = (i) => { const s = els[i] && els[i].querySelector(".sheet"); return s ? s.offsetHeight : 0; };
+  // the map is fitted above the tallest card of the chapter, so it does not move between its cards
+  const chSheetH = (i) => Math.max(...chapters.map((s, k) => (s.ch === chapters[i].ch ? sheetH(k) : 0)));
   function setSheetVar(i) {
     document.documentElement.style.setProperty("--sheet-h", sheetH(i) + "px");
   }
   function layoutFor(i) {
     const W = innerWidth, H = innerHeight;
     const top = Math.round($("hud").getBoundingClientRect().top + 3.2 * rem());
-    const l = railW(), r = 0, b = Math.round(sheetH(i) + 1.8 * rem());
+    const l = railW(), r = 0, b = Math.round(chSheetH(i) + 1.8 * rem());
     const visW = Math.max(120, W - l - r), visH = Math.max(120, H - top - b);
     const zoom = clamp(Math.log2(Math.min(visW / 900, visH / 600)), -2, 0.6);
     const m = 0.04 * Math.min(visW, visH); // breathing room around bounds
@@ -208,7 +231,8 @@
     map.addLayer({ id: "oblast-casing", type: "line", source: "oblasts", layout: { "line-join": "round" }, paint: { "line-color": "#ffffff", "line-opacity": 0, "line-width": 0 } }, before);
     map.addLayer({ id: "oblast-line", type: "line", source: "oblasts", layout: { "line-join": "round" }, paint: { "line-color": "#111111", "line-opacity": 0, "line-width": 1 } }, before);
     oblastsReady = true;
-    if (activeChapter) setOblasts(activeChapter);
+    initRef();
+    if (activeChapter) { setOblasts(activeChapter); setRef(activeChapter); }
   }
   if (map.isStyleLoaded()) initOblasts();
   else { map.once("style.load", initOblasts); map.once("load", initOblasts); }
@@ -221,6 +245,35 @@
     map.setPaintProperty("oblast-casing", "line-width", ["case", lit, 5, 0]);
     map.setPaintProperty("oblast-line", "line-opacity", ["case", lit, 0.95, c.view.outlines ? 0.3 : 0]);
     map.setPaintProperty("oblast-line", "line-width", ["case", lit, 2, 0.8]);
+  }
+
+  /* ---------- reference line: the frontline at the start of a playing window, dashed, so the change shows ---------- */
+  const EMPTY = { type: "FeatureCollection", features: [] };
+  let refSnaps = null, refToken = 0;
+  const frontCfg = CONFIG.frontline || {};
+  if (frontCfg.index) {
+    fetch(frontCfg.index).then((r) => r.json()).then((meta) => {
+      const folder = frontCfg.index.replace(/[^/]*$/, "");
+      refSnaps = (meta.snapshots || []).map((s) => ({ day: TM.dayFromISO(s.date), url: folder + s.file })).sort((a, b) => a.day - b.day);
+      if (activeChapter) setRef(activeChapter);
+    }).catch(() => {});
+  }
+  function initRef() {
+    const before = map.getLayer("frontline-casing") ? "frontline-casing" : undefined;
+    map.addSource("frontline-ref", { type: "geojson", data: EMPTY });
+    map.addLayer({ id: "frontline-ref-casing", type: "line", source: "frontline-ref", paint: { "line-color": "#000", "line-opacity": 0.5, "line-width": 4 } }, before);
+    map.addLayer({ id: "frontline-ref", type: "line", source: "frontline-ref", paint: { "line-color": "#fff", "line-opacity": 0.9, "line-width": 2, "line-dasharray": [2, 2] } }, before);
+  }
+  function setRef(c) {
+    const src = map.getSource("frontline-ref");
+    if (!src) return;
+    const token = ++refToken;
+    if (!c.ghost || !c.view.frontline || !refSnaps) return src.setData(EMPTY);
+    const d0 = TM.dayFromISO(c.view.window[0]);
+    let snap = null;
+    for (const s of refSnaps) if (s.day <= d0) snap = s;
+    if (!snap) return src.setData(EMPTY);
+    fetch(snap.url).then((r) => r.json()).then((g) => { if (token === refToken) src.setData(g); }).catch(() => {});
   }
 
   let markers = [];
@@ -246,18 +299,26 @@
     if (best >= 0) TM.update({ selectedLoc: best });
   }
 
-  /* ---------- playing a scrub chapter ---------- */
-  let playRaf = 0, playTimer = 0, playP = 0;
+  /* ---------- playing a scrub step ----------
+   * The time bar is moved here, every frame, from the play progress. The map data is updated
+   * only every DATA_MS: recomputing and redrawing the dots is slow and made the bar skip.
+   */
+  let playRaf = 0, playTimer = 0, playP = 0, playToken = 0, live = null, lastData = 0;
   function stopPlay() {
+    playToken++;
     cancelAnimationFrame(playRaf);
     clearTimeout(playTimer);
+    if (live) { live = null; renderStrip(); }
   }
+  // the bar of a chapter fills step by step
   function setProgress(i, p) {
-    bars.forEach((b, k) => { b.style.transform = `scaleX(${k < i ? 1 : k === i ? p.toFixed(3) : 0})`; });
+    const c = chapters[i];
+    bars.forEach((b, k) => { b.style.transform = `scaleX(${k < c.ch ? 1 : k === c.ch ? ((c.k + p) / c.n).toFixed(3) : 0})`; });
   }
   function startPlay(i, delay) {
     stopPlay();
     const c = chapters[i];
+    const token = playToken;
     playP = 0;
     if (!c.scrub) return setProgress(i, 1);
     setScrub(c, 0);
@@ -267,25 +328,32 @@
     playTimer = setTimeout(() => {
       const t0 = performance.now();
       const tick = (t) => {
-        if (shown !== i || introOpen) return;
+        if (token !== playToken || introOpen) return;
         playP = clamp((t - t0) / c.duration, 0, 1);
-        setScrub(c, playP);
-        setProgress(i, playP);
+        live = windowAt(c, playP);
+        renderStrip();
+        if (playP >= 1 || t - lastData >= DATA_MS) { lastData = t; setScrub(c, playP); }
+        setProgress(shown, playP);
         if (playP < 1) playRaf = requestAnimationFrame(tick);
+        else live = null;
       };
       playRaf = requestAnimationFrame(tick);
     }, delay);
   }
 
-  /* ---------- applying a chapter ---------- */
+  /* ---------- applying a step ---------- */
   let applied = -1;
   // center and zoom that put the bounds in the free part of the screen, whatever its shape
   function fitBounds(b, pad) {
     const cam = map.cameraForBounds(b, { padding: pad });
     return { center: cam.center, zoom: cam.zoom };
   }
+  // the next card of a chapter: the map stays as it is
+  const continues = (i) => applied >= 0 && chapters[i].same && chapters[applied].ch === chapters[i].ch;
   function applyChapter(i, instant) {
     const c = chapters[i];
+    setSheetVar(i);
+    if (!instant && continues(i)) { applied = i; return setProgress(i, playP); }
     const first = applied < 0;
     applied = i;
     activeChapter = c;
@@ -294,7 +362,6 @@
       ? { ...fitBounds(c.view.bounds, L.fit), padding: { top: 0, bottom: 0, left: 0, right: 0 } }
       : { center: c.view.center, zoom: c.view.zoom + L.zoom, padding: L.padding };
     if (!instant) { stopPlay(); playP = 0; }
-    setSheetVar(i);
     TM.applyView({
       ...c.view,
       ...cam,
@@ -305,6 +372,7 @@
     if (c.scrub) setScrub(c, playP);
     if (c.select) selectNearest(c.select);
     setOblasts(c);
+    setRef(c);
     setPins(c);
     if (!instant) startPlay(i, first || reduceMotion ? 0 : FLY_MS * PLAY_DELAY);
   }
@@ -321,11 +389,11 @@
    */
   let shown = -1, ticking = false;
   function showChapter(i) {
+    const same = continues(i) && shown >= 0;
     shown = i;
     els.forEach((el, k) => el.classList.toggle("active", k === i));
     renderHud(i);
-    stopPlay();
-    setProgress(i, 0);
+    if (!same) { stopPlay(); setProgress(i, 0); }
     history.replaceState(null, "", "#" + chapters[i].id);
     $("prev").disabled = i === 0;
     $("next").disabled = i === total - 1;
@@ -351,9 +419,9 @@
   /* ---------- HUD ---------- */
   function renderHud(i) {
     const c = chapters[i];
-    $("hud-n").textContent = `${pad2(i + 1)} / ${pad2(total)}`;
+    $("hud-n").textContent = `${pad2(c.ch + 1)} / ${pad2(nCh)}${c.n > 1 ? ` · ${c.k + 1} of ${c.n}` : ""}`;
     $("hud-level").textContent = c.level || "";
-    segs.forEach((s, k) => s.classList.toggle("on", k === i));
+    segs.forEach((s, k) => s.classList.toggle("on", k === c.ch));
   }
 
   /* ---------- jumping: always relative to the chapter asked for last, so fast taps add up ---------- */
@@ -375,9 +443,9 @@
   $("prev").addEventListener("click", () => step(-1));
   segsEl.addEventListener("click", (e) => {
     const b = e.target.closest("button[data-i]");
-    if (b) goTo(+b.dataset.i);
+    if (b) goTo(chFirst[+b.dataset.i]);
   });
-  root.addEventListener("click", (e) => { if (e.target.closest("[data-act=top]")) goTo(0); });
+  root.addEventListener("click", (e) => { if (e.target.closest("[data-act=top]")) restart(); });
   document.addEventListener("keydown", (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key === "ArrowRight") step(1);
@@ -454,7 +522,7 @@
   }
 
   function renderStrip() {
-    const [a, b] = S.window;
+    const [a, b] = live || S.window;
     const span = r1 - r0 + 1;
     const y = clamp((a - r0) / span, 0, 1), y2 = clamp((b + 1 - r0) / span, 0, 1);
     winEl.style.top = y * 100 + "%";
@@ -520,8 +588,14 @@
   }
   function restart() {
     stopIdle();
+    stopPlay();
+    clearTimeout(applyTimer);
     pending = -1;
+    setHelp(false);
     scrollTo({ top: 0, behavior: "auto" });
+    // forget the current step so the first chapter is applied from scratch, without a flight
+    applied = -1;
+    shown = -1;
     showChapter(0);
     openIntro();
   }
