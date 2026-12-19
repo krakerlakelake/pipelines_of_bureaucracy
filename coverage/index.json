@@ -1,0 +1,257 @@
+{
+  "note": "Occupied territory for which no court records have been collected. Built by tools/build-coverage.js: the frontline snapshot minus the documented court areas. Do not edit by hand.",
+  "built": "2026-12-09T15:26:42.754Z",
+  "documented": [
+    "Amvrosiivsky District Court of the Donetsk People's Republic",
+    "Budyonnovsky Interdistrict Court of Donetsk",
+    "Central City District Court of Makeyevka, Donetsk People's Republic",
+    "Debaltsevsky City Court of the Donetsk People's Republic",
+    "Gorlovsky City Court of the Donetsk People's Republic",
+    "Gornyatsky District Court of the city of Makeyevka, Donetsk People's Republic",
+    "Henichesk District Court of Kherson Oblast",
+    "Illichivsk District Court of Mariupol, Donetsk People's Republic",
+    "Khartsyzsk Interdistrict Court of the Donetsk People's Republic",
+    "Kirovsky Interdistrict Court of Donetsk",
+    "Maryinsky District Court of the Donetsk People's Republic",
+    "Novoazovsky District Court of the Donetsk People's Republic",
+    "Novotroitsk Inter-district Court of Kherson Oblast",
+    "Oleshkinsky District Court of Kherson Oblast",
+    "Ordzhonikidzevsky District Court of the city of Mariupol, Donetsk People's Republic",
+    "Pershotravnevy District Court of the Donetsk People's Republic",
+    "Primorsky District Court of Mariupol, Donetsk People's Republic",
+    "Starobeshevsky District Court of the Donetsk People's Republic",
+    "Telmanovsky District Court of the Donetsk People's Republic",
+    "Volnovakha District Court of the Donetsk People's Republic",
+    "Volodarsky District Court of the Donetsk People's Republic",
+    "Voroshilovsky Inter-district Court of Donetsk",
+    "Yasinovatsky City Court of the Donetsk People's Republic",
+    "Yenakiieve Inter-disctrict Court of the Donetsk People's Republic",
+    "Zhovtnevy District Court of Mariupol, Donetsk People's Republic"
+  ],
+  "snapshots": [
+    {
+      "date": "2022-04-30",
+      "file": "2022-04-30.geojson"
+    },
+    {
+      "date": "2022-05-31",
+      "file": "2022-05-31.geojson"
+    },
+    {
+      "date": "2022-06-30",
+      "file": "2022-06-30.geojson"
+    },
+    {
+      "date": "2022-07-31",
+      "file": "2022-07-31.geojson"
+    },
+    {
+      "date": "2022-08-31",
+      "file": "2022-08-31.geojson"
+    },
+    {
+      "date": "2022-09-30",
+      "file": "2022-09-30.geojson"
+    },
+    {
+      "date": "2022-10-31",
+      "file": "2022-10-31.geojson"
+    },
+    {
+      "date": "2022-11-30",
+      "file": "2022-11-30.geojson"
+    },
+    {
+      "date": "2022-12-31",
+      "file": "2022-12-31.geojson"
+    },
+    {
+      "date": "2023-01-30",
+      "file": "2023-01-30.geojson"
+    },
+    {
+      "date": "2023-02-27",
+      "file": "2023-02-27.geojson"
+    },
+    {
+      "date": "2023-03-31",
+      "file": "2023-03-31.geojson"
+    },
+    {
+      "date": "2023-04-30",
+      "file": "2023-04-30.geojson"
+    },
+    {
+      "date": "2023-05-31",
+      "file": "2023-05-31.geojson"
+    },
+    {
+      "date": "2023-06-29",
+      "file": "2023-06-29.geojson"
+    },
+    {
+      "date": "2023-07-30",
+      "file": "2023-07-30.geojson"
+    },
+    {
+      "date": "2023-08-31",
+      "file": "2023-08-31.geojson"
+    },
+    {
+      "date": "2023-09-30",
+      "file": "2023-09-30.geojson"
+    },
+    {
+      "date": "2023-10-31",
+      "file": "2023-10-31.geojson"
+    },
+    {
+      "date": "2023-11-30",
+      "file": "2023-11-30.geojson"
+    },
+    {
+      "date": "2023-12-31",
+      "file": "2023-12-31.geojson"
+    },
+    {
+      "date": "2024-01-31",
+      "file": "2024-01-31.geojson"
+    },
+    {
+      "date": "2024-02-29",
+      "file": "2024-02-29.geojson"
+    },
+    {
+      "date": "2024-03-31",
+      "file": "2024-03-31.geojson"
+    },
+    {
+      "date": "2024-04-30",
+      "file": "2024-04-30.geojson"
+    },
+    {
+      "date": "2024-05-31",
+      "file": "2024-05-31.geojson"
+    },
+    {
+      "date": "2024-06-30",
+      "file": "2024-06-30.geojson"
+    },
+    {
+      "date": "2024-07-31",
+      "file": "2024-07-31.geojson"
+    },
+    {
+      "date": "2024-08-31",
+      "file": "2024-08-31.geojson"
+    },
+    {
+      "date": "2024-09-30",
+      "file": "2024-09-30.geojson"
+    },
+    {
+      "date": "2024-10-31",
+      "file": "2024-10-31.geojson"
+    },
+    {
+      "date": "2024-11-30",
+      "file": "2024-11-30.geojson"
+    },
+    {
+      "date": "2024-12-31",
+      "file": "2024-12-31.geojson"
+    },
+    {
+      "date": "2025-01-31",
+      "file": "2025-01-31.geojson"
+    },
+    {
+      "date": "2025-02-28",
+      "file": "2025-02-28.geojson"
+    },
+    {
+      "date": "2025-03-31",
+      "file": "2025-03-31.geojson"
+    },
+    {
+      "date": "2025-04-30",
+      "file": "2025-04-30.geojson"
+    },
+    {
+      "date": "2025-05-31",
+      "file": "2025-05-31.geojson"
+    },
+    {
+      "date": "2025-06-30",
+      "file": "2025-06-30.geojson"
+    },
+    {
+      "date": "2025-07-31",
+      "file": "2025-07-31.geojson"
+    },
+    {
+      "date": "2025-08-31",
+      "file": "2025-08-31.geojson"
+    },
+    {
+      "date": "2025-09-30",
+      "file": "2025-09-30.geojson"
+    },
+    {
+      "date": "2025-10-31",
+      "file": "2025-10-31.geojson"
+    },
+    {
+      "date": "2025-11-30",
+      "file": "2025-11-30.geojson"
+    },
+    {
+      "date": "2025-12-31",
+      "file": "2025-12-31.geojson"
+    },
+    {
+      "date": "2026-01-31",
+      "file": "2026-01-31.geojson"
+    },
+    {
+      "date": "2026-02-28",
+      "file": "2026-02-28.geojson"
+    },
+    {
+      "date": "2026-03-31",
+      "file": "2026-03-31.geojson"
+    },
+    {
+      "date": "2026-04-30",
+      "file": "2026-04-30.geojson"
+    },
+    {
+      "date": "2026-05-31",
+      "file": "2026-05-31.geojson"
+    },
+    {
+      "date": "2026-06-30",
+      "file": "2026-06-30.geojson"
+    },
+    {
+      "date": "2026-07-31",
+      "file": "2026-07-31.geojson"
+    },
+    {
+      "date": "2026-08-31",
+      "file": "2026-08-31.geojson"
+    },
+    {
+      "date": "2026-09-30",
+      "file": "2026-09-30.geojson"
+    },
+    {
+      "date": "2026-10-31",
+      "file": "2026-10-31.geojson"
+    },
+    {
+      "date": "2026-11-29",
+      "file": "2026-11-29.geojson"
+    }
+  ]
+}
