@@ -31,6 +31,7 @@
   const reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const FLY_MS = 2200;
+  const FLY_CURVE = 0.7; // MapLibre default is 1.42; lower keeps long flights from zooming far out first
   const PLAY_DELAY = 0.5; // a scrub step starts playing after this share of the camera flight
   const DEFAULT_DURATION = 6; // seconds a scrub step plays
   const DATA_MS = 90; // the map data follows the playing window at this interval; the time bar moves every frame
@@ -41,9 +42,9 @@
    * A card may carry its own `map` (merged over the chapter's map); a card without one leaves
    * the map alone while the chapter is on screen.
    */
-  const INHERIT = ["datasets", "center", "zoom", "bounds", "bearing", "pitch", "basemap", "window", "areaView", "frontline", "legend", "outlines"];
+  const INHERIT = ["datasets", "center", "zoom", "bounds", "bearing", "pitch", "basemap", "window", "areaView", "frontline", "coverage", "legend", "outlines"];
   const v0 = CONFIG.views[0];
-  const carried = { datasets: v0.datasets, center: v0.center, zoom: v0.zoom, basemap: v0.basemap, window: v0.window };
+  const carried = { datasets: v0.datasets, center: v0.center, zoom: v0.zoom, basemap: v0.basemap, window: v0.window, coverage: false };
   const nCh = ST.chapters.length;
   const chFirst = [];
   const chapters = [];
@@ -70,6 +71,7 @@
         categories: m.categories || "all",
         scrub: m.scrub || null,
         ghost: !!m.ghost,
+        from: m.from || null,
         length: m.length,
         duration: (card.duration > 0 ? card.duration : c.duration > 0 ? c.duration : DEFAULT_DURATION) * 1000,
         oblasts: m.oblasts || [],
@@ -198,7 +200,9 @@
     const visW = Math.max(120, W - l - r), visH = Math.max(120, H - top - b);
     const zoom = clamp(Math.log2(Math.min(visW / 900, visH / 600)), -2, 0.6);
     const m = 0.04 * Math.min(visW, visH); // breathing room around bounds
-    return { padding: { top, bottom: b, left: l, right: r }, zoom, fit: { top: top + m, bottom: b + m, left: l + m, right: r + m } };
+    // a point (building) sits higher than the middle of the screen only by half the card's height, so it stays near the centre
+    const pb = Math.round(b * 0.5);
+    return { padding: { top, bottom: pb, left: l, right: r }, zoom, fit: { top: top + m, bottom: b + m, left: l + m, right: r + m } };
   }
 
   /* ---------- time window of a chapter at play progress p (0–1) ---------- */
@@ -350,6 +354,18 @@
   }
   // the next card of a chapter: the map stays as it is
   const continues = (i) => applied >= 0 && chapters[i].same && chapters[applied].ch === chapters[i].ch;
+  function cameraFor(i) {
+    const c = chapters[i], L = layoutFor(i);
+    return c.view.bounds
+      ? { ...fitBounds(c.view.bounds, L.fit), padding: { top: 0, bottom: 0, left: 0, right: 0 } }
+      : { center: c.view.center, zoom: c.view.zoom + L.zoom, padding: L.padding };
+  }
+  // a step with `from` starts far out and flies in to its own view
+  function flyIn(i) {
+    const c = chapters[i];
+    map.jumpTo({ center: c.from.center, zoom: c.from.zoom, bearing: 0, pitch: 0, padding: { top: 0, bottom: 0, left: 0, right: 0 } });
+    TM.applyView({ ...c.view, ...cameraFor(i), id: "story:" + c.id, categories: c.categories, flyDuration: c.from.duration || 4500, flyCurve: FLY_CURVE });
+  }
   function applyChapter(i, instant) {
     const c = chapters[i];
     setSheetVar(i);
@@ -357,10 +373,7 @@
     const first = applied < 0;
     applied = i;
     activeChapter = c;
-    const L = layoutFor(i);
-    const cam = c.view.bounds
-      ? { ...fitBounds(c.view.bounds, L.fit), padding: { top: 0, bottom: 0, left: 0, right: 0 } }
-      : { center: c.view.center, zoom: c.view.zoom + L.zoom, padding: L.padding };
+    const cam = cameraFor(i);
     if (!instant) { stopPlay(); playP = 0; }
     TM.applyView({
       ...c.view,
@@ -368,6 +381,7 @@
       id: "story:" + c.id,
       categories: c.categories,
       flyDuration: first || reduceMotion || instant ? 0 : FLY_MS,
+      flyCurve: FLY_CURVE,
     });
     if (c.scrub) setScrub(c, playP);
     if (c.select) selectNearest(c.select);
@@ -558,8 +572,13 @@
     introEl.hidden = true;
     document.documentElement.classList.remove("lock");
     startIdle();
-    if (shown >= 0 && applied === shown) startPlay(shown, 0);
+    if (shown >= 0 && applied === shown) {
+      const c = chapters[shown];
+      if (c.from && !flownIn) { flownIn = true; flyIn(shown); startPlay(shown, 0); }
+      else startPlay(shown, 0);
+    }
   }
+  let flownIn = false;
   $("intro-go").addEventListener("click", closeIntro);
 
   /* ---------- inactivity: back to the intro and the first chapter ---------- */
@@ -586,18 +605,10 @@
       }, 1000);
     }, Math.max(0, IDLE_MS - WARN_S * 1000));
   }
+  // a fresh page is the cleanest reset: map, filters, time and scroll position all start over
   function restart() {
-    stopIdle();
-    stopPlay();
-    clearTimeout(applyTimer);
-    pending = -1;
-    setHelp(false);
-    scrollTo({ top: 0, behavior: "auto" });
-    // forget the current step so the first chapter is applied from scratch, without a flight
-    applied = -1;
-    shown = -1;
-    showChapter(0);
-    openIntro();
+    history.replaceState(null, "", location.pathname + location.search);
+    location.reload();
   }
   // touches, clicks, keys and wheel count as activity; scroll events do not (they also come from the page itself)
   ["pointerdown", "touchstart", "touchmove", "wheel", "keydown"].forEach((t) => addEventListener(t, () => { if (!introOpen) startIdle(); }, { passive: true, capture: true }));

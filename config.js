@@ -123,7 +123,7 @@ window.CONFIG = {
     on: true,
     color: "#d8d2c6",
     datasets: ["dispossession"],
-    note: "Occupied territory with no court records collected: Luhansk, Zaporizhzhia, Crimea and most of Kherson. Blank space there is a gap in the archive, not a finding.",
+    note: "Occupied territory with no records collected: Luhansk, Crimea, most of Zaporizhzhia and the Kherson districts without notices. Blank space there is a gap in the archive, not a finding.",
     tooltip: "No court records have been collected for this territory. The absence of markers here is a gap in the archive, not a finding.",
   },
 

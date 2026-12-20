@@ -130,8 +130,13 @@ which: hovering or clicking one gives **"No cases in this period"** with the dat
 are doing it, or **"No records collected"** if the court really has nothing. Clicking an empty area
 used to do nothing at all.
 
-**Rebuilding it.** The shapes in `coverage/` are `frontline snapshot − documented court areas`,
-one file per frontline snapshot, written by `tools/build-coverage.js`. Re-run it after adding a
+Notices at addresses outside every court area (most of the Kherson left bank, a little of
+Zaporizhzhia) count as documented too: each district (GADM level 2, `tools/gadm-raions.geojson`) that
+holds at least `MIN_RECORDS` (100) such records is taken out of the hatch, so the edge follows
+district borders like the court areas do.
+
+**Rebuilding it.** The shapes in `coverage/` are `frontline snapshot − documented court areas − districts
+holding records outside them`, one file per frontline snapshot, written by `tools/build-coverage.js`. Re-run it after adding a
 frontline snapshot or changing the court areas:
 
 ```

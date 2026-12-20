@@ -64,6 +64,7 @@
     TM.setBasemap(v.basemap || S.basemap);
     const cam = { center: v.center, zoom: v.zoom, bearing: v.bearing || 0, pitch: v.pitch || 0, duration: v.flyDuration !== undefined ? v.flyDuration : 1600, essential: true };
     if (v.padding) cam.padding = v.padding;
+    if (v.flyCurve) cam.curve = v.flyCurve; // lower = less zooming out on the way
     map.flyTo(cam);
   });
 

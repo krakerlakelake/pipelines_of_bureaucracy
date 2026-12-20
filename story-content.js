@@ -8,11 +8,10 @@
  * (a segment of the bar at the top). The map is set when a chapter starts, and again by any card
  * that has its own `map`; the other cards leave the map as it is. A step with map.scrub then plays
  * its time window out by itself (`duration`). Going back to a chapter plays it again from its
- * start. The card is docked at the bottom of the screen (it scrolls inside if it is taller
- * than about 60% of the screen).
+ * start. The card is docked at the bottom of the screen and grows with its content.
  *
  * Structure (after Narration-Outline.md)
- *   context · project brief · scope (cities) · methodology · how to read the map ·
+ *   context · project brief · methodology ·
  *   data overview · close-up (Mariupol) · record of one building · end of the tour
  *
  * Top level
@@ -22,11 +21,11 @@
  *             (a warning shows for the last 10 s; 0 = never restart)
  *   intro     the screen shown at the start and after a restart: { kicker, title, text, button }.
  *             "intro: false" leaves it out. Opening the page with #chapter in the link skips it
- *             (#scope = first card of the chapter, #scope-2 = its second card)
+ *             (#method = first card of the chapter, #method-2 = its second card)
  *
  * Chapter
- *   id        short name, used in the link story.html#scope
- *   level     label in the top left corner ("Scope")
+ *   id        short name, used in the link story.html#method
+ *   level     label in the top left corner ("Methodology")
  *   duration  seconds a map.scrub step takes to play out (default 6)
  *   cards     the cards, one screen each
  *   map       what the map shows from the first card on (see below)
@@ -52,6 +51,10 @@
  *   center, zoom for a spot instead of a region (buildings). zoom is meant for a map area of about
  *                900 × 600 px; the page adjusts it to the real screen and to the space the card takes
  *   bearing, pitch, basemap, window, areaView, frontline, legend
+ *   from         { center, zoom, duration }: when the story starts, the map begins there and flies in
+ *                to the step's own view (first step only)
+ *   coverage     true: hatch the occupied territory with no court records (needs the dispossession
+ *                dataset on; off by default on this page)
  *   scrub      * "slide": a window `length` days long travels from window[0] to window[1] over the
  *                `duration`; "grow": the window opens from window[0] to window[1] (the frontline
  *                follows the END of the window). Left out: the window stays as it is
@@ -68,8 +71,8 @@
  *                      ones, a dataset id counts the dataset, "all" counts everything
  *   {{court_case}}     a dot in the colour of the category
  *
- * Time only runs forward, except where a chapter starts a new strand (the buildings strand
- * starts again in March 2022).
+ * Time runs forward, except where a chapter starts a new strand (the buildings strand starts again
+ * in March 2022) and in the building record, where each card stands at a single moment its document mentions.
  */
 
 const COUNTRY = [[22.1, 44.2], [40.3, 52.4]];
@@ -78,16 +81,6 @@ const RESEARCH_AREA = [[32.4, 45.7], [39.4, 49.4]];
 const FRONT_NOW = ["2026-08-01", "2026-08-31"];
 const FULL = ["2022-03-01", "2026-08-31"];
 const DISPOSSESSION = ["2023-12-01", "2026-08-31"];
-const CITIES = [
-  { lonlat: [37.55, 47.1], label: "Mariupol" },
-  { lonlat: [35.37, 46.84], label: "Melitopol" },
-  { lonlat: [38.49, 48.95], label: "Sievierodonetsk" },
-  { lonlat: [36.79, 46.75], label: "Berdiansk" },
-  { lonlat: [34.82, 46.17], label: "Henichesk" },
-  { lonlat: [36.33, 46.73], label: "Primorsk" },
-  { lonlat: [37.5, 47.6], label: "Volnovakha" },
-  { lonlat: [32.91, 46.12], label: "Skadovsk" },
-];
 const BUILDING = [37.556653, 47.094629]; // Archipa Kuindzhi St. 56, Mariupol
 
 window.STORY = {
@@ -127,6 +120,7 @@ window.STORY = {
       map: {
         datasets: [],
         bounds: COUNTRY,
+        from: { center: [28, 47], zoom: 3, duration: 4000 },
         basemap: "map",
         window: ["2022-02-24", "2022-02-28"],
         areaView: false,
@@ -166,29 +160,6 @@ window.STORY = {
       },
     },
 
-    /* ---------- scope ---------- */
-    {
-      id: "scope",
-      level: "Scope",
-      cards: [
-        {
-          kicker: "Scope",
-          title: "Eight places, not the whole picture",
-          text: [
-            "Placeholder: the research covers Mariupol, Melitopol, Sievierodonetsk, Berdiansk, Henichesk, Primorsk, Volnovakha and Skadovsk.",
-            "Placeholder: what is missing is part of the story. This research does not claim to be complete.",
-          ],
-        },
-      ],
-      map: {
-        pins: CITIES,
-        oblasts: ["Donetsk", "Luhansk", "Zaporizhia", "Kherson"],
-        outlines: true,
-        bounds: RESEARCH_AREA,
-        window: ["2023-12-01", "2023-12-31"],
-      },
-    },
-
     /* ---------- methodology ---------- */
     {
       id: "method",
@@ -202,7 +173,7 @@ window.STORY = {
             "Placeholder: when the collection ran, how often the sources were checked, scraping and manual collection, and how the original documents were kept.",
           ],
           duration: 6,
-          map: { datasets: ["dispossession"], window: DISPOSSESSION, areaView: false, scrub: "grow" },
+          map: { datasets: ["dispossession"], window: DISPOSSESSION, areaView: false, scrub: "slide", length: 30 },
         },
         {
           kicker: "Methodology · 2 Reading and sorting",
@@ -211,11 +182,6 @@ window.STORY = {
             "Placeholder: translating and reading each notice and decision; the fields taken: date, address, case number, court, outcome; how an address became a point on the map.",
             "{{suspected_ownerless_property}} A notice of suspected ownerless property. {{court_case}} A court case. Placeholder: the other categories.",
           ],
-        },
-        {
-          kicker: "Methodology · 3 Limits",
-          title: "What the data cannot say",
-          text: ["Placeholder: gaps in the sources, notices that were taken down, errors in addresses, and how the entries were checked."],
         },
       ],
       map: {
@@ -244,6 +210,15 @@ window.STORY = {
           text: ["{{court_case}} Placeholder: where the cases are heard and how they develop over time."],
           map: { categories: ["court_case"], areaView: true },
         },
+        {
+          kicker: "Data overview · limits",
+          title: "What the data cannot say",
+          text: [
+            "Placeholder: gaps in the sources, notices that were taken down, errors in addresses, and how the entries were checked.",
+            "The hatched areas are occupied territory for which no court records were collected. Blank space there is a gap in the archive, not a finding.",
+          ],
+          map: { bounds: SOUTH_EAST, areaView: true, coverage: true, scrub: null },
+        },
       ],
       map: {
         datasets: ["dispossession"],
@@ -252,6 +227,7 @@ window.STORY = {
         bounds: RESEARCH_AREA,
         window: DISPOSSESSION,
         scrub: "grow",
+        coverage: false,
         duration: 6,
         legend: false,
       },
@@ -270,14 +246,6 @@ window.STORY = {
             "The bar on the left is the timeline. The red marker is the period shown on the map.",
           ],
           duration: 8,
-        },
-        {
-          kicker: "Close-up · how to read the map",
-          title: "Dots, zones and grey areas",
-          text: [
-            "{{suspected_ownerless_property}} Placeholder: a dot is also an address with a notice. {{court_case}} Each court covers an area, shaded by the cases it handled in the period.",
-            "Placeholder: grey parts of the map are outside this research. They are not empty.",
-          ],
         },
         {
           kicker: "Close-up",
@@ -302,6 +270,8 @@ window.STORY = {
         zoom: 11.2,
         window: FULL,
         scrub: "grow",
+        frontline: false,
+        coverage: false,
         legend: true,
       },
     },
@@ -323,6 +293,7 @@ window.STORY = {
             "The administration of the Mariupol urban district announces that the house at this address shows signs of being ownerless property, as of 8 December 2025.",
             "The owner is asked to appear in person within 30 calendar days, with a Russian passport or another identity document and documents proving title.",
           ],
+          map: { window: ["2025-12-08", "2025-12-08"], scrub: null },
         },
         {
           kicker: "Document 2 · Court decision",
@@ -331,6 +302,7 @@ window.STORY = {
             "An inspection on 11 September 2024 could not establish that anyone lived there or who the owner was. The Rosreestr office for the Donetsk People's Republic registered the property as ownerless on 31 October 2024.",
             "Nobody appeared at the hearing. The court granted the application for municipal ownership.",
           ],
+          map: { window: ["2024-10-31", "2024-10-31"], scrub: null },
           facts: [
             ["Area", "695.1 m²"],
             ["Address in the decision", "ul. Archipa Kuindzhi 56, also named ul. Artema 56"],
@@ -342,6 +314,7 @@ window.STORY = {
           title: "What the damage data holds",
           text: ["The entries of the dot nearest to the address, read live from the data."],
           listing: { dataset: "damage", near: BUILDING, limit: 4 },
+          map: { window: FULL, scrub: null },
         },
         {
           kicker: "Document 4 · The new building",
@@ -356,6 +329,7 @@ window.STORY = {
             ["Land use right", "Lease"],
           ],
           media: { src: "story-media/sadovye-kvartaly-2.png", alt: "Rendering of the Sadovye Kvartaly towers", caption: "Rendering from the listing" },
+          map: { window: ["2026-08-06", "2026-08-06"], scrub: null },
         },
       ],
       map: {
@@ -369,6 +343,8 @@ window.STORY = {
         zoom: 16.8,
         window: FULL,
         scrub: null,
+        frontline: false,
+        coverage: false,
         select: BUILDING,
         legend: true,
       },
@@ -389,7 +365,8 @@ window.STORY = {
         datasets: ["dispossession", "damage"],
         categories: "all",
         basemap: "map",
-        bounds: RESEARCH_AREA,
+        center: CONFIG.views[0].center, // the camera the full map opens with
+        zoom: CONFIG.views[0].zoom,
         window: FULL,
         areaView: false,
         legend: false,

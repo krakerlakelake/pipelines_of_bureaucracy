@@ -126,8 +126,9 @@
 
   let timer = null;
   function sync() {
-    clearTimeout(timer);
-    timer = setTimeout(doSync, 120); // the window changes on every drag frame
+    // at most every 120 ms; a debounce would never fire while the window keeps moving (story autoplay)
+    if (timer) return;
+    timer = setTimeout(() => { timer = null; doSync(); }, 120);
   }
   function doSync() {
     applyVisibility();
