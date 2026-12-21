@@ -89,9 +89,9 @@ window.STORY = {
   idleSeconds: 90,
 
   intro: {
-    kicker: "Placeholder",
-    title: "Title of the story",
-    text: "A short introduction to the research and what this tour shows.",
+    kicker: "Bureaucratic pipelines",
+    title: "Dispossession by paperwork",
+    text: "In occupied Ukraine, homes are taken through paperwork as well as by force. This tour follows two paper trails on a map that moves with the story.",
     button: "Start",
   },
 
@@ -112,7 +112,10 @@ window.STORY = {
         {
           kicker: "February 2022 – today",
           title: "The line moves",
-          text: ["Placeholder: Russian forces advance, then withdraw from the north; Kharkiv and Kherson are retaken; since the end of 2022 the front hardly moves. The dashed line is where the front stood on 28 February 2022."],
+          text: [
+            "The red line is the edge of Russian-occupied territory on the last day of each month, from February 2022 to November 2026, as mapped by DeepState. As the time moves on, the line moves with it.",
+            "The dashed line is where the front stood on 28 February 2022.",
+          ],
           duration: 10,
           map: { window: ["2022-02-28", "2026-11-30"], scrub: "grow", ghost: true },
         },
@@ -138,7 +141,7 @@ window.STORY = {
           kicker: "Project brief",
           title: "Dispossession by paperwork",
           text: [
-            "Placeholder: within the invasion, Russia uses bureaucratic methods to remove Ukrainians from their homes: notices of ownerless property, court cases, then demolition and resale.",
+            "In occupied Ukraine, property is not only destroyed or seized by force. It is also taken through paperwork: a notice on a municipal website, a court ruling, a demolition order, a decree.",
             "Placeholder: why this violates international humanitarian law and international human rights law (to be confirmed).",
           ],
         },
@@ -169,7 +172,7 @@ window.STORY = {
           kicker: "Methodology · 1 Sources and collection",
           title: "Where the data comes from",
           text: [
-            "Placeholder: the occupation administrations publish notices of ownerless property on their own websites and channels; court decisions are published by the courts.",
+            "The occupation administrations publish notices of ownerless property on their own websites and channels; court decisions are published by the courts. The archive holds {n:dispossession} records of the two, from December 2023 to August 2026.",
             "Placeholder: when the collection ran, how often the sources were checked, scraping and manual collection, and how the original documents were kept.",
           ],
           duration: 6,
@@ -201,21 +204,35 @@ window.STORY = {
           kicker: "Data overview · notices",
           title: "Addresses announced as ownerless",
           stat: { value: "{n:suspected_ownerless_property}", label: "notices in the archive" },
-          text: ["{{suspected_ownerless_property}} Placeholder: how the notices develop over time."],
+          text: [
+            "{{suspected_ownerless_property}} Municipal administrations publish the addresses of flats, houses and shops they claim are showing signs of being abandoned.",
+            "Each posting gives the owner 30 days to renounce their Ukrainian citizenship and appear in person in a Russian court.",
+          ],
+        },
+        {
+          kicker: "Data overview · notices",
+          title: "Over 5,000 addresses in one day",
+          text: [
+            "Nearly three in five postings, 27,191 in all, come from one city: Mariupol, besieged and heavily damaged in spring 2022.",
+            "They arrive in batches, not one by one. On 8 December 2025 the Mariupol administration published more than 5,000 addresses in a single day; on 27 March 2026, another 3,989. On the timeline each batch is a spike.",
+          ],
+          map: { center: [37.575, 47.108], zoom: 11.6, window: ["2025-12-08", "2025-12-08"], scrub: null },
         },
         {
           kicker: "Data overview · court cases",
           title: "The courts decide",
           stat: { value: "{n:court_case}", label: "court cases in the archive" },
-          text: ["{{court_case}} Placeholder: where the cases are heard and how they develop over time."],
+          text: [
+            "{{court_case}} Next, the claims go to court. The archive holds {n:court_case} cases, all of them heard by courts set up by the occupation authorities. The shade of each area represents the number of cases.",
+          ],
           map: { categories: ["court_case"], areaView: true },
         },
         {
           kicker: "Data overview · limits",
           title: "What the data cannot say",
           text: [
-            "Placeholder: gaps in the sources, notices that were taken down, errors in addresses, and how the entries were checked.",
-            "The hatched areas are occupied territory for which no court records were collected. Blank space there is a gap in the archive, not a finding.",
+            "Areas that have no court data are greyed out. The hatched areas are occupied territory for which no court records were collected: blank space there is a gap in the archive, not a finding.",
+            "Placeholder: notices that were taken down, errors in addresses, and how the entries were checked.",
           ],
           map: { bounds: SOUTH_EAST, areaView: true, coverage: true, scrub: null },
         },
@@ -250,8 +267,11 @@ window.STORY = {
         {
           kicker: "Close-up",
           title: "The damage",
-          stat: { value: "{n:damage}", label: "damage entries in Mariupol" },
-          text: ["Placeholder: what the categories mean, and what share of the city is affected."],
+          stat: { value: "{n:damage:*}", label: "damaged structures" },
+          text: [
+            "Satellite damage assessments by UNOSAT from March and May 2022 record {n:damage:*} damaged structures in two districts of Mariupol, Livoberezhnyi and Zhovtnevyi.",
+            "{{damage:destroyed}} {n:damage:destroyed} destroyed, {{damage:severe_damage}} {n:damage:severe_damage} with severe and {{damage:moderate_damage}} {n:damage:moderate_damage} with moderate damage. The darker the red, the worse the damage.",
+          ],
         },
         {
           kicker: "Close-up",
@@ -358,7 +378,10 @@ window.STORY = {
         {
           kicker: "End of the tour",
           title: "Explore the full map",
-          text: ["Placeholder: a closing line. The full map shows every notice, case and building."],
+          text: [
+            "Each dot on the map is a document you can open. In the full map you can switch between the two pipelines, filter categories, move the time window and read the entries one by one.",
+            'The sources are listed on the <a href="https://git-we1rdna.github.io/bureaucratic-dispossession-website/" target="_blank" rel="noopener">project website</a>.',
+          ],
         },
       ],
       map: {
