@@ -171,7 +171,7 @@
   root.innerHTML = chapters.map((c, i) => {
     const end = i === total - 1
       ? `<article class="card end"><p class="kicker">End of the story</p>
-           <div class="btns"><a class="btn" href="${esc(ST.fullMap || "index.html")}">Explore the full map</a><button class="btn" type="button" data-act="top">Back to the start</button></div></article>`
+           <div class="btns"><a class="btn" href="${esc(ST.fullMap || "index.html")}">Explore the full map</a><a class="btn" href="story.html">Back to the start</a></div></article>`
       : "";
     return `<section class="ch" id="ch-${esc(c.id)}" data-i="${i}">
       <div class="sheet">${cardHTML(c.card)}${end}</div>
@@ -349,7 +349,12 @@
   let applied = -1;
   // center and zoom that put the bounds in the free part of the screen, whatever its shape
   function fitBounds(b, pad) {
+    // cameraForBounds adds the map's current padding to the given one, so a fit made right after a padded
+    // (centre/zoom) view lands far off; measure with a clean transform and restore it right away
+    const saved = map.getPadding();
+    map.setPadding({ top: 0, bottom: 0, left: 0, right: 0 });
     const cam = map.cameraForBounds(b, { padding: pad });
+    map.setPadding(saved);
     return { center: cam.center, zoom: cam.zoom };
   }
   // the next card of a chapter: the map stays as it is
@@ -539,6 +544,7 @@
     const [a, b] = live || S.window;
     const span = r1 - r0 + 1;
     const y = clamp((a - r0) / span, 0, 1), y2 = clamp((b + 1 - r0) / span, 0, 1);
+    winEl.hidden = a <= r0 + 31 && b >= r1; // the whole timeline is shown: no marker
     winEl.style.top = y * 100 + "%";
     winEl.style.height = `max(0.4rem, ${(y2 - y) * 100}%)`;
     $("hud-date").textContent = a === b ? TM.fmtDay(a) : `${TM.fmtDay(a)} – ${TM.fmtDay(b)}`;
