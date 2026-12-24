@@ -75,13 +75,23 @@
  * in March 2022) and in the building record, where each card stands at a single moment its document mentions.
  */
 
-const COUNTRY = [[22.1, 44.2], [40.3, 52.4]];
-const SOUTH_EAST = [[30.5, 44.3], [40.4, 50.5]];
-const RESEARCH_AREA = [[32.4, 45.7], [39.4, 49.4]];
-const FRONT_NOW = ["2026-08-01", "2026-08-31"];
-const FULL = ["2022-03-01", "2026-08-31"];
-const DISPOSSESSION = ["2023-12-01", "2026-08-31"];
-const BUILDING = [37.556653, 47.094629]; // Archipa Kuindzhi St. 56, Mariupol
+const COUNTRY = [
+  [22.1, 44.2],
+  [40.3, 52.4],
+];
+const SOUTH_EAST = [
+  [30.5, 44.3],
+  [40.4, 50.5],
+];
+const RESEARCH_AREA = [
+  [32.4, 45.7],
+  [39.4, 49.4],
+];
+const FRONT_NOW = ["2026-08-01", "2026-12-31"];
+const FULL = ["2022-03-01", "2026-12-31"];
+const DISPOSSESSION = ["2023-12-01", "2026-12-31"];
+const BUILDING = [37.5572, 47.1063]; // Artema (Archipa Kuindzhi) St. 110, Mariupol: estimated from the situation plan, house numbering and the register map
+const BLOCK = [37.5575, 47.1078]; // the block of new houses between Metallurgov Ave, Shevchenko Blvd and Artema St.
 
 window.STORY = {
   range: ["2022-02-01", "2026-11-30"],
@@ -102,22 +112,17 @@ window.STORY = {
       level: "Context · country level",
       cards: [
         {
-          kicker: "24 February 2022",
-          title: "The full-scale invasion of Ukraine",
-          text: [
-            "Placeholder: a very short note on the invasion. The line drawn is the frontline at the end of February 2022.",
-            "Placeholder: research by the Digital Verification Corps and Design &amp; Computation, supported by the EVZ Foundation.",
-          ],
-        },
-        {
-          kicker: "February 2022 – today",
+          kicker: "24 February 2022 – today",
           title: "The line moves",
           text: [
-            "The red line is the edge of Russian-occupied territory on the last day of each month, from February 2022 to November 2026, as mapped by DeepState. As the time moves on, the line moves with it.",
-            "The dashed line is where the front stood on 28 February 2022.",
+            "Since Russia's full-scale invasion in February 2022, the red line, the edge of Russian-occupied territory as mapped by DeepState, has moved with each month. The dashed line is where the front stood on 28 February 2022.",
           ],
           duration: 10,
-          map: { window: ["2022-02-28", "2026-11-30"], scrub: "grow", ghost: true },
+          map: {
+            window: ["2022-02-28", "2026-11-30"],
+            scrub: "grow",
+            ghost: true,
+          },
         },
       ],
       map: {
@@ -142,15 +147,7 @@ window.STORY = {
           title: "Dispossession by paperwork",
           text: [
             "In occupied Ukraine, property is not only destroyed or seized by force. It is also taken through paperwork: a notice on a municipal website, a court ruling, a demolition order, a decree.",
-            "Placeholder: why this violates international humanitarian law and international human rights law (to be confirmed).",
-          ],
-        },
-        {
-          kicker: "Objectives",
-          title: "What the research shows",
-          text: [
-            "Placeholder: how property rights, mortgages, reconstruction and the conditions of Russian citizenship (heat, water, electricity) create a coercive environment that may amount to forcible transfer.",
-            "Placeholder: which state-run and private companies in construction, banking and real estate take part.",
+            "Placeholder: why this may amount to forcible transfer and violate international humanitarian law (to be confirmed).",
           ],
           map: { bounds: SOUTH_EAST },
         },
@@ -166,25 +163,22 @@ window.STORY = {
     /* ---------- methodology ---------- */
     {
       id: "method",
-      level: "Methodology",
+      level: "The data",
       cards: [
         {
-          kicker: "Methodology · 1 Sources and collection",
+          kicker: "The data",
           title: "Where the data comes from",
           text: [
-            "The occupation administrations publish notices of ownerless property on their own websites and channels; court decisions are published by the courts. The archive holds {n:dispossession} records of the two, from December 2023 to August 2026.",
-            "Placeholder: when the collection ran, how often the sources were checked, scraping and manual collection, and how the original documents were kept.",
+            "The occupation administrations publish their notices on their own websites and channels, and the courts publish their decisions. The archive holds {n:dispossession} records of the two, from December 2023 to August 2026.",
           ],
           duration: 6,
-          map: { datasets: ["dispossession"], window: DISPOSSESSION, areaView: false, scrub: "slide", length: 30 },
-        },
-        {
-          kicker: "Methodology · 2 Reading and sorting",
-          title: "From document to data",
-          text: [
-            "Placeholder: translating and reading each notice and decision; the fields taken: date, address, case number, court, outcome; how an address became a point on the map.",
-            "{{suspected_ownerless_property}} A notice of suspected ownerless property. {{court_case}} A court case. Placeholder: the other categories.",
-          ],
+          map: {
+            datasets: ["dispossession"],
+            window: DISPOSSESSION,
+            areaView: false,
+            scrub: "slide",
+            length: 30,
+          },
         },
       ],
       map: {
@@ -203,38 +197,60 @@ window.STORY = {
         {
           kicker: "Data overview · notices",
           title: "Addresses announced as ownerless",
-          stat: { value: "{n:suspected_ownerless_property}", label: "notices in the archive" },
+          stat: {
+            value: "{n:suspected_ownerless_property}",
+            label: "notices in the archive",
+          },
           text: [
             "{{suspected_ownerless_property}} Municipal administrations publish the addresses of flats, houses and shops they claim are showing signs of being abandoned.",
             "Each posting gives the owner 30 days to renounce their Ukrainian citizenship and appear in person in a Russian court.",
           ],
         },
         {
+          kicker: "Data overview · court cases",
+          title: "The courts decide",
+          stat: {
+            value: "{n:court_case}",
+            label: "court cases in the archive",
+          },
+          text: [
+            "{{court_case}} Next, the claims go to court, all of them heard by courts set up by the occupation authorities. The shade of each area represents the number of cases.",
+            "From 8 December 2025, the day of the first Mariupol batch, the cases add up on the map as time moves on.",
+          ],
+          map: {
+            categories: ["court_case"],
+            areaView: false,
+            window: DISPOSSESSION,
+            scrub: "grow",
+            duration: 8,
+          },
+        },
+        {
           kicker: "Data overview · notices",
           title: "Over 5,000 addresses in one day",
           text: [
             "Nearly three in five postings, 27,191 in all, come from one city: Mariupol, besieged and heavily damaged in spring 2022.",
-            "They arrive in batches, not one by one. On 8 December 2025 the Mariupol administration published more than 5,000 addresses in a single day; on 27 March 2026, another 3,989. On the timeline each batch is a spike.",
+            "They arrive in batches. On 8 December 2025 the Mariupol administration published more than 5,000 addresses in a single day; on 27 March 2026, another 3,989.",
           ],
-          map: { center: [37.575, 47.108], zoom: 11.6, window: ["2025-12-08", "2025-12-08"], scrub: null },
-        },
-        {
-          kicker: "Data overview · court cases",
-          title: "The courts decide",
-          stat: { value: "{n:court_case}", label: "court cases in the archive" },
-          text: [
-            "{{court_case}} Next, the claims go to court. The archive holds {n:court_case} cases, all of them heard by courts set up by the occupation authorities. The shade of each area represents the number of cases.",
-          ],
-          map: { categories: ["court_case"], areaView: true },
+          map: {
+            center: [37.575, 47.108],
+            zoom: 11.6,
+            window: ["2025-12-08", "2025-12-08"],
+            scrub: null,
+          },
         },
         {
           kicker: "Data overview · limits",
           title: "What the data cannot say",
           text: [
-            "Areas that have no court data are greyed out. The hatched areas are occupied territory for which no court records were collected: blank space there is a gap in the archive, not a finding.",
-            "Placeholder: notices that were taken down, errors in addresses, and how the entries were checked.",
+            "Hatched areas are occupied territory for which no court records were collected. Blank space there is a gap in the archive, not a finding.",
           ],
-          map: { bounds: SOUTH_EAST, areaView: true, coverage: true, scrub: null },
+          map: {
+            bounds: SOUTH_EAST,
+            areaView: true,
+            coverage: true,
+            scrub: null,
+          },
         },
       ],
       map: {
@@ -259,8 +275,7 @@ window.STORY = {
           kicker: "Close-up",
           title: "Mariupol, building by building",
           text: [
-            "{{damage:*}} Every dot is a building. Damage and demolition appear as they happened, from March 2022; the brighter the dot, the more entries at that address.",
-            "The bar on the left is the timeline. The red marker is the period shown on the map.",
+            "{{damage:*}} Every dot is a building. Damage and demolition appear as they happened, from March 2022. The bar on the left is the timeline; the red marker is the period shown on the map.",
           ],
           duration: 8,
         },
@@ -269,15 +284,9 @@ window.STORY = {
           title: "The damage",
           stat: { value: "{n:damage:*}", label: "damaged structures" },
           text: [
-            "Satellite damage assessments by UNOSAT from March and May 2022 record {n:damage:*} damaged structures in two districts of Mariupol, Livoberezhnyi and Zhovtnevyi.",
-            "{{damage:destroyed}} {n:damage:destroyed} destroyed, {{damage:severe_damage}} {n:damage:severe_damage} with severe and {{damage:moderate_damage}} {n:damage:moderate_damage} with moderate damage. The darker the red, the worse the damage.",
+            "Satellite assessments by UNOSAT from March and May 2022 record {n:damage:*} damaged structures in two districts of Mariupol.",
+            "{{damage:destroyed}} {n:damage:destroyed} destroyed, {{damage:severe_damage}} {n:damage:severe_damage} severely and {{damage:moderate_damage}} {n:damage:moderate_damage} moderately damaged.",
           ],
-        },
-        {
-          kicker: "Close-up",
-          title: "One district",
-          text: ["Placeholder: a closer look at the district of the building we follow next."],
-          map: { center: [37.5567, 47.0946], zoom: 14.2, scrub: null },
         },
       ],
       map: {
@@ -299,57 +308,149 @@ window.STORY = {
     /* ---------- the record of a single building ---------- */
     {
       id: "building",
-      level: "The record of a single building",
+      level: "The record of a city block",
       cards: [
         {
-          kicker: "One building",
-          title: "Archipa Kuindzhi Street 56, Mariupol",
-          text: ["Placeholder: one address, followed from the notice to demolition and to resale as new apartments."],
-        },
-        {
-          kicker: "Document 1 · Notice",
-          title: "Announced as ownerless",
+          kicker: "July 2023 · the plan",
+          title: "The plan comes first",
           text: [
-            "The administration of the Mariupol urban district announces that the house at this address shows signs of being ownerless property, as of 8 December 2025.",
-            "The owner is asked to appear in person within 30 calendar days, with a Russian passport or another identity document and documents proving title.",
-          ],
-          map: { window: ["2025-12-08", "2025-12-08"], scrub: null },
-        },
-        {
-          kicker: "Document 2 · Court decision",
-          title: "Recognised as municipal property",
-          text: [
-            "An inspection on 11 September 2024 could not establish that anyone lived there or who the owner was. The Rosreestr office for the Donetsk People's Republic registered the property as ownerless on 31 October 2024.",
-            "Nobody appeared at the hearing. The court granted the application for municipal ownership.",
-          ],
-          map: { window: ["2024-10-31", "2024-10-31"], scrub: null },
-          facts: [
-            ["Area", "695.1 m²"],
-            ["Address in the decision", "ul. Archipa Kuindzhi 56, also named ul. Artema 56"],
-            ["Decision", "Satisfied"],
-          ],
-        },
-        {
-          kicker: "Document 3 · Damage record",
-          title: "What the damage data holds",
-          text: ["The entries of the dot nearest to the address, read live from the data."],
-          listing: { dataset: "damage", near: BUILDING, limit: 4 },
-          map: { window: FULL, scrub: null },
-        },
-        {
-          kicker: "Document 4 · The new building",
-          title: "Sold as Sadovye Kvartaly",
-          text: [
-            "The plot reappears in a developer's listing for the residential complex Sadovye Kvartaly, with apartments offered for sale.",
+            "While Mariupol is still in ruins, the DNR construction ministry approves planning project No. 6 (order No. 80-od, 6 July 2023): a residential zone over the whole block. Garden Quarters, about sixteen houses on nash.dom.rf, is built to it. The first notice in the block follows only on 19 February 2024.",
+            "We follow one lot, Artema 110, and read it against its neighbours. It is one case of a method: the city is planned for new owners before its residents have been dealt with on paper. Even the street is renamed twice, Artema, Kuindzhi, Artema, depending on who is in charge.",
           ],
           facts: [
-            ["Floors", "16"],
-            ["Apartments", "434"],
-            ["Parking spaces", "0"],
-            ["Land use right", "Lease"],
+            ["Document", "Planning project No. 6, order No. 80-od"],
+            ["Lot", "Zone 4, residential, 5,253 m²"],
           ],
-          media: { src: "story-media/sadovye-kvartaly-2.png", alt: "Rendering of the Sadovye Kvartaly towers", caption: "Rendering from the listing" },
-          map: { window: ["2026-08-06", "2026-08-06"], scrub: null },
+          media: { src: "story-media/block-listing-map.jpg", alt: "Map of the listed new buildings around the lot", caption: "Houses listed on nash.dom.rf around the lot (large marker)" },
+          map: { center: BLOCK, zoom: 15.6, window: FULL, scrub: null },
+        },
+        {
+          kicker: "March – May 2022 · damage",
+          title: "Destroyed first",
+          text: [
+            "After the Russian siege, satellite assessments of 14 March and 12 May 2022 mark 24 buildings in this block as damaged: 4 severely, 15 moderately and 5 possibly. Most are recorded without an address.",
+            "The siege and the occupation drive residents out. From here on, what is recorded is no longer the damage, but what the occupation administration makes of it on paper.",
+          ],
+          listing: { dataset: "damage", near: BUILDING, limit: 3 },
+          map: { datasets: ["damage"], categories: "all", window: ["2022-05-12", "2022-05-12"], center: BLOCK, zoom: 15.6, scrub: null },
+        },
+        {
+          kicker: "June – September 2022 · demolition",
+          title: "Declared beyond repair",
+          text: [
+            "On 14 June 2022 the occupation administration puts eleven houses of the block on its demolition list, eight of them at “100 % destruction”. On 29 September 2022 six are ordered demolished.",
+            "The percentages are the administration's own assessment, not a neutral measurement. A 100 % rating turns a home into a vacant site, and it is made by the same authority that later leases out the land.",
+          ],
+          facts: [
+            ["Artema 94, 96, 98", "100 %, 98 ordered"],
+            ["Shevchenko 62, 68, 70", "100 %, all ordered"],
+            ["Metallurgov 89, 91", "100 %, both ordered"],
+            ["Shevchenko 64 · 64A", "80 % · 70 %"],
+          ],
+          map: { datasets: ["damage"], categories: "all", window: ["2022-06-14", "2022-09-29"], center: BLOCK, zoom: 15.6, scrub: null },
+        },
+        {
+          kicker: "2024 · the plot",
+          title: "Cleared, leased, “empty”",
+          text: [
+            "On 2 May 2024 the administration leases the plot. The planning plan of 14 June 2024 certifies that no buildings remain on it, based on photographs. A cleared site leaves nothing to dispute, and the former owners appear in none of the documents we hold.",
+            "Our best guess for what stood here is Shevchenko 62 or 64, or Artema 98; the marker is an estimate. The archive itself starts when the plot is already clean: the paper trail of the original dispossession is missing.",
+          ],
+          facts: [
+            ["9 Feb 2024", "Plot scheme approved"],
+            ["2 May 2024", "Lease agreement"],
+            ["14 Jun 2024", "Planning plan: no buildings"],
+          ],
+          media: { src: "story-media/artema110-situation-plan.jpg", alt: "Situation plan of the plot from the urban planning plan", caption: "Situation plan, 14 June 2024" },
+          map: { datasets: ["damage"], categories: "all", window: FULL, center: BUILDING, zoom: 17.2, scrub: null },
+        },
+        {
+          kicker: "30 July 2024 · notices",
+          title: "A notice nobody can answer",
+          text: [
+            "Two months after the lease the administration starts producing evidence. On 30 July 2024 it announces 156 flats of Metallurgov Avenue 119 as “suspected ownerless” in one day: a posting on its own website, stating that the flats show signs of being abandoned.",
+            "The people who lived there were driven out by the siege and the occupation. The notice gives them 30 days to appear in person, with a Russian passport or other identity document and proof of title. Whoever does not, or cannot, is recorded as not responding.",
+          ],
+          map: { datasets: ["dispossession"], categories: ["suspected_ownerless_property"], window: ["2024-07-30", "2024-07-30"], center: BLOCK, zoom: 15.6, scrub: null },
+        },
+        {
+          kicker: "2025 · notices",
+          title: "Abandoned, on paper",
+          text: [
+            "On 2 April 2025 the administration posts 100 notices for flats in Artema 94 and 96, a day later 70 for Shevchenko 64A, and on 8 December 2025 the same houses again. The block holds 510 notices in all.",
+            "In 2022 the same administration rated Artema 94 and 96 at 100 % destruction. Now it files their flats as abandoned property: the authority that made the homes uninhabitable documents that nobody claims them.",
+          ],
+          listing: { dataset: "dispossession", near: BUILDING, limit: 4 },
+          map: { datasets: ["dispossession"], categories: ["suspected_ownerless_property"], window: ["2025-04-02", "2025-04-03"], center: BLOCK, zoom: 15.6, scrub: null },
+        },
+        {
+          kicker: "The courts",
+          title: "The ruling that makes it lawful",
+          text: [
+            "A court set up by the occupation authorities turns the file into a ruling. In the case on Kuindzhi 127, 700 metres away, it notes that the interested parties “did not appear and did not declare a right”, and grants municipal ownership. The absence the notice produced is now the ground for the decision.",
+            "The judge, Akhtyamova, has 90 cases in the archive: 74 satisfied, 16 left without consideration, none rejected. The records show court, judge, case number and decision, but no address, so the trace cannot be followed back to a flat.",
+          ],
+          map: {
+            datasets: ["dispossession"],
+            categories: ["court_case"],
+            window: ["2025-04-02", "2025-12-31"],
+            center: [37.5531, 47.1022],
+            zoom: 14.3,
+            pins: [{ lonlat: [37.54131, 47.09514], label: "Court" }],
+            scrub: null,
+          },
+        },
+        {
+          kicker: "2025 – 2026 · permit and construction",
+          title: "Permitted, then built",
+          text: [
+            "Building permit No. 93-37-060-2025 is issued on 23 October 2025, seventeen months after the lease. The developer, SZ SK Azovsky Bereg, notifies the start of construction on 22 December 2025.",
+            "A photograph of 30 October 2026 shows the shell at around five floors and two tower cranes, beside an apartment block that survived. Every step is lawful on paper, which is the point of the paper.",
+          ],
+          facts: [
+            ["31 Jul 2025", "Expertise, positive"],
+            ["23 Oct 2025", "Building permit"],
+            ["22 Dec 2025", "Construction starts"],
+            ["23 Nov 2026", "Permit amended"],
+          ],
+          media: { src: "story-media/artema110-construction-2026-10-30.jpg", alt: "Construction site on 30 October 2026", caption: "Construction photo of 30 October 2026" },
+          map: { datasets: ["damage", "dispossession"], categories: "all", window: ["2026-10-30", "2026-10-30"], center: BUILDING, zoom: 17, scrub: null },
+        },
+        {
+          kicker: "The listing",
+          title: "Sold as Garden Quarters",
+          text: [
+            "The destroyed home returns as a product: 284 apartments at about 200,000 ₽ per m², half of them sold while the shell is still rising.",
+            "The documents we hold do not mention the former owners at all.",
+            'Source: <a href="https://наш.дом.рф/сервисы/каталог-новостроек/объект/68677" target="_blank" rel="noopener">наш.дом.рф, object 68677</a>',
+          ],
+          facts: [
+            ["Floors", "17"],
+            ["Apartments", "284, 143 sold (50 %)"],
+            ["Price per m²", "about 200,000 ₽"],
+            ["Delivery", "Q1 2028"],
+          ],
+          media: [
+            { alt: "Screenshot of the listing on nash.dom.rf", caption: "nash.dom.rf, object 68677" },
+            { src: "story-media/artema110-rendering.jpg", alt: "Rendering of the complex", caption: "Rendering from the listing" },
+          ],
+          map: { datasets: ["damage", "dispossession"], categories: "all", window: FULL, center: BLOCK, zoom: 15.6, scrub: null },
+        },
+        {
+          kicker: "One block · in sequence",
+          title: "The pattern",
+          text: [
+            "Destroy and displace, declare, demolish, lease, announce, wait, expropriate, sell. The notice and the court are not a way of finding owners. They build a record that the homes were abandoned and nobody came forward, so that the seizure of private property by an occupying power reads as ordinary municipal paperwork.",
+            "Each step has a number, a date and a stamp. The data cannot show how each owner left; it shows the paper written afterwards. The link between the damage records and the new houses is drawn by hand, through streets, plans and dates.",
+          ],
+          facts: [
+            ["14 Jun 2022", "11 houses on the demolition list"],
+            ["2 May 2024", "Lease of the lot"],
+            ["Jul 2024 – Mar 2026", "510 notices in the block"],
+            ["23 Oct 2025", "Building permit"],
+            ["Q1 2028", "Planned delivery"],
+          ],
+          map: { datasets: ["damage", "dispossession"], categories: "all", window: FULL, center: BLOCK, zoom: 15.6, scrub: null },
         },
       ],
       map: {
@@ -359,8 +460,8 @@ window.STORY = {
         oblasts: [],
         pins: [],
         basemap: "satellite",
-        center: [37.5567, 47.0946],
-        zoom: 16.8,
+        center: BLOCK,
+        zoom: 15.6,
         window: FULL,
         scrub: null,
         frontline: false,
@@ -380,7 +481,7 @@ window.STORY = {
           title: "Explore the full map",
           text: [
             "Each dot on the map is a document you can open. In the full map you can switch between the two pipelines, filter categories, move the time window and read the entries one by one.",
-            'The sources are listed on the <a href="https://git-we1rdna.github.io/bureaucratic-dispossession-website/" target="_blank" rel="noopener">project website</a>.',
+            'Research by the Digital Verification Corps and Design &amp; Computation, supported by the EVZ Foundation. The sources are listed on the <a href="https://git-we1rdna.github.io/bureaucratic-dispossession-website/" target="_blank" rel="noopener">project website</a>.',
           ],
         },
       ],
