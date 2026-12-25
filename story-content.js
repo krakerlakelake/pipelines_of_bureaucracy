@@ -118,7 +118,7 @@ window.STORY = {
           title: "A war, and a paper trail",
           text: [
             "Since Russia's full-scale invasion, the red line, as mapped by DeepState, marks the edge of occupied territory at the end of each month (dashed: 28 February 2022). Behind it, cities were besieged, and the people who fled or were driven out left their homes behind.",
-            "This project follows what happens to that property. Not the shelling, but the paperwork: notices, court rulings and demolition orders by the occupation authorities that make taking homes look like routine administration. We start with one lot in Mariupol.",
+            "This project follows what happens to that property. Not the shelling, but the paperwork: notices, court rulings and demolition orders by the occupation authorities that make taking homes look like routine administration.",
           ],
           duration: 10,
           map: {
@@ -143,8 +143,24 @@ window.STORY = {
     /* ---------- the record of a single building ---------- */
     {
       id: "building",
-      level: "The record of a city block",
+      level: "Case study",
       cards: [
+        {
+          kicker: "Mariupol, Donetsk Oblast",
+          title: "The record of a city block",
+          text: [
+            "Mariupol was besieged for nearly three months in spring 2022. Thousands of buildings were damaged or destroyed, and most owners fled or were driven out.",
+            "We will focus on one block in the city centre for now, tracing how it was demolished, expropriated, and eventually redeveloped by the occupation authorities.",
+          ],
+          map: {
+            datasets: [],
+            basemap: "map",
+            categories: "all",
+            center: [37.55, 47.1],
+            zoom: 11.6,
+            scrub: null,
+          },
+        },
         {
           kicker: "March – May 2022",
           title: "Destruction",
