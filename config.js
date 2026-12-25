@@ -47,9 +47,9 @@ window.CONFIG = {
    * histogram bars; others (FILTER) only appear as filters.
    */
   colors: {
-    suspected_ownerless_property: "#e63946",
-    court_case: "#1f5fa8", // deeper, more saturated version of the old #457b9d so it reads against the map and the red
-    detention: "#f4a261",
+    suspected_ownerless_property: "#e4192a",
+    court_case: "#116bd3", // deeper, more saturated version of the old #457b9d so it reads against the map and the red
+    detention: "#f08126",
 
     // Damage levels: one red ramp, darker = worse, drawn underneath the pipeline stages
     "damage:destroyed": "#c60010",
@@ -85,7 +85,7 @@ window.CONFIG = {
    * of cases shown, from areaOpacity[0] (one case) to areaOpacity[1] (the top of the scale).
    */
   areaView: true,
-  areaColor: "#1f5fa8", // same blue as the court-case dots
+  areaColor: "#116bd3", // same blue as the court-case dots
   areaOpacity: [0.06, 0.85],
 
   /* ---------- Frontline ----------
@@ -100,7 +100,7 @@ window.CONFIG = {
     index: "frontline/index.json",
     label: "Frontline",
     on: true,
-    color: "#ff3b30",
+    color: "#ff0800",
   },
 
   /* ---------- Data coverage ("no records here") ----------

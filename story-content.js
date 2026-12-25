@@ -75,7 +75,7 @@
  */
 
 const COUNTRY = [
-  [26.1, 45.4],
+  [27.1, 45.4],
   [38.9, 51.2],
 ];
 const SOUTH_EAST = [
@@ -83,8 +83,12 @@ const SOUTH_EAST = [
   [38.9, 49.6],
 ];
 const RESEARCH_AREA = [
-  [33.55, 46.3],
-  [38.45, 48.9],
+  [34.55, 47],
+  [38.45, 50],
+];
+const RESEARCH_AREA_tight = [
+  [36.55, 48],
+  [38.45, 48],
 ];
 const FULL = ["2022-03-01", "2026-12-31"];
 const DISPOSSESSION = ["2023-12-01", "2026-12-31"];
@@ -176,7 +180,7 @@ window.STORY = {
           kicker: "July 2023",
           title: "Planning",
           text: [
-            "While Mariupol is still in ruins, the DNR construction ministry approves planning project No. 6 (order No. 80-od, 6 July 2023): a residential zone over the whole block. Garden Quarters, about sixteen houses on nash.dom.rf, is built to it. The first notice in the block follows only on 19 February 2024.",
+            "While Mariupol is still in ruins, the DNR construction ministry approves planning project No. 6 (order No. 80-od, 6 July 2023): a residential zone over the whole block.",
             "We follow one lot and read it against its neighbours. It is one case of a method: the city is planned for new owners before its residents have been dealt with on paper.",
           ],
           media: {
@@ -254,7 +258,7 @@ window.STORY = {
           map: {
             datasets: ["dispossession"],
             categories: ["court_case"],
-            window: ["2025-04-02", "2025-12-31"],
+            window: FULL,
             center: [37.5531, 47.1022],
             zoom: 14.8,
             pins: [{ lonlat: [37.54131, 47.09514], label: "Court" }],
@@ -285,9 +289,9 @@ window.STORY = {
           kicker: "2026",
           title: "Garden Quarters",
           text: [
-            "The destroyed block returns on a russian real estate platform: 'Garden Quarters' consists of 284 apartments at about 200,000 ₽ per m², half of them sold while the block is still under construction.",
+            "The destroyed block returns on a russian real estate platform: 'Garden Quarters' consists of more than 20 buildings, each housing a few hundred apartments. Of the 284 apartments in Artema 110, half of them sold while the block is still under construction.",
             "The real estate listings do not mention the former owners at all.",
-            'Source: <a href="https://наш.дом.рф/сервисы/каталог-новостроек/объект/68677" target="_blank" rel="noopener">наш.дом.рф, object 68677</a>',
+            // 'Source: <a href="https://наш.дом.рф/сервисы/каталог-новостроек/объект/68677" target="_blank" rel="noopener">наш.дом.рф, object 68677</a>',
           ],
           facts: [
             ["Floors", "17"],
@@ -370,8 +374,7 @@ window.STORY = {
             datasets: ["dispossession"],
             categories: "all",
             window: DISPOSSESSION,
-            scrub: "slide",
-            length: 30,
+            scrub: "grow",
           },
         },
         {
@@ -410,13 +413,13 @@ window.STORY = {
           kicker: "The archive · court cases",
           title: "The courts make it final",
           text: [
-            "{{court_case}} {n:court_case} cases, all heard by courts set up by the occupation authorities. The shade of an area is its number of cases. From 8 December 2025 they add up as time moves on.",
+            "{{court_case}} {n:court_case} cases, all heard by courts set up by the occupation authorities. The shade of an area is its number of cases.",
           ],
           map: {
             datasets: ["dispossession"],
             categories: ["court_case"],
-            bounds: RESEARCH_AREA,
-            areaView: false,
+            bounds: RESEARCH_AREA_tight,
+            areaView: true,
             window: DISPOSSESSION,
             scrub: "grow",
             duration: 8,
