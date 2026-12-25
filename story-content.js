@@ -83,12 +83,12 @@ const SOUTH_EAST = [
   [38.9, 49.6],
 ];
 const RESEARCH_AREA = [
-  [34.55, 47],
-  [38.45, 50],
+  [32, 47],
+  [39.45, 48],
 ];
 const RESEARCH_AREA_tight = [
-  [36.55, 48],
-  [38.45, 48],
+  [37, 48],
+  [38.55, 48],
 ];
 const FULL = ["2022-03-01", "2026-12-31"];
 const DISPOSSESSION = ["2023-12-01", "2026-12-31"];
@@ -118,7 +118,7 @@ window.STORY = {
           title: "A war, and a paper trail",
           text: [
             "Since Russia's full-scale invasion, the red line, as mapped by DeepState, marks the edge of occupied territory at the end of each month (dashed: 28 February 2022). Behind it, cities were besieged, and the people who fled or were driven out left their homes behind.",
-            "This project follows what happens to that property. Not the shelling, but the paperwork: notices, court rulings and demolition orders by the occupation authorities that make taking homes look like routine administration.",
+            "Based on an investigation by Human Rights Watch, this project documents how Russia is using bureaucratic means to illegally seize civilian property in occupied areas.",
           ],
           duration: 10,
           map: {
@@ -150,7 +150,7 @@ window.STORY = {
           title: "The record of a city block",
           text: [
             "Mariupol was besieged for nearly three months in spring 2022. Thousands of buildings were damaged or destroyed, and most owners fled or were driven out.",
-            "We will focus on one block in the city centre for now, tracing how it was demolished, expropriated, and eventually redeveloped by the occupation authorities.",
+            "For now, we will focus on one block in the city centre, tracing how it was demolished, expropriated, and eventually redeveloped by the occupation authorities.",
           ],
           map: {
             datasets: [],
@@ -197,7 +197,7 @@ window.STORY = {
           title: "Planning",
           text: [
             "While Mariupol is still in ruins, the DNR construction ministry approves planning project No. 6 (order No. 80-od, 6 July 2023): a residential zone over the whole block.",
-            "We follow one lot and read it against its neighbours. It is one case of a method: the city is planned for new owners before its residents have been dealt with on paper.",
+            // "We follow one lot and read it against its neighbours. It is one case of a method: the city is planned for new owners before its residents have been dealt with on paper.",
           ],
           media: {
             src: "story-media/artema110-permit-signature.png",
@@ -280,6 +280,11 @@ window.STORY = {
             pins: [{ lonlat: [37.54131, 47.09514], label: "Court" }],
             scrub: null,
           },
+          // media: {
+          //   src: "story-media/CourtWebsiteMariupol.png",
+          //   alt: "Official Website of the municipal court Mariupol",
+          //   caption: "Official Website of the municipal court Mariupol",
+          // },
         },
         {
           kicker: "December 2025",
@@ -317,9 +322,9 @@ window.STORY = {
           ],
           media: [
             {
-              src: "story-media/GardenQuarters-render.jpg",
+              src: "story-media/GardenQuarters-listing.png",
               alt: "Rendering of the complex",
-              caption: "Rendering from the listing",
+              caption: "Listing on russian real estate platform",
             },
           ],
           map: {
@@ -399,7 +404,7 @@ window.STORY = {
           text: [
             "{{suspected_ownerless_property}} <b>{n:suspected_ownerless_property} notices</b>: addresses the administration declares abandoned, with 30 days to appear in person.",
             "{{court_case}} <b>{n:court_case} court cases</b>: the rulings that turn a notice into municipal property.",
-            "{{damage:*}} <b>{n:damage:*} damage records</b>: satellite assessments, demolition lists and orders for Mariupol, to read the paper against the ruin.",
+            "{{damage:*}} <b>{n:damage:*} damage records</b>: based on UNOSAT damage assessments.",
           ],
           map: {
             datasets: ["dispossession", "damage"],
@@ -483,7 +488,9 @@ window.STORY = {
           title: "Explore the full map",
           text: [
             "Each dot on the map is a document you can open. In the full map you can switch between the two pipelines, filter categories, move the time window and read the entries one by one.",
-            'Research by the Digital Verification Corps and Design &amp; Computation, supported by the EVZ Foundation. The sources are listed on the <a href="https://git-we1rdna.github.io/bureaucratic-dispossession-website/" target="_blank" rel="noopener">project website</a>.',
+            'This project emerged from a transnational working group involving <a href="https://www.newpractice.net/" target="_blank" rel="noopener">New Practice in Art and Technology at TU Berlin</a>, the <a href="https://www.lvivcenter.org/" target="_blank" rel="noopener">Center for Urban History in Lviv</a>, the <a href="https://www.ceu.edu/academics/non-degree/Invisible-University" target="_blank" rel="noopener">Invisible University for Ukraine</a> and <a href="https://berlin.bard.edu/" target="_blank" rel="noopener">Bard College Berlin</a>.',
+            'It was supported by the Foundation for Remembrance, Responsibility and Future (EVZ).',
+            'Sources and additional Info can be found on the <a href="https://git-we1rdna.github.io/bureaucratic-dispossession-website/" target="_blank" rel="noopener">project website</a>.'
           ],
         },
       ],

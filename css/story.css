@@ -110,6 +110,7 @@ a:focus-visible {
   pointer-events: none;
   display: flex;
   align-items: center;
+  z-index: 100;
 }
 
 .pin i {
@@ -118,10 +119,12 @@ a:focus-visible {
   border-radius: 50%;
   background: var(--offwhite);
   border: 2px solid var(--black);
+  position: relative;
 }
 
 .pin span {
   position: absolute;
+  z-index: 2;
   left: 1.2rem;
   white-space: nowrap;
   font-size: 0.8rem;
@@ -497,7 +500,7 @@ html {
   scroll-snap-stop: always;
   display: flex;
   align-items: flex-end;
-  padding: 0 var(--gap) calc(var(--gap) + env(safe-area-inset-bottom, 0)) calc(var(--rail-w) + var(--gap));
+  padding: 0 var(--gap) calc(var(--gap) + env(safe-area-inset-bottom, 0) + 40px) calc(var(--rail-w) + var(--gap));
 }
 
 .sheet {
@@ -740,7 +743,7 @@ figcaption {
 .nav {
   position: fixed;
   right: var(--gap);
-  bottom: calc(var(--sheet-h, 12rem) + var(--gap) * 2 + env(safe-area-inset-bottom, 0));
+  bottom: calc(var(--sheet-h, 12rem) + var(--gap) * 2 + env(safe-area-inset-bottom, 0) + 40px);
   z-index: 30;
   display: flex;
   flex-direction: row;
