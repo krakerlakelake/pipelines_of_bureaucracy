@@ -115,16 +115,16 @@ window.STORY = {
       cards: [
         {
           kicker: "24 February 2022 – today",
-          title: "A war, and a paper trail",
+          title: "War, occupation, and a paper trail",
           text: [
-            "Since Russia's full-scale invasion, the red line, as mapped by DeepState, marks the edge of occupied territory at the end of each month (dashed: 28 February 2022). Behind it, cities were besieged, and the people who fled or were driven out left their homes behind.",
-            "Based on an investigation by Human Rights Watch, this project documents how Russia is using bureaucratic means to illegally seize civilian property in occupied areas.",
+            "The red line, as recorded by DeepState, marks the boundaries of Russian occupation since its full-scale invasion on February 28, 2022. Behind it, cities under siege pushed many Ukrainians out, leaving behind their homes.",
+            "Building on an investigation by Human Rights Watch in May 2026, this project documents how Russia is using bureaucratic means to seize civilian property in occupied areas against international law.",
           ],
           duration: 10,
           map: {
             window: ["2022-02-28", "2026-11-30"],
             scrub: "grow",
-            ghost: true,
+            ghost: false,
           },
         },
       ],
@@ -149,7 +149,7 @@ window.STORY = {
           kicker: "Mariupol, Donetsk Oblast",
           title: "The record of a city block",
           text: [
-            "Mariupol was besieged for nearly three months in spring 2022. Thousands of buildings were damaged or destroyed, and most owners fled or were driven out.",
+            "Mariupol was under siege for over three months from February 22nd to May 20th 2022. Thousands of buildings were damaged or destroyed, and many owners fled or were driven out.",
             "For now, we will focus on one block in the city centre, tracing how it was demolished, expropriated, and eventually redeveloped by the occupation authorities.",
           ],
           map: {
@@ -165,7 +165,7 @@ window.STORY = {
           kicker: "March – May 2022",
           title: "Destruction",
           text: [
-            "After the Russian siege, satellite assessments of 14 March and 12 May 2022 mark 24 buildings in this block as damaged: 4 severely, 15 moderately and 5 possibly. Most are recorded without an exact address.",
+            "During the Russian siege, UNOSAT satellite assessments on March 14 and May 12, 2022 mark 24 buildings in this block as damaged: 4 severely, 15 moderately and 5 with possible damage. Most are recorded without an exact address.",
           ],
           map: {
             datasets: ["damage"],
@@ -180,7 +180,7 @@ window.STORY = {
           kicker: "June – September 2022",
           title: "Demolition",
           text: [
-            "On 14 June 2022 the occupation administration puts eleven houses of the block on its demolition list, eight of them at “100 % destruction”. On 29 September 2022 six are ordered to be demolished.",
+            "On 14 June 2022 the occupation administration put eleven structures from this block on its demolition list, eight of them at “100 % destruction”. On 29 September 2022, six are ordered to be demolished.",
             "The percentages are the administration's own assessment, not a neutral measurement. A 100 % rating turns a home into a vacant site, and it is made by the same authority that later leases out the land.",
           ],
           map: {
