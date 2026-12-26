@@ -77,6 +77,7 @@
         oblasts: m.oblasts || [],
         pins: m.pins || [],
         select: m.select || null,
+        overlay: m.overlay || null,
       });
     });
   });
@@ -280,6 +281,30 @@
     fetch(snap.url).then((r) => r.json()).then((g) => { if (token === refToken) src.setData(g); }).catch(() => {});
   }
 
+  /* ---------- georeferenced image over the map: map.overlay = { url, bounds: [[west, south], [east, north]], opacity } ---------- */
+  let overlayUrl = null, mapReady = false;
+  // same start-up check as initOblasts; isStyleLoaded() must not be asked later, it is false while tiles load
+  const onReady = () => { if (mapReady) return; mapReady = true; if (activeChapter) setOverlay(activeChapter); };
+  if (map.isStyleLoaded()) onReady();
+  else { map.once("style.load", onReady); map.once("load", onReady); }
+  function setOverlay(c) {
+    const o = c.overlay;
+    if (!mapReady) return;
+    if (!o) {
+      if (map.getLayer("story-overlay")) map.setPaintProperty("story-overlay", "raster-opacity", 0);
+      return;
+    }
+    const [[w, s], [e, n]] = o.bounds;
+    const coordinates = [[w, n], [e, n], [e, s], [w, s]];
+    const src = map.getSource("story-overlay");
+    if (!src) {
+      map.addSource("story-overlay", { type: "image", url: o.url, coordinates });
+      map.addLayer({ id: "story-overlay", type: "raster", source: "story-overlay", paint: { "raster-opacity": 0, "raster-fade-duration": 0, "raster-resampling": "linear" } }, map.getLayer("frontline-casing") ? "frontline-casing" : undefined);
+    } else if (overlayUrl !== o.url) src.updateImage({ url: o.url, coordinates });
+    overlayUrl = o.url;
+    map.setPaintProperty("story-overlay", "raster-opacity", o.opacity !== undefined ? o.opacity : 1);
+  }
+
   let markers = [];
   function setPins(c) {
     markers.forEach((m) => m.remove());
@@ -392,6 +417,7 @@
     if (c.select) selectNearest(c.select);
     setOblasts(c);
     setRef(c);
+    setOverlay(c);
     setPins(c);
     if (!instant) startPlay(i, first || reduceMotion ? 0 : FLY_MS * PLAY_DELAY);
   }

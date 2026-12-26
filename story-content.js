@@ -50,6 +50,7 @@
  *   center, zoom for a spot instead of a region (buildings). zoom is meant for a map area of about
  *                900 × 600 px; the page adjusts it to the real screen and to the space the card takes
  *   bearing, pitch, basemap, window, areaView, frontline, legend
+ *   overlay    * { url, bounds: [[west, south], [east, north]], opacity }: an unrotated image placed on the map
  *   from         { center, zoom, duration }: when the story starts, the map begins there and flies in
  *                to the step's own view (first step only)
  *   coverage     true: hatch the occupied territory with no court records (needs the dispossession
@@ -92,8 +93,17 @@ const RESEARCH_AREA_tight = [
 ];
 const FULL = ["2022-03-01", "2026-12-31"];
 const DISPOSSESSION = ["2023-12-01", "2026-12-31"];
-const BUILDING = [37.5572, 47.1063]; // Artema (Archipa Kuindzhi) St. 110, Mariupol: estimated from the situation plan, house numbering and the register map
-const BLOCK = [37.5575, 47.1078]; // the block of new houses between Metallurgov Ave, Shevchenko Blvd and Artema St.
+const BUILDING = [37.558021, 47.105195]; // Artema (Archipa Kuindzhi) St. 110, Mariupol: estimated from the situation plan, house numbering and the register map
+// Building permit site plan, georeferenced (rotation 0): N 47°6'27.76", S 47°6'11.71", E 37°33'36.90", W 37°33'9.54"
+const PERMIT_OVERLAY = {
+  url: "story-media/artema110-permit-overlay.png",
+  bounds: [
+    [37.55265, 47.103253], // [west, south]
+    [37.56025, 47.107711], // [east, north]
+  ],
+  opacity: .8,
+};
+const BLOCK = [37.558021, 47.105195]; // the block of new houses between Metallurgov Ave, Shevchenko Blvd and Artema St.
 
 window.STORY = {
   range: ["2022-02-01", "2026-11-30"],
@@ -206,9 +216,10 @@ window.STORY = {
           },
           map: {
             center: BLOCK,
-            zoom: 16.1,
+            zoom: 17,
             window: ["2023-07-06", "2023-07-06"],
             scrub: null,
+            overlay: PERMIT_OVERLAY,
           },
         },
         {
