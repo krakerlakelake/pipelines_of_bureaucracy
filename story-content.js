@@ -206,9 +206,9 @@ window.STORY = {
           kicker: "June 2024",
           title: "Right to a new lot",
           text: [
-            "On 14 June 2024 the Operational Headquarters for the Restoration of the Donetsk People's Republic grants this plot to “Specialized Developer ‘AZOVSKIE PROSTORY’”. The Ministry of Building's plan claims that through photographic evidence, no buildings remain on the land. There is no mention made of preivous owners nor do former owner(s) appear in any of the documents we hold.",
+            "On 14 June 2024 the Operational Headquarters for the Restoration of the Donetsk People's Republic grants this plot to “Specialized Developer ‘AZOVSKIE PROSTORY’”. There is no mention made of preivous owners.",
             //MUST CONFIRM:
-            "AZOVSKIE PROSTROY is a subsidiary of SZ SK Azovsky Bereg. Neither has been listed on OFAC's Sanctions List."
+            //"AZOVSKIE PROSTROY is a subsidiary of SZ SK Azovsky Bereg. Neither has been listed on OFAC's Sanctions List."
           ],
           media: {
             src: "story-media/artema110-development-plan.png",
