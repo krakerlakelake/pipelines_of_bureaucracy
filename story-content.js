@@ -35,7 +35,10 @@
  *   stat      a big figure: { value, label, color }
  *   text      a list of paragraphs. Simple HTML is fine (<b>, <em>, <a>)
  *   facts     a table of [label, value] pairs
- *   media     { src, alt, caption } or a list of them: pictures. Without src a grey placeholder is shown
+ *   media     { src, alt, caption } or a list of them: pictures. Without src a grey placeholder is shown.
+ *             fullscreen: true shows the picture over the whole map instead of in the card (behind the
+ *             card and the bars, next to the time bar; the caption is not shown). it fills the screen and
+ *             crops; fit: "contain" shows the whole picture instead. One per card
  *   listing   { dataset, near: [lon, lat], limit }: the events of the dot nearest to the point, read
  *             live from the data (date, category, description, sources and pictures)
  *   map       map settings for this card, merged over the chapter's map (same keys as below)
@@ -334,9 +337,10 @@ window.STORY = {
           ],
           media: [
             {
-              src: "story-media/GardenQuarters-listing.png",
+              src: "story-media/GardenQuarters-render2.jpg",
               alt: "Rendering of the complex",
               caption: "Listing on russian real estate platform",
+              fullscreen: false
             },
           ],
           map: {

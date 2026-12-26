@@ -153,7 +153,7 @@
       const color = c.stat.color || (a && a.color);
       stat = `<div class="stat"><b${color ? ` style="color:${esc(color)}"` : ""}>${fill(c.stat.value)}</b><span>${fill(c.stat.label || "")}</span></div>`;
     }
-    const media = [].concat(c.media || []).map((md) => {
+    const media = [].concat(c.media || []).filter((md) => !(md.fullscreen && md.src)).map((md) => {
       const img = md.src ? `<img src="${esc(md.src)}" alt="${esc(md.alt || "")}" loading="lazy">` : `<div class="ph" role="img" aria-label="Picture to follow"></div>`;
       return `<figure>${img}${md.caption ? `<figcaption>${esc(md.caption)}</figcaption>` : ""}</figure>`;
     }).join("");
@@ -180,6 +180,21 @@
   }).join("");
 
   const els = [...root.querySelectorAll(".ch")];
+
+  /* ---------- full-screen pictures (media.fullscreen): between the map and the cards, next to the time bar ---------- */
+  const backdrop = document.createElement("div");
+  backdrop.id = "backdrop";
+  $("map").after(backdrop);
+  const backdropImgs = chapters.map((c) => {
+    const md = [].concat(c.card.media || []).find((m) => m.fullscreen && m.src);
+    if (!md) return null;
+    const img = document.createElement("img");
+    img.src = md.src;
+    img.alt = md.alt || "";
+    if (md.fit) img.style.objectFit = md.fit;
+    backdrop.appendChild(img);
+    return img;
+  });
   const segsEl = $("segs");
   segsEl.innerHTML = ST.chapters.map((c, i) => `<button type="button" data-i="${i}" title="${esc(c.level || c.id)}" aria-label="Chapter ${i + 1}: ${esc(c.level || c.id)}"><i><b></b></i></button>`).join("");
   const segs = [...segsEl.querySelectorAll("button")];
@@ -436,6 +451,7 @@
     const same = continues(i) && shown >= 0;
     shown = i;
     els.forEach((el, k) => el.classList.toggle("active", k === i));
+    backdropImgs.forEach((img, k) => img && img.classList.toggle("on", k === i));
     renderHud(i);
     if (!same) { stopPlay(); setProgress(i, 0); }
     history.replaceState(null, "", "#" + chapters[i].id);
