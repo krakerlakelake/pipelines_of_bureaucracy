@@ -289,6 +289,7 @@ window.STORY = {
             window: FULL,
             center: [37.5531, 47.1022],
             zoom: 14.8,
+            pins: [{ lonlat: [37.54131, 47.09514], label: "Court" }],
             scrub: null,
           },
           // media: {

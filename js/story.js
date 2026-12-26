@@ -308,10 +308,9 @@
   let markers = [];
   function setPins(c) {
     markers.forEach((m) => m.remove());
-    const pins = c.select ? [...c.pins, { lonlat: c.select, focus: true }] : c.pins;
-    markers = pins.map((p) => {
+    markers = c.pins.map((p) => {
       const el = document.createElement("div");
-      el.className = p.focus ? "pin focus" : "pin";
+      el.className = "pin";
       el.innerHTML = `<i></i>${p.label ? `<span>${esc(p.label)}</span>` : ""}`;
       return new maplibregl.Marker({ element: el, anchor: "center" }).setLngLat(p.lonlat).addTo(map);
     });
