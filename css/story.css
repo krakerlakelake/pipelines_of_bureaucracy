@@ -739,6 +739,39 @@ figcaption {
   color: var(--accent);
 }
 
+/* ---------- landscape screens: a narrower sheet, with the picture beside the text ---------- */
+@media (orientation: landscape) {
+  .sheet {
+    max-width: 72rem;
+  }
+
+  .card h2 {
+    font-size: 1.8rem;
+  }
+
+  .card p {
+    font-size: 1.15rem;
+  }
+
+  .card:has(figure, .listing) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    column-gap: 2rem;
+    align-items: start;
+  }
+
+  .card:has(figure, .listing)>* {
+    grid-column: 1;
+  }
+
+  .card:has(figure, .listing)>figure,
+  .card:has(figure, .listing)>.listing {
+    grid-column: 2;
+    grid-row: 1 / span 12;
+    margin-top: 0;
+  }
+}
+
 /* ---------- step buttons: right above the docked cards ---------- */
 .nav {
   position: fixed;
