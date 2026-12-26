@@ -248,32 +248,15 @@ window.STORY = {
         },
         {
           kicker: "30 July 2024",
-          title: "A notice nobody can answer",
+          title: "Dispossessing the block",
           text: [
-            "Two months after the lease the administration starts producing evidence. On 30 July 2024 it announces 156 flats of Metallurgov Avenue 119 as “suspected ownerless” in one day: a posting on its own website, stating that the flats show signs of being abandoned.",
-            "The people who lived there were driven out by the siege and the occupation. The notice gives them 30 days to appear in person, with a Russian passport or other identity document and proof of title. Whoever does not, or cannot, is recorded as not responding.",
+            "At the same time that permitting and construction was underway at Artema 110, the occupation administration posted notices on the doors and online of the surrounding flats.",
+            "These notices give owners 30 days to appear in person, with a Russian passport or other identity document and proof of title. Whoever does not, or cannot, forfeits their property.",
           ],
           map: {
             datasets: ["dispossession"],
             categories: ["suspected_ownerless_property"],
-            window: ["2024-07-30", "2024-07-30"],
-            center: BLOCK,
-            zoom: 16.1,
-            scrub: null,
-          },
-        },
-        {
-          kicker: "April 2025",
-          title: "Abandoned, on paper",
-          text: [
-            "On 2 April 2025 the administration posts 100 notices for flats in Artema 94 and 96, a day later 70 for Shevchenko 64A, and on 8 December 2025 the same houses again. The block holds 510 notices in all.",
-            "In 2022 the same administration rated Artema 94 and 96 at 100 % destruction. Now it files their flats as abandoned property: the authority that made the homes uninhabitable documents that nobody claims them.",
-          ],
-          // listing: { dataset: "dispossession", near: BUILDING, limit: 4 },
-          map: {
-            datasets: ["dispossession"],
-            categories: ["suspected_ownerless_property"],
-            window: ["2025-04-02", "2025-04-03"],
+            window: ["2024-06-14", "2026-08-30"],
             center: BLOCK,
             zoom: 16.1,
             scrub: null,
@@ -283,7 +266,7 @@ window.STORY = {
           kicker: "The court",
           title: "The ruling that makes it lawful",
           text: [
-            "A court set up by the occupation authorities turns the file into a ruling. When the interested parties “did not appear and did not declare a right”, the court grants municipal ownership. The absence the notice produced is now the ground for the decision.",
+            "A court set up by the occupation authorities turns the notice into a ruling and codifies municipal ownership.",
             "The judge responsible for this area has 90 cases in the archive: 74 satisfied, 16 left without consideration, none rejected. The court records redact personal details like name and address, so the trace cannot be followed back to an individual property.",
           ],
           map: {
