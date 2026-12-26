@@ -69,6 +69,7 @@
         })
         .sort((a, b) => a.day - b.day);
       sync();
+      setTimeout(() => snaps.forEach((s) => load(s).catch(() => {})), 1000); // so the line can follow a fast time change
     })
     .catch((e) => {
       indexError = "Could not read " + C.index + " (" + e.message + "). Open the map through a web server, not by double-clicking index.html.";
@@ -92,8 +93,10 @@
 
   let timer = null;
   function sync() {
-    clearTimeout(timer);
-    timer = setTimeout(doSync, 120); // the window changes on every drag frame
+    // the window changes on every drag frame, so update at most every 120 ms (a debounce would
+    // never fire while the window keeps moving, e.g. in the story's autoplay)
+    if (timer) return;
+    timer = setTimeout(() => { timer = null; doSync(); }, 120);
   }
   function doSync() {
     if (!on || !snaps.length) { render(); return; }

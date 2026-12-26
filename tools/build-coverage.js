@@ -10,6 +10,7 @@
  * This script writes that gap out as GeoJSON, one file per frontline snapshot:
  *
  *     gap  =  occupied territory (frontline snapshot)  −  documented court areas
+ *                                                         −  districts holding records outside them
  *
  * so js/coverage.js can hatch it, and the hatch follows the timeline exactly as
  * the frontline does.
@@ -49,14 +50,18 @@ function courtAreas() {
   const data = global.window.TIMEMAP_DATA;
   const out = [];
   const courts = [];
+  const points = [];
   for (const ds of data.datasets) {
     if (!ds.areas) continue;
     for (const a of ds.areas) {
       out.push(toMulti(a.geometry));
       courts.push(...a.courts);
     }
+    const n = new Int32Array(ds.locations.length);
+    for (const e of ds.events) n[e[1]]++;
+    ds.locations.forEach((l, i) => points.push([l[0], l[1], n[i]])); // [lon, lat, number of records]
   }
-  return { polys: out, courts };
+  return { polys: out, courts, points };
 }
 
 /* ---------- geometry helpers ---------- */
@@ -80,6 +85,33 @@ function union(multis) {
   const parts = multis.filter((m) => m.length);
   if (!parts.length) return [];
   return pc.union(parts[0], ...parts.slice(1));
+}
+
+/* Records that lie outside every court area (notices at addresses in Kherson and Zaporizhzhia,
+ * for instance) document the district they are in, as the court areas are districts too:
+ * those districts (GADM level 2, tools/gadm-raions.geojson) are taken out of the gap as well. */
+function inRing(x, y, ring) {
+  let c = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i], [xj, yj] = ring[j];
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c;
+  }
+  return c;
+}
+const inside = (x, y, multi) => multi.some((p) => inRing(x, y, p[0]) && !p.slice(1).some((h) => inRing(x, y, h)));
+const MIN_RECORDS = 100; // a district counts as documented from this many records, so stray geocodes do not lift the hatch
+function districts(points, documented) {
+  const raions = JSON.parse(fs.readFileSync(path.join(__dirname, "gadm-raions.geojson"), "utf8")).features.map((f) => ({
+    name: f.properties.NAME_1 + " / " + f.properties.NAME_2,
+    multi: toMulti(f.geometry),
+    n: 0,
+  }));
+  for (const [x, y, n] of points) {
+    if (inside(x, y, documented)) continue;
+    const r = raions.find((q) => inside(x, y, q.multi));
+    if (r) r.n += n;
+  }
+  return new Map(raions.filter((r) => r.n >= MIN_RECORDS).map((r) => [r.name, r.multi]));
 }
 
 // rough area of a ring in km², good enough to decide what is a sliver
@@ -127,9 +159,12 @@ function clean(multi, precision) {
 
 /* ---------- run ---------- */
 const index = JSON.parse(fs.readFileSync(path.join(FRONTLINE, "index.json"), "utf8"));
-const { polys, courts } = courtAreas();
-const documented = union(polys);
-console.log(`Documented court areas: ${courts.length} courts, ${documented.length} polygon(s).`);
+const { polys, courts, points } = courtAreas();
+const courtUnion = union(polys);
+const extra = districts(points, courtUnion);
+const documented = union([courtUnion, ...extra.values()]);
+console.log(`Documented court areas: ${courts.length} courts, ${courtUnion.length} polygon(s), plus ${extra.size} districts with records outside them:`);
+console.log("  " + [...extra.keys()].sort().join("\n  "));
 
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -161,7 +196,7 @@ fs.writeFileSync(
   path.join(OUT, "index.json"),
   JSON.stringify(
     {
-      note: "Occupied territory for which no court records have been collected. Built by tools/build-coverage.js: the frontline snapshot minus the documented court areas. Do not edit by hand.",
+      note: "Occupied territory for which no court records have been collected. Built by tools/build-coverage.js: the frontline snapshot minus the documented court areas and the districts that hold records outside them. Do not edit by hand.",
       built: new Date().toISOString(),
       documented: courts.sort(),
       snapshots,

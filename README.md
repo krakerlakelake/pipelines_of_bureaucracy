@@ -130,8 +130,13 @@ which: hovering or clicking one gives **"No cases in this period"** with the dat
 are doing it, or **"No records collected"** if the court really has nothing. Clicking an empty area
 used to do nothing at all.
 
-**Rebuilding it.** The shapes in `coverage/` are `frontline snapshot − documented court areas`,
-one file per frontline snapshot, written by `tools/build-coverage.js`. Re-run it after adding a
+Notices at addresses outside every court area (most of the Kherson left bank, a little of
+Zaporizhzhia) count as documented too: each district (GADM level 2, `tools/gadm-raions.geojson`) that
+holds at least `MIN_RECORDS` (100) such records is taken out of the hatch, so the edge follows
+district borders like the court areas do.
+
+**Rebuilding it.** The shapes in `coverage/` are `frontline snapshot − documented court areas − districts
+holding records outside them`, one file per frontline snapshot, written by `tools/build-coverage.js`. Re-run it after adding a
 frontline snapshot or changing the court areas:
 
 ```
@@ -161,6 +166,9 @@ appear over the Mariupol damage view. A view can set `coverage: true/false`.
 | The histogram / time window | `js/histogram.js` |
 | Panels, popups, buttons, keyboard shortcuts | `js/panels.js` |
 | CSV → data conversion | `build-data.js` |
+| The scroll story (`story.html`): text, chapters, map per chapter, intro, restart time | `story-content.js` (all keys are explained at the top) |
+| The scroll story: behaviour / look | `js/story.js`, `css/story.css` |
+| Oblast borders used by the story | `data/oblasts.geojson` (geoBoundaries, ODbL) |
 
 `lib/` holds MapLibre GL and deck.gl (open source, MIT/BSD licences included); you don't need
 to touch it.

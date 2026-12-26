@@ -282,9 +282,31 @@
     };
   };
 
-  TM.applyView = function (viewId) {
-    const v = CONFIG.views.find((x) => x.id === viewId);
+  /*
+   * TM.matchAssocs(["id", "prefix:*"]): global indices of the category associations
+   * whose id is listed; a trailing * matches every id starting with what comes before it.
+   */
+  TM.matchAssocs = function (patterns) {
+    const out = [];
+    assocs.forEach((a, i) => {
+      if (a.mode !== "CATEGORY") return;
+      if (patterns.some((p) => (p.endsWith("*") ? a.id.startsWith(p.slice(0, -1)) : a.id === p))) out.push(i);
+    });
+    return out;
+  };
+
+  /*
+   * TM.applyView(view): view is a view id from config.js, or a view object (the story page
+   * passes its own). Optional keys on an object: categories (an array of category ids, or
+   * "all"; left out = keep the filters as they are), flyDuration (ms), padding (px, as in MapLibre).
+   */
+  TM.applyView = function (viewOrId) {
+    const v = typeof viewOrId === "string" ? CONFIG.views.find((x) => x.id === viewOrId) : viewOrId;
     if (!v) return;
+    if (v.categories) {
+      const on = v.categories === "all" ? null : new Set(TM.matchAssocs(v.categories));
+      assocs.forEach((a, i) => { state.assocOn[i] = !on || a.mode !== "CATEGORY" || on.has(i) ? 1 : 0; });
+    }
     TM.update(
       {
         view: v.id,
