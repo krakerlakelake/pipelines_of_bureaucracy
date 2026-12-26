@@ -203,30 +203,12 @@ window.STORY = {
           },
         },
         {
-          kicker: "July 2023",
-          title: "ConstructionPermit",
+          kicker: "June 2024",
+          title: "Right to a new lot",
           text: [
-            "While Mariupol was still in ruins, the Head of the Municipal Formation of the Mariupol Urban District, A. V. Koltsov, approved a construction plan for a 365 unit, 17-story residential apartment building on 6 July 2023.", 
-            "The permit was made valid starting 23 October 2025.",
-          ],
-          media: {
-            src: "story-media/artema110-permit-signature.png",
-            alt: "Permit signature on 6 July 2023",
-            caption: "Planning project No. 6 approval, 6 July 2023",
-          },
-          map: {
-            center: BLOCK,
-            zoom: 17,
-            window: ["2023-07-06", "2023-07-06"],
-            scrub: null,
-            overlay: PERMIT_OVERLAY,
-          },
-        },
-        {
-          kicker: "May 2024",
-          title: "An empty Lease",
-          text: [
-            "On 2 May 2024 the administration leases the plot to “Specialized Developer ‘AZOVSKIE PROSTORY’”. The Ministry of Building's plan from 14 June 2024 claims that through photographic evidence, no buildings remain on the land. A cleared site leaves nothing to dispute, and the former owner(s) appear in none of the documents we hold.",
+            "On 14 June 2024 the Operational Headquarters for the Restoration of the Donetsk People's Republic grants this plot to “Specialized Developer ‘AZOVSKIE PROSTORY’”. The Ministry of Building's plan claims that through photographic evidence, no buildings remain on the land. There is no mention made of preivous owners nor do former owner(s) appear in any of the documents we hold.",
+            //MUST CONFIRM:
+            "AZOVSKIE PROSTROY is a subsidiary of SZ SK Azovsky Bereg. Neither has been listed on OFAC's Sanctions List."
           ],
           media: {
             src: "story-media/artema110-development-plan.png",
@@ -236,9 +218,28 @@ window.STORY = {
           map: {
             datasets: ["damage"],
             categories: "all",
-            window: ["2024-05-02", "2024-06-14"],
+            window: ["2024-06-14", "2024-06-14"],
             center: BUILDING,
             zoom: 17.7,
+            scrub: null,
+            overlay: PERMIT_OVERLAY,
+          },
+        },
+        {
+          kicker: "October 2025",
+          title: "Construction Permit",
+          text: [
+            "A. V. Koltsov, the Head of the Municipal Formation of the Mariupol Urban District, approved a construction plan for a 365 unit, 17-story residential apartment building on 23 October 2025.", 
+          ],
+          media: {
+            src: "story-media/artema110-permit-signature.png",
+            alt: "Permit signature on 23 October 2025",
+            caption: "Permit signature on 23 October 2025",
+          },
+          map: {
+            center: BLOCK,
+            zoom: 17,
+            window: ["2025-10-23", "2025-10-23"],
             scrub: null,
           },
         },
