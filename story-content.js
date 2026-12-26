@@ -130,7 +130,7 @@ window.STORY = {
           kicker: "24 February 2022 – today",
           title: "War, occupation, and a paper trail",
           text: [
-            "The red line, as recorded by DeepState, marks the boundaries of Russian occupation since its full-scale invasion on February 28, 2022. Behind it, cities under siege pushed many Ukrainians out, leaving behind their homes.",
+            "The red line, as recorded by DeepState, marks the boundaries of Russian occupation since its full-scale invasion on February 24, 2022. Behind it, cities under siege pushed many Ukrainians out, leaving behind their homes.",
             "Building on an investigation by Human Rights Watch in May 2026, this project documents how Russia is using bureaucratic means to seize civilian property in occupied areas against international law.",
           ],
           duration: 10,
@@ -247,11 +247,63 @@ window.STORY = {
           },
         },
         {
-          kicker: "30 July 2024",
+          kicker: "December 2025",
+          title: "Construction begins",
+          text: [
+            "Three years after the begin of the occupation and seventeen months after their approval, the developer started construction of the new building.",
+          ],
+          media: {
+            src: "story-media/artema110-construction-2026-10-30.jpg",
+            alt: "Construction site on 30 October 2026",
+            caption: "Construction photo of 30 October 2026",
+            //CHECK DATE ON THIS PHOTO
+          },
+          map: {
+            datasets: ["damage", "dispossession"],
+            categories: "all",
+            window: ["2025-12-22", "2025-12-22"],
+            center: BUILDING,
+            zoom: 17.5,
+            scrub: null,
+          },
+        },
+        {
+          kicker: "2026",
+          title: "Garden Quarters",
+          text: [
+            "The destroyed block appeared on a Russian real estate platform: 'Garden Quarters' consists of more than 20 buildings, each housing a few hundred apartments. Of the 284 apartments in Artema 110, half of them sold while the block was still under construction.",
+            "Mortgage rates for Russians buying property in occupied Ukraine are as low as 2%.",
+            // 'Source: <a href="https://наш.дом.рф/сервисы/каталог-новостроек/объект/68677" target="_blank" rel="noopener">наш.дом.рф, object 68677</a>',
+          ],
+          facts: [
+            ["Floors", "17"],
+            ["Apartments", "143 of 284 sold (50 %)"],
+            ["Price per m²", "about 200,000 ₽"],
+            ["Delivery", "Q1 2028"],
+          ],
+          media: [
+            {
+              src: "story-media/GardenQuarters-render2.jpg",
+              alt: "Rendering of the complex",
+              caption: "Listing on Russia's Unified Information System for Housing Construction",
+              fullscreen: false
+            },
+          ],
+          map: {
+            datasets: ["damage", "dispossession"],
+            categories: "all",
+            window: ["2026-1-1", "2026-12-31"],
+            center: BLOCK,
+            zoom: 16.1,
+            scrub: null,
+          },
+        },
+        {
+          kicker: "February 2024 – March 2026",
           title: "Dispossessing the block",
           text: [
-            "At the same time that permitting and construction was underway at Artema 110, the occupation administration posted notices on the doors and online of the surrounding flats.",
-            "These notices give owners 30 days to appear in person, with a Russian passport or other identity document and proof of title. Whoever does not, or cannot, forfeits their property.",
+            "At the same time that permitting and construction is underway at Artema 110, the occupation administration has posted notices on the doors and online of the surrounding flats.",
+            "These notices give owners 30 days to appear in person, with a Russian passport and proof of title. Whoever does not, or cannot, forfeits their property.",
           ],
           map: {
             datasets: ["dispossession"],
@@ -261,6 +313,25 @@ window.STORY = {
             zoom: 16.1,
             scrub: null,
           },
+        },
+        {
+          kicker: "February 2024 – March 2026",
+          title: "475 notices in one block",
+          stat: { value: "475", label: "suspected ownerless notices in this block" },
+          text: [
+            "Five buildings account for 462 of the notices, each naming a different flat.",
+          ],
+          facts: [
+            ["Shevchenko Blvd 64A", "133"],
+            ["Artema St. 96", "123"],
+            ["Metallurgov Ave 83", "82"],
+            ["Artema St. 94", "74"],
+            ["Metallurgov Ave 93", "50"],
+            ["7 Proezd 3, 5, 8 and 11", "7 (2, 2, 2 and 1)"],
+            ["Metallurgov Ave 95", "2"],
+            ["Shevchenko Blvd 52/54", "2"],
+            ["Shevchenko Blvd 54", "2"],
+          ],
         },
         {
           kicker: "The court",
@@ -284,57 +355,7 @@ window.STORY = {
           //   caption: "Official Website of the municipal court Mariupol",
           // },
         },
-        {
-          kicker: "December 2025",
-          title: "Permit and Construction",
-          text: [
-            "Building permit No. 93-37-060-2025 is issued on 23 October 2025, seventeen months after the lease. The developer, SZ SK Azovsky Bereg, notifies the start of construction on 22 December 2025.",
-          ],
-          media: {
-            src: "story-media/artema110-construction-2026-10-30.jpg",
-            alt: "Construction site on 30 October 2026",
-            caption: "Construction photo of 30 October 2026",
-          },
-          map: {
-            datasets: ["damage", "dispossession"],
-            categories: "all",
-            window: ["2025-10-23", "2025-12-22"],
-            center: BUILDING,
-            zoom: 17.5,
-            scrub: null,
-          },
-        },
-        {
-          kicker: "2026",
-          title: "Garden Quarters",
-          text: [
-            "The destroyed block returns on a russian real estate platform: 'Garden Quarters' consists of more than 20 buildings, each housing a few hundred apartments. Of the 284 apartments in Artema 110, half of them sold while the block is still under construction.",
-            "The real estate listings do not mention the former owners at all.",
-            // 'Source: <a href="https://наш.дом.рф/сервисы/каталог-новостроек/объект/68677" target="_blank" rel="noopener">наш.дом.рф, object 68677</a>',
-          ],
-          facts: [
-            ["Floors", "17"],
-            ["Apartments", "143 of 284 sold (50 %)"],
-            ["Price per m²", "about 200,000 ₽"],
-            ["Delivery", "Q1 2028"],
-          ],
-          media: [
-            {
-              src: "story-media/GardenQuarters-render2.jpg",
-              alt: "Rendering of the complex",
-              caption: "Listing on russian real estate platform",
-              fullscreen: false
-            },
-          ],
-          map: {
-            datasets: ["damage", "dispossession"],
-            categories: "all",
-            window: ["2026-1-1", "2026-12-31"],
-            center: BLOCK,
-            zoom: 16.1,
-            scrub: null,
-          },
-        },
+        
         {
           kicker: "Bureaucratic dispossession",
           title: "The Pattern",
@@ -417,7 +438,7 @@ window.STORY = {
           kicker: "The archive · notices",
           title: "A city's homes in a day",
           text: [
-            "Nearly three in five notices, 27,191 in all, come from Mariupol, and they arrive in batches: more than 5,000 addresses on 8 December 2025, another 3,989 on 27 March 2026.",
+            "Nearly half of these notices, ca. 27,000 in all, come from Mariupol, and they arrive in batches: more than 5,000 addresses on 8 December 2025, another 3,989 on 27 March 2026.",
           ],
           map: {
             datasets: ["dispossession"],
