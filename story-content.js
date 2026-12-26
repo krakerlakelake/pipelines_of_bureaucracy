@@ -143,7 +143,7 @@ window.STORY = {
     /* ---------- the record of a single building ---------- */
     {
       id: "building",
-      level: "Case study",
+      level: "Case Study",
       cards: [
         {
           kicker: "Mariupol, Donetsk Oblast",
@@ -165,7 +165,7 @@ window.STORY = {
           kicker: "March – May 2022",
           title: "Destruction",
           text: [
-            "During the Russian siege, UNOSAT satellite assessments on March 14 and May 12, 2022 mark 24 buildings in this block as damaged: 4 severely, 15 moderately and 5 with possible damage. Most are recorded without an exact address.",
+            "During the siege on Mariupol, UNOSAT satellite assessments on March 14 and May 12, 2022 identify 24 buildings in this block as damaged: 4 severely, 15 moderately and 5 with possible damage.",
           ],
           map: {
             datasets: ["damage"],
@@ -180,8 +180,8 @@ window.STORY = {
           kicker: "June – September 2022",
           title: "Demolition",
           text: [
-            "On 14 June 2022 the occupation administration put eleven structures from this block on its demolition list, eight of them at “100 % destruction”. On 29 September 2022, six are ordered to be demolished.",
-            "The percentages are the administration's own assessment, not a neutral measurement. A 100 % rating turns a home into a vacant site, and it is made by the same authority that later leases out the land.",
+            "On 14 June 2022 the occupation administration put eleven structures from this block on its demolition list, eight of them are considered “100% destroyed” by the Russian administration. On 29 September 2022, six are ordered to be demolished.",
+            "The percentages are the administration's own assessment, not a neutral measurement. A 100% rating turns a building into a vacant site, and it is determined by the same authority that later leases out the land.",
           ],
           map: {
             datasets: ["damage"],
@@ -197,6 +197,7 @@ window.STORY = {
           title: "Planning",
           text: [
             "While Mariupol is still in ruins, the DNR construction ministry approves planning project No. 6 (order No. 80-od, 6 July 2023): a residential zone over the whole block.",
+            //TO ADD: More detail on what the document actually says
             // "We follow one lot and read it against its neighbours. It is one case of a method: the city is planned for new owners before its residents have been dealt with on paper.",
           ],
           media: {
@@ -215,7 +216,7 @@ window.STORY = {
           kicker: "May 2024",
           title: "An empty Lease",
           text: [
-            "On 2 May 2024 the administration leases the plot. The planning plan of 14 June 2024 certifies that no buildings remain on it, based on photographs. A cleared site leaves nothing to dispute, and the former owners appear in none of the documents we hold.",
+            "On 2 May 2024 the administration leases the plot to a private developer. The Ministry of Building's plan from 14 June 2024 claims that through photographic evidence, no buildings remain on the land. A cleared site leaves nothing to dispute, and the former owner(s) appear in none of the documents we hold.",
           ],
           media: {
             src: "story-media/artema110-development-plan.png",
