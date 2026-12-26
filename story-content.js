@@ -163,7 +163,7 @@ window.STORY = {
         },
         {
           kicker: "March – May 2022",
-          title: "Destruction",
+          title: "Destruction from War",
           text: [
             "During the siege on Mariupol, UNOSAT satellite assessments on March 14 and May 12, 2022 identify 24 buildings in this block as damaged: 4 severely, 15 moderately and 5 with possible damage.",
           ],
@@ -178,7 +178,7 @@ window.STORY = {
         },
         {
           kicker: "June – September 2022",
-          title: "Demolition",
+          title: "Demolition Orders",
           text: [
             "On 14 June 2022 the occupation administration put eleven structures from this block on its demolition list, eight of them are considered “100% destroyed” by the Russian administration. On 29 September 2022, six are ordered to be demolished.",
             "The percentages are the administration's own assessment, not a neutral measurement. A 100% rating turns a building into a vacant site, and it is determined by the same authority that later leases out the land.",
@@ -194,11 +194,10 @@ window.STORY = {
         },
         {
           kicker: "July 2023",
-          title: "Planning",
+          title: "ConstructionPermit",
           text: [
-            "While Mariupol is still in ruins, the DNR construction ministry approves planning project No. 6 (order No. 80-od, 6 July 2023): a residential zone over the whole block.",
-            //TO ADD: More detail on what the document actually says
-            // "We follow one lot and read it against its neighbours. It is one case of a method: the city is planned for new owners before its residents have been dealt with on paper.",
+            "While Mariupol was still in ruins, the Head of the Municipal Formation of the Mariupol Urban District, A. V. Koltsov, approved a construction plan for a 365 unit, 17-story residential apartment building on 6 July 2023.", 
+            "The permit was made valid starting 23 October 2025.",
           ],
           media: {
             src: "story-media/artema110-permit-signature.png",
@@ -216,7 +215,7 @@ window.STORY = {
           kicker: "May 2024",
           title: "An empty Lease",
           text: [
-            "On 2 May 2024 the administration leases the plot to a private developer. The Ministry of Building's plan from 14 June 2024 claims that through photographic evidence, no buildings remain on the land. A cleared site leaves nothing to dispute, and the former owner(s) appear in none of the documents we hold.",
+            "On 2 May 2024 the administration leases the plot to “Specialized Developer ‘AZOVSKIE PROSTORY’”. The Ministry of Building's plan from 14 June 2024 claims that through photographic evidence, no buildings remain on the land. A cleared site leaves nothing to dispute, and the former owner(s) appear in none of the documents we hold.",
           ],
           media: {
             src: "story-media/artema110-development-plan.png",
