@@ -111,7 +111,7 @@ const BLOCK = [37.558021, 47.105195]; // the block of new houses between Metallu
 window.STORY = {
   range: ["2022-02-01", "2026-11-30"],
   fullMap: "index.html",
-  idleSeconds: 90,
+  idleSeconds: 60,
 
   intro: {
     kicker: "Bureaucratic pipelines",

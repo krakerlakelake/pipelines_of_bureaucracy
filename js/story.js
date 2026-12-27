@@ -758,6 +758,8 @@
       }, 1000);
     }, Math.max(0, IDLE_MS - WARN_S * 1000));
   }
+  // browsers put the old scroll position back after a reload, which would land on the last card seen
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   // a fresh page is the cleanest reset: map, filters, time and scroll position all start over
   function restart() {
     history.replaceState(null, "", location.pathname + location.search);
