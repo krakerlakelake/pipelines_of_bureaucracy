@@ -289,6 +289,12 @@
   TM.overlay = overlay; // used by frontline.js to let dots and court areas win over the frontline tooltip
   let version = 0;
 
+  // the dot nearest to a screen point (px), within `radius`, or -1. The story page uses it for taps: its map takes no input itself
+  TM.pickLoc = function (x, y, radius) {
+    const p = overlay.pickObject({ x, y, radius: radius || 2, layerIds: ["events"] });
+    return p && p.index >= 0 ? visLocs[p.index] : -1;
+  };
+
   function selectLoc(l) { TM.update({ selectedLoc: S.selectedLoc === l ? -1 : l, selectedArea: -1 }); }
   function selectArea(a) { TM.update({ selectedArea: S.selectedArea === a ? -1 : a, selectedLoc: -1 }); }
 

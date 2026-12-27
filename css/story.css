@@ -763,9 +763,72 @@ figcaption {
   color: var(--accent);
 }
 
+/* ---------- records of a tapped dot: takes the place of the card while it is open ---------- */
+#dot-panel {
+  position: fixed;
+  left: calc(var(--rail-w) + var(--gap));
+  right: var(--gap);
+  bottom: calc(var(--gap) + env(safe-area-inset-bottom, 0) + 40px);
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel-bg);
+  border: 1px solid var(--midgrey);
+  border-top: 0.25rem solid var(--accent);
+}
+
+.dot-open .sheet,
+.dot-open .nav {
+  visibility: hidden;
+}
+
+.dp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.2rem 1.2rem 1rem 2rem;
+  border-bottom: 1px solid var(--midgrey);
+}
+
+.dp-head h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.dp-head p {
+  margin: 0.3rem 0 0;
+}
+
+#dot-panel .dp-small {
+  font-size: 0.85rem;
+  color: var(--midwhite);
+  margin-top: 0.4rem;
+}
+
+.dp-close {
+  flex: 0 0 auto;
+  width: 3.4rem;
+  height: 3.4rem;
+  background: none;
+  border: 1px solid var(--darkwhite);
+  color: var(--offwhite);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+#dot-panel .listing {
+  margin: 0;
+  padding: 0 2rem 1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
 /* ---------- landscape screens: a narrower sheet, with the picture beside the text ---------- */
 @media (orientation: landscape) {
-  .sheet {
+  .sheet,
+  #dot-panel {
     max-width: 72rem;
   }
 

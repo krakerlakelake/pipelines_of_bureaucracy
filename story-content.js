@@ -187,6 +187,7 @@ window.STORY = {
             center: BLOCK,
             zoom: 16.1,
             scrub: null,
+            legend: true,
           },
         },
         {
@@ -362,13 +363,6 @@ window.STORY = {
           text: [
             "Destroy and displace, demolish, expropriate, sell. The notice and the court are not a way of finding owners. They build a record that the homes were abandoned and nobody came forward, so that the seizure of private property by an occupying power reads as ordinary municipal paperwork.",
           ],
-          facts: [
-            ["14 Jun 2022", "11 houses on the demolition list"],
-            ["2 May 2024", "Lease of the lot"],
-            ["Jul 2024 – Mar 2026", "510 notices in the block"],
-            ["23 Oct 2025", "Building permit"],
-            ["Q1 2028", "Planned delivery"],
-          ],
           map: {
             datasets: ["damage", "dispossession"],
             categories: "all",
@@ -508,9 +502,13 @@ window.STORY = {
           title: "Explore the full map",
           text: [
             "Each dot on the map is a document you can open. In the full map you can switch between the two pipelines, filter categories, move the time window and read the entries one by one.",
-            'This project emerged from a transnational working group involving <a href="https://www.newpractice.net/" target="_blank" rel="noopener">New Practice in Art and Technology at TU Berlin</a>, the <a href="https://www.lvivcenter.org/" target="_blank" rel="noopener">Center for Urban History in Lviv</a>, the <a href="https://www.ceu.edu/academics/non-degree/Invisible-University" target="_blank" rel="noopener">Invisible University for Ukraine</a> and <a href="https://berlin.bard.edu/" target="_blank" rel="noopener">Bard College Berlin</a>.',
+            'This project emerged from a transnational working group involving <a href="" target="_blank" rel="noopener">New Practice in Art and Technology at TU Berlin</a>, the <a href="" target="_blank" rel="noopener">Center for Urban History in Lviv</a>, the <a href="" target="_blank" rel="noopener">Invisible University for Ukraine</a> and <a href="" target="_blank" rel="noopener">Bard College Berlin</a>.',
             'It was supported by the Foundation for Remembrance, Responsibility and Future (EVZ).',
-            'Sources and additional Info can be found on the <a href="https://git-we1rdna.github.io/bureaucratic-dispossession-website/" target="_blank" rel="noopener">project website</a>.'
+            'Sources and additional Info can be found on the <a href="" target="_blank" rel="noopener">project website</a>.'
+            // "Each dot on the map is a document you can open. In the full map you can switch between the two pipelines, filter categories, move the time window and read the entries one by one.",
+            // 'This project emerged from a transnational working group involving <a href="https://www.newpractice.net/" target="_blank" rel="noopener">New Practice in Art and Technology at TU Berlin</a>, the <a href="https://www.lvivcenter.org/" target="_blank" rel="noopener">Center for Urban History in Lviv</a>, the <a href="https://www.ceu.edu/academics/non-degree/Invisible-University" target="_blank" rel="noopener">Invisible University for Ukraine</a> and <a href="https://berlin.bard.edu/" target="_blank" rel="noopener">Bard College Berlin</a>.',
+            // 'It was supported by the Foundation for Remembrance, Responsibility and Future (EVZ).',
+            // 'Sources and additional Info can be found on the <a href="https://git-we1rdna.github.io/bureaucratic-dispossession-website/" target="_blank" rel="noopener">project website</a>.'
           ],
         },
       ],

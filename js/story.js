@@ -6,7 +6,8 @@
  *   - One chapter per screen. The page snaps (CSS scroll-snap) from chapter to chapter, by swipe,
  *     scroll or the step buttons. The chapter on screen is simply round(scrollY / screen height),
  *     so going back or forth gives the same result.
- *   - The map sits in the background and cannot be touched. When a chapter settles it sets the
+ *   - The map sits in the background and cannot be moved by hand, but a tap on a dot opens its
+ *     records in a panel in place of the card. When a chapter settles it sets the
  *     map through TM.applyView (datasets, categories, camera, base map, time window, layers).
  *   - Chapters with map.scrub then play the time window out by themselves over `duration`
  *     seconds. Entering a chapter, from either side, always starts it from its beginning.
@@ -358,18 +359,19 @@
     const c = chapters[i];
     bars.forEach((b, k) => { b.style.transform = `scaleX(${k < c.ch ? 1 : k === c.ch ? ((c.k + p) / c.n).toFixed(3) : 0})`; });
   }
-  function startPlay(i, delay) {
+  // `from`: the progress to go on from, after a pause
+  function startPlay(i, delay, from = 0) {
     stopPlay();
     const c = chapters[i];
     const token = playToken;
-    playP = 0;
+    playP = from;
     if (!c.scrub) return setProgress(i, 1);
-    setScrub(c, 0);
+    setScrub(c, from);
     if (reduceMotion) { playP = 1; setScrub(c, 1); return setProgress(i, 1); }
-    setProgress(i, 0);
+    setProgress(i, from);
     if (introOpen) return;
     playTimer = setTimeout(() => {
-      const t0 = performance.now();
+      const t0 = performance.now() - from * c.duration;
       const tick = (t) => {
         if (token !== playToken || introOpen) return;
         playP = clamp((t - t0) / c.duration, 0, 1);
@@ -448,6 +450,7 @@
    */
   let shown = -1, ticking = false;
   function showChapter(i) {
+    closeDot();
     const same = continues(i) && shown >= 0;
     shown = i;
     els.forEach((el, k) => el.classList.toggle("active", k === i));
@@ -469,6 +472,7 @@
   }, { passive: true });
 
   function relayout() {
+    closeDot();
     scrollTo({ top: els[Math.max(0, shown)].offsetTop, behavior: "auto" });
     if (applied >= 0) applyChapter(applied, true);
     drawDensity();
@@ -510,7 +514,100 @@
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key === "ArrowRight") step(1);
     else if (e.key === "ArrowLeft") step(-1);
-    else if (e.key === "Escape") setHelp(false);
+    else if (e.key === "Escape") { setHelp(false); closeDot(); }
+  });
+
+  /* ---------- tapping a dot ----------
+   * The map lies under everything and takes no input, so taps are caught on the page: a press that
+   * neither moves (a swipe) nor lasts, on a spot no card or button covers. The dot under it opens its
+   * records, for the period on the map, in a panel that takes the place of the card. A playing step
+   * pauses meanwhile. The ×, a tap beside the dots, Esc or the next card close it.
+   */
+  const DOT_PAGE = 50; // records listed at first, and added by "Show more"
+  const dotEl = document.createElement("aside");
+  dotEl.id = "dot-panel";
+  dotEl.hidden = true;
+  document.body.appendChild(dotEl);
+  let dotLoc = -1, dotY = 0, dotMax = DOT_PAGE, dotKey = "", dotAt = 0;
+
+  function openDot(l, y) {
+    if (dotLoc < 0) stopPlay(); // playP keeps the place
+    dotLoc = l; dotY = y; dotMax = DOT_PAGE; dotKey = ""; dotAt = performance.now();
+    setHelp(false);
+    TM.update({ selectedLoc: l, selectedArea: -1 }); // the panel is filled when the selection is ready ("change")
+  }
+  function closeDot() {
+    if (dotLoc < 0) return;
+    dotLoc = -1;
+    dotEl.hidden = true;
+    dotEl.innerHTML = "";
+    document.documentElement.classList.remove("dot-open");
+    TM.update({ selectedLoc: -1 });
+    const c = chapters[applied];
+    if (c.select) selectNearest(c.select);
+    if (c.scrub && playP < 1) startPlay(applied, 0, playP);
+  }
+
+  function recordHTML(i, showPlace) {
+    const ev = TM.eventInfo(i);
+    const chips = ev.assocs.filter((a) => !a.pseudo || ev.assocs.length === 1)
+      .map((a) => `<span class="chip">${a.mode === "CATEGORY" ? `<i style="background:${esc(a.color)}"></i>` : ""}${esc(a.title)}</span>`).join("");
+    const extra = Object.entries(ev.extra || {}).map(([k, v]) => `<p class="dp-small">${esc(k)}: ${esc(v)}</p>`).join("");
+    const src = ev.sources.map((s) => `<p class="dp-small">${esc(s.type || "Source")}: ${esc(s.title)}</p>` +
+      (s.paths || []).map((p) => `<a href="${esc(p)}" target="_blank" rel="noopener">${esc(p.replace(/^https?:\/\//, "").slice(0, 60))}</a>`).join("")).join("");
+    return `<li><div class="ls-top"><span class="ls-date">${TM.fmtDay(ev.day)}${ev.time ? " · " + esc(ev.time) : ""}</span>${chips}</div>
+      ${showPlace && ev.location ? `<p class="dp-small">${esc(ev.location)}</p>` : ""}<p>${esc(ev.description)}</p>${extra}${src}</li>`;
+  }
+  function renderDot() {
+    const sel = TM.derived.selectedEvents;
+    if (!sel.length) return closeDot();
+    const key = [dotLoc, sel.length, sel[0], dotMax].join(":");
+    if (key === dotKey) return;
+    const sameDot = dotKey.split(":")[0] === String(dotLoc);
+    const old = dotEl.querySelector(".listing");
+    const top = sameDot && old ? old.scrollTop : 0;
+    dotKey = key;
+    const n = sel.length;
+    const names = new Set(sel.map((i) => TM.eventInfo(i).location));
+    const a = D.evDay[sel[0]], b = D.evDay[sel[n - 1]];
+    const left = n - dotMax;
+    dotEl.innerHTML = `<div class="dp-head"><div>
+        <h2>${n.toLocaleString("en-GB")} record${n === 1 ? "" : "s"}</h2>
+        <p>${esc(names.size === 1 ? [...names][0] : `${names.size.toLocaleString("en-GB")} addresses at this point`)}</p>
+        <p class="dp-small">${a === b ? TM.fmtDay(a) : `${TM.fmtDay(a)} – ${TM.fmtDay(b)}`}</p>
+      </div><button type="button" class="dp-close" aria-label="Close">×</button></div>
+      <ul class="listing">${sel.slice(0, dotMax).map((i) => recordHTML(i, names.size > 1)).join("")}${left > 0
+        ? `<li><button type="button" class="btn dp-more">Show ${Math.min(DOT_PAGE, left)} more of ${left.toLocaleString("en-GB")}</button></li>` : ""}</ul>`;
+    // as high as the screen allows without covering the dot, but never too low to read
+    dotEl.style.maxHeight = Math.round(clamp(innerHeight - dotY - 5 * rem(), 0.4 * innerHeight, 0.65 * innerHeight)) + "px";
+    dotEl.hidden = false;
+    document.documentElement.classList.add("dot-open");
+    dotEl.querySelector(".listing").scrollTop = top;
+  }
+  TM.on("change", () => { if (dotLoc >= 0) renderDot(); });
+
+  // the click that follows the opening tap must not hit the panel that has just appeared under the finger
+  dotEl.addEventListener("click", (e) => {
+    if (performance.now() - dotAt < 400) { e.preventDefault(); return; }
+    if (e.target.closest(".dp-close")) closeDot();
+    else if (e.target.closest(".dp-more")) { dotMax += DOT_PAGE; renderDot(); }
+  });
+
+  let press = null;
+  const onMap = (el) => el === document.documentElement || el === document.body || el === root || (el.classList && el.classList.contains("ch"));
+  addEventListener("pointerdown", (e) => {
+    press = e.isPrimary && !e.button && onMap(e.target) ? { x: e.clientX, y: e.clientY, t: performance.now(), top: scrollY } : null;
+  });
+  addEventListener("pointercancel", () => { press = null; });
+  addEventListener("pointerup", (e) => {
+    const p = press;
+    press = null;
+    if (!p || !e.isPrimary || introOpen || performance.now() - p.t > 700) return;
+    if (Math.hypot(e.clientX - p.x, e.clientY - p.y) > 0.8 * rem() || Math.abs(scrollY - p.top) > 2) return;
+    if (applied !== shown || backdropImgs[shown]) return; // the map is still changing, or a picture covers it
+    const l = TM.pickLoc(e.clientX, e.clientY, e.pointerType === "mouse" ? 4 : Math.round(rem()));
+    if (l < 0 || l === dotLoc) closeDot();
+    else openDot(l, e.clientY);
   });
 
   /* ---------- help ---------- */
@@ -520,6 +617,7 @@
     helpBtn.setAttribute("aria-expanded", on ? "true" : "false");
   }
   helpBtn.addEventListener("click", () => setHelp(help.hidden));
+  help.querySelector("ul").insertAdjacentHTML("beforeend", "<li><b>Tap a dot</b> on the map to read its records.</li>");
   $("help-close").addEventListener("click", () => setHelp(false));
 
   /* ---------- time bar (vertical, left) ---------- */
