@@ -70,7 +70,7 @@
     });
     // pseudo-category for events without one
     const uncat = assocs.length;
-    assocs.push({ id: "__uncategorised", title: "Uncategorised", desc: "Events without a category association", mode: "CATEGORY", group: 0, ds: di, color: CONFIG.colors.default || "#999999", pseudo: true });
+    assocs.push({ id: "__uncategorised", title: conf.uncategorised || "Uncategorised", desc: "Events without a category association", mode: "CATEGORY", group: 0, ds: di, color: CONFIG.colors.default || "#999999", pseudo: true });
     let uncatUsed = 0;
 
     // areas of this dataset

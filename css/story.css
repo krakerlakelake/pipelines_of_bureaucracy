@@ -415,6 +415,7 @@ a:focus-visible {
 }
 
 #key-legend .kl-row {
+  font-size: 0.95rem;
   display: flex;
   align-items: center;
   gap: 0.5rem;

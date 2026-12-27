@@ -204,6 +204,7 @@ window.STORY = {
             center: BLOCK,
             zoom: 16.1,
             scrub: null,
+            legend: true,
           },
         },
         {
@@ -519,8 +520,8 @@ window.STORY = {
         center: CONFIG.views[0].center, // the camera the full map opens with
         zoom: CONFIG.views[0].zoom,
         window: FULL,
-        areaView: false,
-        legend: false,
+        areaView: true,
+        legend: true,
       },
     },
   ],

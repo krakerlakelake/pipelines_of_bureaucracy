@@ -402,11 +402,15 @@
    * doesn't say otherwise). Lists the categories of the datasets that are switched on:
    * the drawOnTop categories first, in their pipeline order, then the rest in the order
    * of CONFIG.colors. A view can instead give legend: ["id", "id", …] to pick and order them.
+   * On the story page the setting comes from the step, and only categories with dots in the
+   * period on the map are listed.
    */
   const keyLegend = document.getElementById("key-legend");
   const colorOrder = Object.keys(CONFIG.colors || {});
+  let stepView = null; // the story passes its own view objects, which are not in CONFIG.views
+  if (EMBED) TM.on("view", (v) => { stepView = v; });
   function legendSetting() {
-    const v = CONFIG.views.find((x) => x.id === S.view) || {};
+    const v = CONFIG.views.find((x) => x.id === S.view) || stepView || {};
     return v.legend !== undefined ? v.legend : CONFIG.legend || false;
   }
   function renderKeyLegend() {
@@ -425,6 +429,7 @@
       let cats = ds.assocIds.map((i) => [i, D.assocs[i]]).filter(([, a]) => a.mode === "CATEGORY" && !a.unused);
       if (Array.isArray(setting)) cats = setting.map((id) => cats.find(([, a]) => a.id === id)).filter(Boolean);
       else cats.sort((x, y) => sortKey(x[1]) - sortKey(y[1]));
+      if (EMBED) cats = cats.filter(([i]) => S.assocOn[i] && TM.derived.assocCountWindow[i] > 0);
       if (!cats.length) continue;
       if (dsOn.length > 1) html += `<div class="kl-t">${escapeHTML(ds.label)}</div>`;
       let prevTop = null;

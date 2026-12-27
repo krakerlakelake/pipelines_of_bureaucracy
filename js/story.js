@@ -68,7 +68,8 @@
         n: cards.length,
         card,
         same: k > 0 && !card.map,
-        view: { ...carried },
+        // the legend is asked for card by card (legend: true in the card's own map), so a chapter-wide setting doesn't put it on every screen
+        view: { ...carried, legend: (card.map && card.map.legend) || false },
         categories: m.categories || "all",
         scrub: m.scrub || null,
         ghost: !!m.ghost,
@@ -209,6 +210,12 @@
   const chSheetH = (i) => Math.max(...chapters.map((s, k) => (s.ch === chapters[i].ch ? sheetH(k) : 0)));
   function setSheetVar(i) {
     document.documentElement.style.setProperty("--sheet-h", sheetH(i) + "px");
+    fitLegend();
+  }
+  // a long legend that would run into the card is left out (map.js shows it again on the next change)
+  function fitLegend() {
+    const k = $("key-legend");
+    if (!k.hidden && k.getBoundingClientRect().bottom > innerHeight - parseFloat(getComputedStyle(els[0]).paddingBottom) - sheetH(shown)) k.hidden = true;
   }
   function layoutFor(i) {
     const W = innerWidth, H = innerHeight;
@@ -693,6 +700,7 @@
   TM.on("change", (info) => {
     if (info.filters) { countBins(); drawDensity(); }
     renderStrip();
+    fitLegend();
   });
 
   /* ---------- intro screen ---------- */

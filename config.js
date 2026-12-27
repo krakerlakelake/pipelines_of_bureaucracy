@@ -39,7 +39,12 @@ window.CONFIG = {
       folder: "data-source/dispossession",
       areas: { file: "court_areas.geojson", key: "court", label: "Court cases", unit: "case", matchHint: "court" },
     },
-    { id: "damage", label: "Mariupol damage", folder: "data-source/damage" },
+    {
+      id: "damage",
+      label: "Mariupol damage",
+      folder: "data-source/damage",
+      uncategorised: "Not yet decided", // name for events without a category (left out: "Uncategorised"). Here: buildings on the administration's list with no intervention declared
+    },
   ],
 
   /* ---------- Colours ----------
