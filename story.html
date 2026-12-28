@@ -31,15 +31,18 @@
     <div class="hud-r">
       <button id="help-btn" type="button" aria-label="How to use" aria-expanded="false">?</button>
       <a id="full-map" href="index.html">Full map</a>
+      <button id="restart" type="button" data-act="restart">Restart narrative</button>
     </div>
   </header>
 
   <aside id="help" hidden>
     <h2>How to use</h2>
     <ul>
+      <li>The story <b>plays by itself</b>. Touch the screen to stay longer on a slide.</li>
       <li><b>Swipe up</b> (or scroll) for the next chapter, swipe down to go back. Each chapter plays out on its own.</li>
       <li><b>Arrow buttons</b> above the text skip to the previous or next chapter.</li>
       <li><b>Bars at the top</b>: tap one to jump to that chapter.</li>
+      <li><b>Restart narrative</b> goes back to the first slide.</li>
       <li><b>Full map</b> opens the interactive map.</li>
     </ul>
     <button id="help-close" type="button">Close</button>
@@ -58,22 +61,6 @@
   <div class="nav">
     <button id="prev" type="button" aria-label="Previous chapter" title="Previous chapter (←)"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button>
     <button id="next" type="button" aria-label="Next chapter" title="Next chapter (→)"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
-  </div>
-
-  <div id="toast" hidden>The story restarts in <b id="toast-s"></b> s. Touch the screen to carry on.</div>
-
-  <div id="intro" hidden role="dialog" aria-modal="true" aria-labelledby="intro-title">
-    <div class="intro-in">
-      <p class="kicker" id="intro-kicker"></p>
-      <h1 id="intro-title"></h1>
-      <p id="intro-text"></p>
-      <ol class="how">
-        <li><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span><b>Swipe up</b> for the next chapter. Time then plays out on its own.</span></li>
-        <li><svg viewBox="0 0 24 24"><path d="M4 5v14M4 5h4M4 12h7M4 19h4"/></svg><span>The <b>bar on the left</b> shows the period on the map.</span></li>
-        <li><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6M6 21l6-6 6 6" transform="translate(0 -4)"/></svg><span><b>Arrow buttons</b> skip between chapters.</span></li>
-      </ol>
-      <button id="intro-go" type="button">Start</button>
-    </div>
   </div>
 
   <!-- elements the shared map scripts expect -->

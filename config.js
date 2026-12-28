@@ -56,16 +56,17 @@ window.CONFIG = {
     court_case: "#116bd3", // deeper, more saturated version of the old #457b9d so it reads against the map and the red
     detention: "#f08126",
 
-    // Damage levels: one red ramp, darker = worse, drawn underneath the pipeline stages
-    "damage:destroyed": "#c60010",
-    "damage:severe_damage": "#f3404f",
-    "damage:moderate_damage": "#f88a93",
-    "damage:possible_damage": "#f9c4c9",
-    "damage:impact_crater_(damage_to_field)": "#d18f7b",
-    "damage:impact_crater_(damage_to_road)": "#d18f7b",
+    // Damage levels (UNOSAT): one orange ramp, darker = worse, drawn underneath the pipeline stages.
+    // Orange, so they are not mistaken for the red ownerless-property announcements
+    "damage:destroyed": "#a84300",
+    "damage:severe_damage": "#e56a00",
+    "damage:moderate_damage": "#ff9a3c",
+    "damage:possible_damage": "#ffcb8f",
+    "damage:impact_crater_(damage_to_field)": "#c98a4b",
+    "damage:impact_crater_(damage_to_road)": "#c98a4b",
 
     // Condemnation pipeline: distinct hues, like notices vs court cases, drawn on top with a white edge
-    planned_demolition: "#f4a261", // administration-declared (the "announcement" stage)
+    planned_demolition: "#2a9d8f", // administration-declared (the "announcement" stage); teal, because orange is used for the damage levels
     ordered_demolition: "#1f5fa8", // official DNR registry (the "court case" stage: same blue)
     land_grant: "#9b5de5", // land handed to a developer (the final stage)
 

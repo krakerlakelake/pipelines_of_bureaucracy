@@ -13,7 +13,8 @@
  *     seconds. Entering a chapter, from either side, always starts it from its beginning.
  *   - The cards are docked at the bottom of the screen; the map gets the space above them.
  *   - Everything else here is navigation: chapter bar, step buttons, keys, #chapter links,
- *     the vertical time bar, the intro screen and the restart after inactivity.
+ *     the vertical time bar and the pop-up on the way to the full map.
+ *   - The story plays by itself, card after card, and starts over after the last one.
  */
 (function () {
   const TM = window.TM;
@@ -174,7 +175,7 @@
   root.innerHTML = chapters.map((c, i) => {
     const end = i === total - 1
       ? `<article class="card end"><p class="kicker">End of the story</p>
-           <div class="btns"><a class="btn" href="${esc(ST.fullMap || "index.html")}">Explore the full map</a><a class="btn" href="story.html">Back to the start</a></div></article>`
+           <div class="btns"><a class="btn" data-act="map" href="${esc(ST.fullMap || "index.html")}">Explore the full map</a><button type="button" class="btn" data-act="restart">Restart narrative</button></div></article>`
       : "";
     return `<section class="ch" id="ch-${esc(c.id)}" data-i="${i}">
       <div class="sheet">${cardHTML(c.card)}${end}</div>
@@ -214,8 +215,8 @@
   }
   // a long legend that would run into the card is left out (map.js shows it again on the next change)
   function fitLegend() {
-    const k = $("key-legend");
-    if (!k.hidden && k.getBoundingClientRect().bottom > innerHeight - parseFloat(getComputedStyle(els[0]).paddingBottom) - sheetH(shown)) k.hidden = true;
+    const top = innerHeight - parseFloat(getComputedStyle(els[0]).paddingBottom) - sheetH(shown);
+    for (const k of [$("key-legend"), $("area-legend")]) if (!k.hidden && k.getBoundingClientRect().bottom > top) k.hidden = true;
   }
   function layoutFor(i) {
     const W = innerWidth, H = innerHeight;
@@ -284,6 +285,7 @@
       const folder = frontCfg.index.replace(/[^/]*$/, "");
       refSnaps = (meta.snapshots || []).map((s) => ({ day: TM.dayFromISO(s.date), url: folder + s.file })).sort((a, b) => a.day - b.day);
       if (activeChapter) setRef(activeChapter);
+      renderStrip(); // the line of the time bar stops at the last snapshot
     }).catch(() => {});
   }
   function initRef() {
@@ -361,7 +363,7 @@
     clearTimeout(playTimer);
     if (live) { live = null; renderStrip(); }
   }
-  // the bar of a chapter fills step by step
+  // the bar of a chapter fills steadily over the time its cards stay on screen (p: share of card i that has passed)
   function setProgress(i, p) {
     const c = chapters[i];
     bars.forEach((b, k) => { b.style.transform = `scaleX(${k < c.ch ? 1 : k === c.ch ? ((c.k + p) / c.n).toFixed(3) : 0})`; });
@@ -372,20 +374,17 @@
     const c = chapters[i];
     const token = playToken;
     playP = from;
-    if (!c.scrub) return setProgress(i, 1);
+    if (!c.scrub) return;
     setScrub(c, from);
-    if (reduceMotion) { playP = 1; setScrub(c, 1); return setProgress(i, 1); }
-    setProgress(i, from);
-    if (introOpen) return;
+    if (reduceMotion) { playP = 1; setScrub(c, 1); return; }
     playTimer = setTimeout(() => {
       const t0 = performance.now() - from * c.duration;
       const tick = (t) => {
-        if (token !== playToken || introOpen) return;
+        if (token !== playToken) return;
         playP = clamp((t - t0) / c.duration, 0, 1);
         live = windowAt(c, playP);
         renderStrip();
         if (playP >= 1 || t - lastData >= DATA_MS) { lastData = t; setScrub(c, playP); }
-        setProgress(shown, playP);
         if (playP < 1) playRaf = requestAnimationFrame(tick);
         else live = null;
       };
@@ -422,7 +421,7 @@
   function applyChapter(i, instant) {
     const c = chapters[i];
     setSheetVar(i);
-    if (!instant && continues(i)) { applied = i; return setProgress(i, playP); }
+    if (!instant && continues(i)) { applied = i; return; }
     const first = applied < 0;
     applied = i;
     activeChapter = c;
@@ -442,7 +441,10 @@
     setRef(c);
     setOverlay(c);
     setPins(c);
-    if (!instant) startPlay(i, first || reduceMotion ? 0 : FLY_MS * PLAY_DELAY);
+    if (instant) return;
+    const fly = first && c.from && !reduceMotion;
+    if (fly) flyIn(i);
+    startPlay(i, fly || !(first || reduceMotion) ? FLY_MS * PLAY_DELAY : 0);
   }
 
   // the chapter on screen is applied once the reader has stayed on it for a moment
@@ -460,10 +462,12 @@
     closeDot();
     const same = continues(i) && shown >= 0;
     shown = i;
+    since = performance.now();
+    passed = 0;
     els.forEach((el, k) => el.classList.toggle("active", k === i));
     backdropImgs.forEach((img, k) => img && img.classList.toggle("on", k === i));
     renderHud(i);
-    if (!same) { stopPlay(); setProgress(i, 0); }
+    if (!same) stopPlay();
     history.replaceState(null, "", "#" + chapters[i].id);
     $("prev").disabled = i === 0;
     $("next").disabled = i === total - 1;
@@ -505,7 +509,7 @@
     scrollTo({ top: els[i].offsetTop, behavior: reduceMotion ? "auto" : "smooth" });
   }
   function step(dir) {
-    if (introOpen) return;
+    if (!ask.hidden) return;
     goTo((pending >= 0 ? pending : shown) + dir);
   }
   // a touch or the wheel takes over from a jump in progress
@@ -516,12 +520,11 @@
     const b = e.target.closest("button[data-i]");
     if (b) goTo(chFirst[+b.dataset.i]);
   });
-  root.addEventListener("click", (e) => { if (e.target.closest("[data-act=top]")) restart(); });
   document.addEventListener("keydown", (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key === "ArrowRight") step(1);
     else if (e.key === "ArrowLeft") step(-1);
-    else if (e.key === "Escape") { setHelp(false); closeDot(); }
+    else if (e.key === "Escape") { setAsk(false); setHelp(false); closeDot(); }
   });
 
   /* ---------- tapping a dot ----------
@@ -609,7 +612,7 @@
   addEventListener("pointerup", (e) => {
     const p = press;
     press = null;
-    if (!p || !e.isPrimary || introOpen || performance.now() - p.t > 700) return;
+    if (!p || !e.isPrimary || performance.now() - p.t > 700) return;
     if (Math.hypot(e.clientX - p.x, e.clientY - p.y) > 0.8 * rem() || Math.abs(scrollY - p.top) > 2) return;
     if (applied !== shown || backdropImgs[shown]) return; // the map is still changing, or a picture covers it
     const l = TM.pickLoc(e.clientX, e.clientY, e.pointerType === "mouse" ? 4 : Math.round(rem()));
@@ -688,11 +691,16 @@
 
   function renderStrip() {
     const [a, b] = live || S.window;
-    const span = r1 - r0 + 1;
-    const y = clamp((a - r0) / span, 0, 1), y2 = clamp((b + 1 - r0) / span, 0, 1);
-    winEl.hidden = a <= r0 + 31 && b >= r1; // the whole timeline is shown: no marker
-    winEl.style.top = y * 100 + "%";
-    winEl.style.height = `max(0.4rem, ${(y2 - y) * 100}%)`;
+    const at = (d) => clamp((d - r0) / (r1 - r0 + 1), 0, 1) * 100;
+    // with the frontline on: one line, at the END of the period (as the frontline is), never past its last
+    // snapshot. On the other cards: a box over the period
+    const line = !!(activeChapter && activeChapter.view.frontline);
+    const last = refSnaps && refSnaps.length ? refSnaps[refSnaps.length - 1].day : r1;
+    const top = line ? at(Math.min(b, last)) : at(a);
+    winEl.classList.toggle("live", !!live);
+    winEl.classList.toggle("line", line);
+    winEl.style.top = top + "%";
+    winEl.style.height = line ? "0" : `max(0.4rem, ${at(b + 1) - top}%)`;
     $("hud-date").textContent = a === b ? TM.fmtDay(a) : `${TM.fmtDay(a)} – ${TM.fmtDay(b)}`;
     const n = TM.derived.windowTotal;
     $("hud-count").textContent = S.datasetOn.some(Boolean) ? `${n.toLocaleString("en-GB")} event${n === 1 ? "" : "s"} shown` : "";
@@ -703,70 +711,91 @@
     fitLegend();
   });
 
-  /* ---------- intro screen ---------- */
-  const IN = ST.intro || {};
-  const introEl = $("intro");
-  let introOpen = false;
-  $("intro-kicker").textContent = IN.kicker || CONFIG.subtitle || "";
-  $("intro-title").textContent = IN.title || CONFIG.title || "";
-  $("intro-text").innerHTML = IN.text || "";
-  $("intro-text").hidden = !IN.text;
-  $("intro-go").textContent = IN.button || "Start";
-  function openIntro() {
-    introOpen = true;
-    introEl.hidden = false;
-    document.documentElement.classList.add("lock");
-    setHelp(false);
-    stopIdle();
-    stopPlay();
+  /* ---------- the way to the full map: visitors are first pointed to the second screen ---------- */
+  const mapUrl = ST.fullMap || "index.html";
+  const ask = document.createElement("div");
+  ask.id = "map-ask";
+  ask.hidden = true;
+  ask.setAttribute("role", "dialog");
+  ask.setAttribute("aria-modal", "true");
+  ask.setAttribute("aria-labelledby", "map-ask-text");
+  ask.innerHTML = `<div class="ask-in"><p id="map-ask-text">Please explore the full map on the secondary screen</p>
+    <button type="button" class="ask-ok">Okay</button><a class="ask-go" href="${esc(mapUrl)}">Continue to map anyway</a></div>`;
+  document.body.appendChild(ask);
+  function setAsk(on) {
+    ask.hidden = !on;
+    document.documentElement.classList.toggle("lock", on);
+    if (on) { setHelp(false); closeDot(); ask.querySelector(".ask-ok").focus({ preventScroll: true }); }
   }
-  function closeIntro() {
-    introOpen = false;
-    introEl.hidden = true;
-    document.documentElement.classList.remove("lock");
-    startIdle();
-    if (shown >= 0 && applied === shown) {
-      const c = chapters[shown];
-      if (c.from && !flownIn) { flownIn = true; flyIn(shown); startPlay(shown, 0); }
-      else startPlay(shown, 0);
-    }
-  }
-  let flownIn = false;
-  $("intro-go").addEventListener("click", closeIntro);
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("#full-map, [data-act=map]")) { e.preventDefault(); setAsk(true); }
+    else if (e.target.closest(".ask-ok") || e.target === ask) setAsk(false);
+    else if (e.target.closest("[data-act=restart]")) restart();
+  });
 
-  /* ---------- inactivity: back to the intro and the first chapter ---------- */
-  const IDLE_MS = (ST.idleSeconds === undefined ? 90 : ST.idleSeconds) * 1000;
-  const WARN_S = 10;
-  let idleTimer = 0, warnTimer = 0, warnLeft = 0;
-  const toast = $("toast");
-  function stopIdle() {
-    clearTimeout(idleTimer);
-    clearInterval(warnTimer);
-    toast.hidden = true;
+  /* ---------- playing by itself ----------
+   * Each card stays for its reading time, then the next one comes; after the last card the story
+   * starts over. Any touch, click, wheel or key gives the card on screen its full time again (the bar
+   * at the top goes on from where it was, only slower). An open
+   * panel (records of a dot, help, the question above) holds the story, but closes by itself after
+   * idleSeconds without a touch, so the screen is never left standing.
+   */
+  const IDLE_MS = (ST.idleSeconds === undefined ? 60 : ST.idleSeconds) * 1000;
+  const WORDS_PER_S = 3.5;
+  let since = performance.now(); // the card's time counts from here
+  let passed = 0; // share of the card's bar already filled at `since`
+  const stays = [];
+  function stayMs(i) {
+    if (stays[i]) return stays[i];
+    const c = chapters[i], card = c.card;
+    if (card.stay > 0) return (stays[i] = card.stay * 1000);
+    const words = els[i].querySelector(".sheet").textContent.trim().split(/\s+/).length;
+    const pics = [].concat(card.media || []).length;
+    const read = 3000 + (words / WORDS_PER_S) * 1000 + pics * 2500;
+    return (stays[i] = Math.max(8000, read, c.scrub ? FLY_MS + c.duration + 2000 : 0));
   }
-  function startIdle() {
-    stopIdle();
-    if (!(IDLE_MS > 0) || introOpen) return;
-    idleTimer = setTimeout(() => {
-      warnLeft = WARN_S;
-      $("toast-s").textContent = warnLeft;
-      toast.hidden = false;
-      warnTimer = setInterval(() => {
-        warnLeft--;
-        $("toast-s").textContent = warnLeft;
-        if (warnLeft <= 0) restart();
-      }, 1000);
-    }, Math.max(0, IDLE_MS - WARN_S * 1000));
+  const holding = () => dotLoc >= 0 || !help.hidden || !ask.hidden;
+  ["pointerdown", "pointerup", "touchmove", "wheel", "keydown"].forEach((t) => addEventListener(t, moreTime, { passive: true, capture: true }));
+  document.addEventListener("visibilitychange", () => { if (document.hidden) moreTime(); else since = performance.now(); });
+  const cardP = () => clamp(passed + ((1 - passed) * (performance.now() - since)) / stayMs(shown), 0, 1);
+  function moreTime() {
+    if (!holding()) passed = cardP();
+    since = performance.now();
   }
+  function fillBar() {
+    if (ST.autoplay === false) setProgress(shown, 1);
+    else if (!holding()) setProgress(shown, cardP());
+    requestAnimationFrame(fillBar);
+  }
+  requestAnimationFrame(fillBar); // the first card is up by then
+  if (ST.autoplay !== false) setInterval(() => {
+    const t = performance.now() - since;
+    if (document.hidden) return;
+    if (holding()) {
+      if (IDLE_MS > 0 && t >= IDLE_MS) { setAsk(false); setHelp(false); closeDot(); since = performance.now(); }
+      return;
+    }
+    if (t < stayMs(shown)) return;
+    since = performance.now();
+    passed = 1;
+    if (shown === total - 1) restart();
+    else goTo(shown + 1);
+  }, 250);
+
   // browsers put the old scroll position back after a reload, which would land on the last card seen
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-  // a fresh page is the cleanest reset: map, filters, time and scroll position all start over
+  // back to the first card, which plays from its beginning, camera flight included
   function restart() {
-    history.replaceState(null, "", location.pathname + location.search);
-    location.reload();
+    setAsk(false);
+    setHelp(false);
+    closeDot();
+    stopPlay();
+    pending = -1;
+    applied = -1;
+    shown = -1;
+    scrollTo({ top: 0, behavior: "auto" });
+    showChapter(0);
   }
-  // touches, clicks, keys and wheel count as activity; scroll events do not (they also come from the page itself)
-  ["pointerdown", "touchstart", "touchmove", "wheel", "keydown"].forEach((t) => addEventListener(t, () => { if (!introOpen) startIdle(); }, { passive: true, capture: true }));
 
   /* ---------- start ---------- */
   countBins();
@@ -775,7 +804,5 @@
   if (startAt > 0) scrollTo({ top: els[startAt].offsetTop, behavior: "auto" });
   showChapter(Math.max(0, startAt));
   renderStrip();
-  if (startAt < 0 && ST.intro !== false) openIntro();
-  else startIdle();
   document.fonts && document.fonts.ready.then(() => { drawDensity(); setSheetVar(shown); });
 })();

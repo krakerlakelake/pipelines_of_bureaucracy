@@ -288,15 +288,21 @@ a:focus-visible {
 
 .hud-r {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  flex: 0 0 auto;
+  width: min-content;
   gap: 0.5rem;
 }
 
 #help-btn,
-#full-map {
+#full-map,
+#restart {
   background: var(--panel-bg);
   color: var(--midwhite);
   border: 1px solid var(--darkwhite);
   min-width: 3.4rem;
+  white-space: nowrap;
   height: 3.4rem;
   padding: 0 1rem;
   font-size: 0.8rem;
@@ -462,7 +468,7 @@ a:focus-visible {
   font-weight: normal;
 }
 
-/* ---------- time bar (left): runs top to bottom, the marker is the period on the map ---------- */
+/* ---------- time bar (left): runs top to bottom, the marker is the period on the map (a single line on the frontline card) ---------- */
 #rail {
   position: fixed;
   left: 0;
@@ -493,7 +499,19 @@ a:focus-visible {
   border-top: 2px solid var(--accent);
   border-bottom: 2px solid var(--accent);
   background: rgba(235, 68, 62, 0.28);
-  transition: top 0.15s linear, height 0.15s linear;
+  transition: top 0.9s ease-in-out, height 0.9s ease-in-out;
+}
+
+/* frontline card: a single line instead of a box over the period */
+#win.line {
+  border-top-width: 3px;
+  border-bottom-width: 0;
+  margin-top: -1.5px;
+}
+
+/* while time plays, the marker is moved every frame */
+#win.live {
+  transition: none;
 }
 
 #win::after {
@@ -833,6 +851,12 @@ figcaption {
     max-width: 72rem;
   }
 
+  /* one row: a tall card leaves little height for the buttons */
+  .hud-r {
+    width: auto;
+    flex-wrap: nowrap;
+  }
+
   .card h2 {
     font-size: 1.8rem;
   }
@@ -904,32 +928,12 @@ figcaption {
   stroke-linejoin: round;
 }
 
-#toast {
-  position: fixed;
-  left: 50%;
-  top: 42%;
-  transform: translateX(-50%);
-  z-index: 60;
-  width: min(26rem, calc(100vw - 2rem));
-  background: var(--black);
-  border: 1px solid var(--accent);
-  padding: 1.1rem 1.3rem;
-  font-size: 1.1rem;
-  line-height: 1.4;
-  text-align: center;
-}
-
-#toast b {
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-}
-
-/* ---------- intro screen ---------- */
-#intro {
+/* ---------- pop-up on the way to the full map ---------- */
+#map-ask {
   position: fixed;
   inset: 0;
   z-index: 70;
-  background: rgba(0, 0, 0, 0.93);
+  background: rgba(0, 0, 0, 0.75);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -937,75 +941,47 @@ figcaption {
   touch-action: none;
 }
 
-.intro-in {
+.ask-in {
   width: min(34rem, 100%);
+  background: var(--black);
+  border: 1px solid var(--midgrey);
+  border-top: 0.25rem solid var(--accent);
+  padding: 2rem;
 }
 
-#intro h1 {
-  margin: 0 0 1rem;
-  font-size: 2.6rem;
-  line-height: 1.1;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+.ask-in p {
+  margin: 0 0 1.8rem;
+  font-size: 1.7rem;
+  line-height: 1.3;
 }
 
-#intro-text {
-  margin: 0 0 1.6rem;
-  font-size: 1.15rem;
-  line-height: 1.5;
-  color: var(--lightwhite);
-}
-
-.how {
-  list-style: none;
-  margin: 0 0 2rem;
-  padding: 0;
-  border-top: 1px solid var(--midgrey);
-}
-
-.how li {
+.ask-in button,
+.ask-in a {
   display: flex;
   align-items: center;
-  gap: 1.1rem;
-  padding: 1rem 0;
-  border-bottom: 1px solid var(--midgrey);
-  font-size: 1.1rem;
-  line-height: 1.35;
-  color: var(--lightwhite);
-}
-
-.how b {
-  color: var(--offwhite);
-}
-
-.how svg {
-  flex: 0 0 auto;
-  width: 2.6rem;
-  height: 2.6rem;
-  padding: 0.5rem;
-  border: 1px solid var(--darkwhite);
-  fill: none;
-  stroke: var(--offwhite);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-#intro-go {
+  justify-content: center;
   width: 100%;
-  min-height: 4.4rem;
-  background: var(--accent);
-  border: 0;
-  color: var(--black);
-  font-size: 1.2rem;
-  font-weight: 700;
+  min-height: 4rem;
+  padding: 0 1.2rem;
+  font-size: 1.05rem;
   text-transform: uppercase;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.1em;
+  text-decoration: none;
   cursor: pointer;
 }
 
-#intro-go:active {
-  background: var(--offwhite);
+.ask-ok {
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: var(--black);
+  font-weight: 700;
+}
+
+.ask-go {
+  margin-top: 0.8rem;
+  background: none;
+  border: 1px solid var(--offwhite);
+  color: var(--offwhite);
 }
 
 #loading {

@@ -16,11 +16,11 @@
  * Top level
  *   range     [first, last] day of the time bar on the left (YYYY-MM-DD)
  *   fullMap   link of "Full map" and of the button at the end of the story
- *   idleSeconds  seconds without a touch, click or key before the story restarts at the intro
- *             (a warning shows for the last 10 s; 0 = never restart)
- *   intro     the screen shown at the start and after a restart: { kicker, title, text, button }.
- *             "intro: false" leaves it out. Opening the page with #chapter in the link skips it
- *             (#archive = first card of the chapter, #archive-2 = its second card)
+ *   autoplay  true: the story moves on by itself and starts over after the last card. false: only by hand
+ *   idleSeconds  seconds without a touch after which an open panel (records of a dot, help, pop-up)
+ *             closes by itself and the story goes on (0 = never)
+ *   Opening the page with #chapter in the link starts there (#archive = first card of the chapter,
+ *             #archive-2 = its second card)
  *
  * Chapter
  *   id        short name, used in the link story.html#archive
@@ -43,6 +43,8 @@
  *             live from the data (date, category, description, sources and pictures)
  *   map       map settings for this card, merged over the chapter's map (same keys as below)
  *   duration  seconds, for a card with map.scrub
+ *   stay      seconds the card stays on screen when the story plays by itself. Left out: worked out from
+ *             the length of its text
  *
  * Map. The same keys as a view in config.js, plus a few more. Keys left out keep the value of
  * the step before (very first: the first view of config.js), except those marked *.
@@ -79,8 +81,8 @@
  */
 
 const COUNTRY = [
-  [27.1, 45.4],
-  [38.9, 51.2],
+  [29.6, 45.4],
+  [41.4, 51.2],
 ];
 const SOUTH_EAST = [
   [32, 45.2],
@@ -106,19 +108,21 @@ const PERMIT_OVERLAY = {
   ],
   opacity: .8,
 };
+const PERMIT_OVERLAY_light = {
+  url: "story-media/artema110-permit-overlay.png",
+  bounds: [
+    [37.55265, 47.103253], // [west, south]
+    [37.56025, 47.107711], // [east, north]
+  ],
+  opacity: .5,
+};
 const BLOCK = [37.558021, 47.105195]; // the block of new houses between Metallurgov Ave, Shevchenko Blvd and Artema St.
 
 window.STORY = {
   range: ["2022-02-01", "2026-11-30"],
   fullMap: "index.html",
+  autoplay: true,
   idleSeconds: 60,
-
-  intro: {
-    kicker: "Bureaucratic pipelines",
-    title: "Dispossession by paperwork",
-    text: "In occupied Ukraine, homes are taken through paperwork as well as by force. This tour starts with one lot in Mariupol and widens to the whole archive.",
-    button: "Start",
-  },
 
   chapters: [
     /* ---------- introduction ---------- */
@@ -144,7 +148,7 @@ window.STORY = {
       map: {
         datasets: [],
         bounds: COUNTRY,
-        from: { center: [28, 47], zoom: 3, duration: 4000 },
+        from: { center: [30.5, 47], zoom: 3, duration: 4000 },
         basemap: "map",
         window: ["2022-02-24", "2022-02-28"],
         areaView: false,
@@ -169,6 +173,7 @@ window.STORY = {
             datasets: [],
             basemap: "map",
             categories: "all",
+            window: ["2022-02-22", "2022-05-20"],
             center: [37.55, 47.1],
             zoom: 11.6,
             scrub: null,
@@ -246,6 +251,7 @@ window.STORY = {
             zoom: 17,
             window: ["2025-10-23", "2025-10-23"],
             scrub: null,
+            overlay: PERMIT_OVERLAY_light,
           },
         },
         {
@@ -267,6 +273,7 @@ window.STORY = {
             center: BUILDING,
             zoom: 17.5,
             scrub: null,
+            overlay: PERMIT_OVERLAY_light,
           },
         },
         {
@@ -294,7 +301,7 @@ window.STORY = {
           map: {
             datasets: ["damage", "dispossession"],
             categories: "all",
-            window: ["2026-1-1", "2026-12-31"],
+            window: ["2026-01-01", "2026-12-31"],
             center: BLOCK,
             zoom: 16.1,
             scrub: null,

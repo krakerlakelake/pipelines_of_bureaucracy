@@ -166,7 +166,7 @@ appear over the Mariupol damage view. A view can set `coverage: true/false`.
 | The histogram / time window | `js/histogram.js` |
 | Panels, popups, buttons, keyboard shortcuts | `js/panels.js` |
 | CSV → data conversion | `build-data.js` |
-| The scroll story (`story.html`): text, chapters, map per chapter, intro, restart time | `story-content.js` (all keys are explained at the top) |
+| The scroll story (`story.html`): text, chapters, map per chapter, autoplay, time per card | `story-content.js` (all keys are explained at the top) |
 | The scroll story: behaviour / look | `js/story.js`, `css/story.css` |
 | Oblast borders used by the story | `data/oblasts.geojson` (geoBoundaries, ODbL) |
 
